@@ -50,7 +50,10 @@ export function tradeLeagueOf(league: string): string {
 	const rest = hardcore ? words.slice(1) : words;
 	const ruthless = rest[0] === "R" || rest[0] === "Ruthless";
 	const name = (ruthless ? rest.slice(1) : rest).join(" ");
-	if (hardcore && ruthless) return ["HC Ruthless", name].join(" ").trim();
+	// Only challenge leagues use the short "HC Ruthless"; the permanent one
+	// is spelled out.
+	if (hardcore && ruthless)
+		return name ? `HC Ruthless ${name}` : "Hardcore Ruthless";
 	if (ruthless) return ["Ruthless", name].join(" ").trim();
 	if (hardcore) return ["Hardcore", name].join(" ").trim();
 	return name;
@@ -82,6 +85,8 @@ export function localKindsOf(
 	slot: string,
 	baseType: string | null,
 ): LocalKinds {
+	// A jewel in a weapon's abyssal socket is named after the weapon's slot.
+	if (/Abyssal Socket/i.test(slot)) return NO_LOCAL;
 	if (/^Flask/i.test(slot)) return { weapon: true, armour: true };
 	if (ARMOUR_SLOT.test(slot)) return { weapon: false, armour: true };
 	if (!WEAPON_SLOT.test(slot)) return NO_LOCAL;

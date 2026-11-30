@@ -61,6 +61,10 @@ describe("build item helpers", () => {
 		["Standard", "Standard"],
 		["Solo Self-Found", "Standard"],
 		["Hardcore SSF", "Hardcore"],
+		["Ruthless", "Ruthless"],
+		["SSF Ruthless", "Ruthless"],
+		["Hardcore Ruthless", "Hardcore Ruthless"],
+		["Hardcore SSF Ruthless", "Hardcore Ruthless"],
 	])("trades %s in %s", (league, expected) => {
 		expect(tradeLeagueOf(league)).toBe(expected);
 	});
@@ -83,6 +87,7 @@ describe("build item helpers", () => {
 		["Weapon 2", "Archon Kite Shield", ARMOUR],
 		["Weapon 1", "Imperial Staff", WEAPON],
 		["Gloves", "Titan Gauntlets", ARMOUR],
+		["Weapon 1 Abyssal Socket 1", "Murderous Eye Jewel", NO_LOCAL],
 		["Flask 1", null, { weapon: true, armour: true }],
 	])("knows which local mods %s %s rolls", (slot, base, local) => {
 		expect(localKindsOf(slot, base)).toEqual(local);
