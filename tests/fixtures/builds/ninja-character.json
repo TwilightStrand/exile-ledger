@@ -1,0 +1,1659 @@
+{
+	"account": "example-0000",
+	"name": "Example",
+	"league": "Covens",
+	"items": [
+		{
+			"itemData": {
+				"sockets": [],
+				"vestigial": false,
+				"split": false,
+				"vestigialMods": [],
+				"searing": false,
+				"tangled": false,
+				"id": "6d793a150d27619bed4f792691a16c077504218b03fec830ebf59f6950b8c57c",
+				"inventoryId": "Ring",
+				"name": "Kaom's Sign",
+				"frameTypeId": "Unique",
+				"frameType": 3,
+				"ilvl": 52,
+				"w": 1,
+				"h": 1,
+				"x": 0,
+				"y": 0,
+				"typeLine": "Coral Ring",
+				"baseType": "Coral Ring",
+				"identified": true,
+				"corrupted": false,
+				"fractured": false,
+				"synthesised": false,
+				"duplicated": false,
+				"mods": {
+					"implicit": [
+						{
+							"id": "IncreasedLifeImplicitRing1",
+							"stats": { "base_maximum_life": 26 }
+						}
+					],
+					"explicit": [
+						{
+							"id": "StrengthUniqueRing2",
+							"stats": { "additional_strength": 18 }
+						},
+						{
+							"id": "MaximumEnduranceChargeUniqueRing2",
+							"stats": { "max_endurance_charges": 1 }
+						},
+						{
+							"id": "EnduringCrySkillUnique__1",
+							"stats": { "local_display_grants_skill_enduring_cry_level": 0 }
+						}
+					]
+				},
+				"implicitMods": ["+26 to maximum Life"],
+				"explicitMods": [
+					"Grants Level 10 [EnduringCry::10|Enduring Cry]",
+					"+18 to Strength",
+					"+1 to Maximum Endurance Charges"
+				],
+				"mutatedMods": [],
+				"mutated": false,
+				"scourgeMods": [],
+				"crucibleMods": [],
+				"fracturedMods": [],
+				"craftedMods": [],
+				"enchantMods": [],
+				"utilityMods": [],
+				"properties": [],
+				"additionalProperties": [],
+				"requirements": [],
+				"league": "Covens",
+				"replica": false,
+				"verified": false,
+				"rarity": "Unique"
+			},
+			"itemSlot": 8
+		},
+		{
+			"itemData": {
+				"sockets": [
+					{ "group": 0, "attr": "G", "sColour": "W" },
+					{ "group": 0, "attr": "G", "sColour": "W" },
+					{ "group": 0, "attr": "G", "sColour": "W" },
+					{ "group": 0, "attr": "G", "sColour": "W" }
+				],
+				"vestigial": false,
+				"split": false,
+				"vestigialMods": [],
+				"searing": true,
+				"tangled": true,
+				"id": "e2bbe6f83b49a2c47915dcc7fe1cd67b8d780776593cbfd1a8c7b1cc252584ce",
+				"inventoryId": "Helm",
+				"name": "Corpse Ward",
+				"frameTypeId": "Rare",
+				"frameType": 2,
+				"ilvl": 70,
+				"w": 2,
+				"h": 2,
+				"x": 0,
+				"y": 0,
+				"typeLine": "Deicide Mask",
+				"baseType": "Deicide Mask",
+				"identified": true,
+				"corrupted": false,
+				"fractured": false,
+				"synthesised": false,
+				"duplicated": false,
+				"mods": {
+					"implicit": [
+						{
+							"id": "MaximumLightningResistanceImplicitEldritchImplicit1",
+							"stats": { "base_maximum_lightning_damage_resistance_%": 1 }
+						},
+						{
+							"id": "EnergyShieldFromGlovesBootsEldritchImplicit1",
+							"stats": { "energy_shield_from_gloves_and_boots_+%": 34 }
+						}
+					],
+					"explicit": [
+						{
+							"id": "ChaosResist4",
+							"stats": { "base_chaos_damage_resistance_%": 24 }
+						},
+						{
+							"id": "LightningResist5",
+							"stats": { "base_lightning_damage_resistance_%": 31 }
+						},
+						{
+							"id": "Intelligence2",
+							"stats": { "additional_intelligence": 14 }
+						},
+						{ "id": "IncreasedLife8", "stats": { "base_maximum_life": 123 } }
+					],
+					"crafted": [
+						{
+							"id": "EinharMasterFlatEnergyShield2",
+							"stats": { "local_energy_shield": 38 }
+						}
+					]
+				},
+				"implicitMods": [
+					"34% increased Maximum Energy Shield from Equipped Gloves and Boots",
+					"+1% to maximum Lightning Resistance"
+				],
+				"explicitMods": [
+					"+14 to Intelligence",
+					"+123 to maximum Life",
+					"+31% to Lightning Resistance",
+					"+24% to Chaos Resistance"
+				],
+				"mutatedMods": [],
+				"mutated": false,
+				"scourgeMods": [],
+				"crucibleMods": [],
+				"fracturedMods": [],
+				"craftedMods": ["+38 to maximum Energy Shield"],
+				"enchantMods": [],
+				"utilityMods": [],
+				"properties": [
+					{
+						"name": "Evasion Rating",
+						"values": [["215", 0]],
+						"displayMode": 0,
+						"type": 17
+					},
+					{
+						"name": "Energy Shield",
+						"values": [["91", 1]],
+						"displayMode": 0,
+						"type": 18
+					}
+				],
+				"additionalProperties": [],
+				"requirements": [
+					{
+						"name": "Level",
+						"values": [["70", 0]],
+						"displayMode": 0,
+						"type": 62,
+						"suffix": "(gem)"
+					},
+					{
+						"name": "Str",
+						"values": [["155", 0]],
+						"displayMode": 1,
+						"type": 63,
+						"suffix": "(gem)"
+					},
+					{
+						"name": "Dex",
+						"values": [["73", 0]],
+						"displayMode": 1,
+						"type": 64
+					},
+					{
+						"name": "Int",
+						"values": [["111", 0]],
+						"displayMode": 1,
+						"type": 65,
+						"suffix": "(gem)"
+					}
+				],
+				"league": "Covens",
+				"replica": false,
+				"verified": false,
+				"rarity": "Rare"
+			},
+			"itemSlot": 1
+		},
+		{
+			"itemData": {
+				"sockets": [
+					{ "group": 0, "attr": "G", "sColour": "W" },
+					{ "group": 0, "attr": "G", "sColour": "W" },
+					{ "group": 0, "attr": "S", "sColour": "R" },
+					{ "group": 0, "attr": "G", "sColour": "W" },
+					{ "group": 1, "attr": "G", "sColour": "W" }
+				],
+				"vestigial": false,
+				"split": false,
+				"vestigialMods": [],
+				"searing": false,
+				"tangled": false,
+				"id": "9989c909acc540a697e6a9533d83b72e3d0aa603844caf4c56bf681fe448bd2d",
+				"inventoryId": "BodyArmour",
+				"name": "Ambu's Charge",
+				"frameTypeId": "Unique",
+				"frameType": 3,
+				"ilvl": 72,
+				"w": 2,
+				"h": 3,
+				"x": 0,
+				"y": 0,
+				"typeLine": "Crusader Chainmail",
+				"baseType": "Crusader Chainmail",
+				"identified": true,
+				"corrupted": false,
+				"fractured": false,
+				"synthesised": false,
+				"duplicated": false,
+				"mods": {
+					"explicit": [
+						{
+							"id": "LocalIncreasedArmourAndEnergyShieldUniqueBodyStrInt2",
+							"stats": { "local_armour_and_energy_shield_+%": 213 }
+						},
+						{
+							"id": "IncreasedLifeUnique__42_",
+							"stats": { "base_maximum_life": 62 }
+						},
+						{
+							"id": "AllResistancesUniqueBodyStrInt2",
+							"stats": { "base_resist_all_elements_%": 15 }
+						},
+						{
+							"id": "GainMaximumEnduranceChargesWhenCritUnique__1",
+							"stats": {
+								"gain_maximum_endurance_charges_when_crit_chance_%": 100
+							}
+						},
+						{
+							"id": "ShareMaximumEnduranceChargesPartyUnique__1",
+							"stats": {
+								"nearby_party_members_max_endurance_charges_is_equal_to_yours": 1
+							}
+						}
+					]
+				},
+				"implicitMods": [],
+				"explicitMods": [
+					"213% increased Armour and Energy Shield",
+					"+62 to maximum Life",
+					"+15% to all Elemental Resistances",
+					"Gain up to maximum Endurance Charges when you take a Critical Strike",
+					"Your party members within 6 metres maximum Endurance Charges is equal to yours"
+				],
+				"mutatedMods": [],
+				"mutated": false,
+				"scourgeMods": [],
+				"crucibleMods": [],
+				"fracturedMods": [],
+				"craftedMods": [],
+				"enchantMods": [],
+				"utilityMods": [],
+				"properties": [
+					{
+						"name": "Quality",
+						"values": [["+20%", 1]],
+						"displayMode": 0,
+						"type": 6
+					},
+					{
+						"name": "Armour",
+						"values": [["977", 1]],
+						"displayMode": 0,
+						"type": 16
+					},
+					{
+						"name": "Energy Shield",
+						"values": [["203", 1]],
+						"displayMode": 0,
+						"type": 18
+					}
+				],
+				"additionalProperties": [],
+				"requirements": [
+					{
+						"name": "Level",
+						"values": [["70", 0]],
+						"displayMode": 0,
+						"type": 62,
+						"suffix": "(gem)"
+					},
+					{
+						"name": "Str",
+						"values": [["155", 0]],
+						"displayMode": 1,
+						"type": 63,
+						"suffix": "(gem)"
+					},
+					{
+						"name": "Dex",
+						"values": [["68", 0]],
+						"displayMode": 1,
+						"type": 64,
+						"suffix": "(gem)"
+					},
+					{ "name": "Int", "values": [["64", 0]], "displayMode": 1, "type": 65 }
+				],
+				"league": "Covens",
+				"replica": false,
+				"verified": false,
+				"rarity": "Unique"
+			},
+			"itemSlot": 3
+		},
+		{
+			"itemData": {
+				"sockets": [],
+				"vestigial": false,
+				"split": false,
+				"vestigialMods": [],
+				"searing": false,
+				"tangled": false,
+				"id": "1dbffb0727f87a4750a0707958632b5899dbe124598aaf51ade243fd5295d401",
+				"inventoryId": "Ring2",
+				"name": "Kaom's Sign",
+				"frameTypeId": "Unique",
+				"frameType": 3,
+				"ilvl": 48,
+				"w": 1,
+				"h": 1,
+				"x": 0,
+				"y": 0,
+				"typeLine": "Coral Ring",
+				"baseType": "Coral Ring",
+				"identified": true,
+				"corrupted": false,
+				"fractured": false,
+				"synthesised": false,
+				"duplicated": false,
+				"mods": {
+					"implicit": [
+						{
+							"id": "IncreasedLifeImplicitRing1",
+							"stats": { "base_maximum_life": 22 }
+						}
+					],
+					"explicit": [
+						{
+							"id": "StrengthUniqueRing2",
+							"stats": { "additional_strength": 16 }
+						},
+						{
+							"id": "MaximumEnduranceChargeUniqueRing2",
+							"stats": { "max_endurance_charges": 1 }
+						},
+						{
+							"id": "EnduringCrySkillUnique__1",
+							"stats": { "local_display_grants_skill_enduring_cry_level": 0 }
+						}
+					]
+				},
+				"implicitMods": ["+22 to maximum Life"],
+				"explicitMods": [
+					"Grants Level 10 [EnduringCry::10|Enduring Cry]",
+					"+16 to Strength",
+					"+1 to Maximum Endurance Charges"
+				],
+				"mutatedMods": [],
+				"mutated": false,
+				"scourgeMods": [],
+				"crucibleMods": [],
+				"fracturedMods": [],
+				"craftedMods": [],
+				"enchantMods": [],
+				"utilityMods": [],
+				"properties": [],
+				"additionalProperties": [],
+				"requirements": [],
+				"league": "Covens",
+				"replica": false,
+				"verified": false,
+				"rarity": "Unique"
+			},
+			"itemSlot": 9
+		},
+		{
+			"itemData": {
+				"sockets": [
+					{ "group": 0, "attr": "G", "sColour": "W" },
+					{ "group": 1, "attr": "G", "sColour": "W" },
+					{ "group": 1, "attr": "G", "sColour": "W" },
+					{ "group": 2, "attr": "G", "sColour": "W" }
+				],
+				"vestigial": false,
+				"split": false,
+				"vestigialMods": [],
+				"searing": true,
+				"tangled": true,
+				"id": "82d864508f9b67291875fc603b24bf0ea32f89c052ed66b691ede871e7738a67",
+				"inventoryId": "Gloves",
+				"name": "Gale Paw",
+				"frameTypeId": "Rare",
+				"frameType": 2,
+				"ilvl": 74,
+				"w": 2,
+				"h": 2,
+				"x": 0,
+				"y": 0,
+				"typeLine": "Serpentscale Gauntlets",
+				"baseType": "Serpentscale Gauntlets",
+				"identified": true,
+				"corrupted": false,
+				"fractured": false,
+				"synthesised": false,
+				"duplicated": false,
+				"mods": {
+					"implicit": [
+						{
+							"id": "MaximumColdResistanceEldritchImplicit1",
+							"stats": { "base_maximum_cold_damage_resistance_%": 1 }
+						},
+						{
+							"id": "ConvertPhysicalToColdEldritchImplicit1",
+							"stats": { "base_physical_damage_%_to_convert_to_cold": 10 }
+						}
+					],
+					"explicit": [
+						{
+							"id": "ReducedLocalAttributeRequirements1",
+							"stats": { "local_attribute_requirements_+%": -18 }
+						},
+						{
+							"id": "ChaosResist5",
+							"stats": { "base_chaos_damage_resistance_%": 30 }
+						},
+						{ "id": "IncreasedLife8", "stats": { "base_maximum_life": 121 } },
+						{ "id": "Dexterity3", "stats": { "additional_dexterity": 20 } }
+					],
+					"crafted": [
+						{
+							"id": "JunMaster2AreaDamageAndAreaOfEffect3",
+							"stats": {
+								"area_damage_+%": 15,
+								"base_skill_area_of_effect_+%": 12
+							}
+						}
+					]
+				},
+				"implicitMods": [
+					"10% of Physical Damage Converted to Cold Damage",
+					"+1% to maximum Cold Resistance"
+				],
+				"explicitMods": [
+					"18% reduced Attribute Requirements",
+					"+20 to Dexterity",
+					"+121 to maximum Life",
+					"+30% to Chaos Resistance"
+				],
+				"mutatedMods": [],
+				"mutated": false,
+				"scourgeMods": [],
+				"crucibleMods": [],
+				"fracturedMods": [],
+				"craftedMods": [
+					"12% increased Area of Effect",
+					"15% increased Area Damage"
+				],
+				"enchantMods": [],
+				"utilityMods": [],
+				"properties": [
+					{
+						"name": "Armour",
+						"values": [["85", 0]],
+						"displayMode": 0,
+						"type": 16
+					},
+					{
+						"name": "Evasion Rating",
+						"values": [["85", 0]],
+						"displayMode": 0,
+						"type": 17
+					}
+				],
+				"additionalProperties": [],
+				"requirements": [
+					{
+						"name": "Level",
+						"values": [["70", 0]],
+						"displayMode": 0,
+						"type": 62,
+						"suffix": "(gem)"
+					},
+					{
+						"name": "Str",
+						"values": [["98", 0]],
+						"displayMode": 1,
+						"type": 63,
+						"suffix": "(gem)"
+					},
+					{
+						"name": "Dex",
+						"values": [["27", 1]],
+						"displayMode": 1,
+						"type": 64
+					},
+					{
+						"name": "Int",
+						"values": [["68", 0]],
+						"displayMode": 1,
+						"type": 65,
+						"suffix": "(gem)"
+					}
+				],
+				"league": "Covens",
+				"replica": false,
+				"verified": false,
+				"rarity": "Rare"
+			},
+			"itemSlot": 2
+		},
+		{
+			"itemData": {
+				"sockets": [],
+				"vestigial": false,
+				"split": false,
+				"vestigialMods": [],
+				"searing": false,
+				"tangled": false,
+				"id": "768800f2b048f7c8f2c192f331182dd6819f234128b587bfeb5ac1506ce79f33",
+				"inventoryId": "Belt",
+				"name": "Kaom's Binding",
+				"frameTypeId": "Unique",
+				"frameType": 3,
+				"ilvl": 59,
+				"w": 2,
+				"h": 1,
+				"x": 0,
+				"y": 0,
+				"typeLine": "Heavy Belt",
+				"baseType": "Heavy Belt",
+				"identified": true,
+				"corrupted": false,
+				"fractured": false,
+				"synthesised": false,
+				"duplicated": false,
+				"mods": {
+					"implicit": [
+						{
+							"id": "StrengthImplicitBelt1",
+							"stats": { "additional_strength": 32 }
+						}
+					],
+					"explicit": [
+						{
+							"id": "StrengthUnique__25",
+							"stats": { "additional_strength": 39 }
+						},
+						{
+							"id": "IncreasedPhysicalDamageReductionRatingUnique__8",
+							"stats": { "base_physical_damage_reduction_rating": 434 }
+						},
+						{
+							"id": "TakeNoBurningDamageIfStopBurningUnique__1",
+							"stats": {
+								"take_no_fire_damage_over_time_if_stopped_taking_fire_damage_over_time_recently": 1
+							}
+						},
+						{
+							"id": "NearbyEnemyPhysicalDamageConvertedToFire__1",
+							"stats": {
+								"local_nearby_enemies_base_physical_damage_%_to_convert_to_fire": 25
+							}
+						}
+					]
+				},
+				"implicitMods": ["+32 to Strength"],
+				"explicitMods": [
+					"+39 to Strength",
+					"+434 to Armour",
+					"Take no Burning Damage if you've stopped taking Burning Damage Recently",
+					"Enemies within 6 metres Convert 25% of their Physical Damage to Fire"
+				],
+				"mutatedMods": [],
+				"mutated": false,
+				"scourgeMods": [],
+				"crucibleMods": [],
+				"fracturedMods": [],
+				"craftedMods": [],
+				"enchantMods": [],
+				"utilityMods": [],
+				"properties": [],
+				"additionalProperties": [],
+				"requirements": [
+					{
+						"name": "Level",
+						"values": [["56", 0]],
+						"displayMode": 0,
+						"type": 62
+					}
+				],
+				"league": "Covens",
+				"replica": false,
+				"verified": false,
+				"rarity": "Unique"
+			},
+			"itemSlot": 11
+		},
+		{
+			"itemData": {
+				"sockets": [
+					{ "group": 0, "attr": "G", "sColour": "W" },
+					{ "group": 0, "attr": "G", "sColour": "W" },
+					{ "group": 1, "attr": "G", "sColour": "W" }
+				],
+				"vestigial": false,
+				"split": false,
+				"vestigialMods": [],
+				"searing": false,
+				"tangled": false,
+				"id": "189faf32e9c62c665c30905c0ac750a528b1867e103b91ce8a859b6b06cf2804",
+				"inventoryId": "Weapon",
+				"name": "Rebuke of the Vaal",
+				"frameTypeId": "Unique",
+				"frameType": 3,
+				"ilvl": 66,
+				"w": 2,
+				"h": 3,
+				"x": 0,
+				"y": 0,
+				"typeLine": "Vaal Blade",
+				"baseType": "Vaal Blade",
+				"identified": true,
+				"corrupted": false,
+				"fractured": false,
+				"synthesised": false,
+				"duplicated": false,
+				"mods": {
+					"implicit": [
+						{
+							"id": "IncreasedAccuracySwordImplicit8",
+							"stats": { "local_accuracy_rating": 460 }
+						}
+					],
+					"explicit": [
+						{
+							"id": "LocalAddedPhysicalDamageOneHandSword3",
+							"stats": {
+								"local_minimum_added_physical_damage": 82,
+								"local_maximum_added_physical_damage": 112
+							}
+						},
+						{
+							"id": "LocalAddedFireDamageUniqueOneHandSword3",
+							"stats": {
+								"local_minimum_added_fire_damage": 73,
+								"local_maximum_added_fire_damage": 111
+							}
+						},
+						{
+							"id": "LocalAddedColdDamageUniqueOneHandSword3",
+							"stats": {
+								"local_minimum_added_cold_damage": 91,
+								"local_maximum_added_cold_damage": 116
+							}
+						},
+						{
+							"id": "LocalAddedLightningDamageUniqueOneHandSword3",
+							"stats": {
+								"local_minimum_added_lightning_damage": 1,
+								"local_maximum_added_lightning_damage": 235
+							}
+						},
+						{
+							"id": "LocalChaosDamageUniqueOneHandSword3",
+							"stats": {
+								"local_minimum_added_chaos_damage": 67,
+								"local_maximum_added_chaos_damage": 119
+							}
+						},
+						{
+							"id": "LocalIncreasedAttackSpeedOneHandSword3",
+							"stats": { "local_attack_speed_+%": 20 }
+						}
+					]
+				},
+				"implicitMods": ["+460 to Accuracy Rating"],
+				"explicitMods": [
+					"Adds 82 to 112 Physical Damage",
+					"Adds 73 to 111 Fire Damage",
+					"Adds 91 to 116 Cold Damage",
+					"Adds 1 to 235 Lightning Damage",
+					"Adds 67 to 119 Chaos Damage",
+					"20% increased Attack Speed"
+				],
+				"mutatedMods": [],
+				"mutated": false,
+				"scourgeMods": [],
+				"crucibleMods": [],
+				"fracturedMods": [],
+				"craftedMods": [],
+				"enchantMods": [],
+				"utilityMods": [],
+				"properties": [
+					{ "name": "One Handed Sword", "values": [], "displayMode": 0 },
+					{
+						"name": "Quality",
+						"values": [["+20%", 1]],
+						"displayMode": 0,
+						"type": 6
+					},
+					{
+						"name": "Physical Damage",
+						"values": [["154-238", 1]],
+						"displayMode": 0,
+						"type": 9
+					},
+					{
+						"name": "Elemental Damage",
+						"values": [["73-111", 4], ["91-116", 5], ["1-235", 6]],
+						"displayMode": 0,
+						"type": 10
+					},
+					{
+						"name": "Chaos Damage",
+						"values": [["67-119", 7]],
+						"displayMode": 0,
+						"type": 11
+					},
+					{
+						"name": "Critical Strike Chance",
+						"values": [["5.00%", 0]],
+						"displayMode": 0,
+						"type": 12
+					},
+					{
+						"name": "Attacks per Second",
+						"values": [["1.56", 1]],
+						"displayMode": 0,
+						"type": 13
+					},
+					{
+						"name": "Weapon Range: {0} metres",
+						"values": [["1.1", 0]],
+						"displayMode": 3,
+						"type": 14
+					}
+				],
+				"additionalProperties": [],
+				"requirements": [
+					{
+						"name": "Level",
+						"values": [["70", 0]],
+						"displayMode": 0,
+						"type": 62,
+						"suffix": "(gem)"
+					},
+					{
+						"name": "Str",
+						"values": [["113", 0]],
+						"displayMode": 1,
+						"type": 63
+					},
+					{
+						"name": "Dex",
+						"values": [["113", 0]],
+						"displayMode": 1,
+						"type": 64
+					},
+					{
+						"name": "Int",
+						"values": [["20", 0]],
+						"displayMode": 1,
+						"type": 65,
+						"suffix": "(gem)"
+					}
+				],
+				"league": "Covens",
+				"replica": false,
+				"verified": false,
+				"rarity": "Unique"
+			},
+			"itemSlot": 7
+		},
+		{
+			"itemData": {
+				"sockets": [
+					{ "group": 0, "attr": "G", "sColour": "W" },
+					{ "group": 0, "attr": "G", "sColour": "W" },
+					{ "group": 0, "attr": "G", "sColour": "W" },
+					{ "group": 0, "attr": "G", "sColour": "W" }
+				],
+				"vestigial": false,
+				"split": false,
+				"vestigialMods": [],
+				"searing": true,
+				"tangled": true,
+				"id": "ecd9b90eb94fb643349f8dd7da0a9bfb6497a71e0cfbaac964a6ed2492bc8e42",
+				"inventoryId": "Boots",
+				"name": "Phoenix Slippers",
+				"frameTypeId": "Rare",
+				"frameType": 2,
+				"ilvl": 73,
+				"w": 2,
+				"h": 2,
+				"x": 0,
+				"y": 0,
+				"typeLine": "Assassin's Boots",
+				"baseType": "Assassin's Boots",
+				"identified": true,
+				"corrupted": false,
+				"fractured": false,
+				"synthesised": false,
+				"duplicated": false,
+				"mods": {
+					"implicit": [
+						{
+							"id": "ChaosResistanceEldritchImplicit1",
+							"stats": { "base_chaos_damage_resistance_%": 6 }
+						},
+						{
+							"id": "LifeRegenerationPercentPerEnduranceChargeEldritchImplicit1",
+							"stats": {
+								"life_regeneration_rate_per_minute_%_per_endurance_charge": 12
+							}
+						}
+					],
+					"explicit": [
+						{ "id": "IncreasedLife7", "stats": { "base_maximum_life": 112 } },
+						{
+							"id": "FireResist6",
+							"stats": { "base_fire_damage_resistance_%": 41 }
+						},
+						{
+							"id": "ChaosResist5",
+							"stats": { "base_chaos_damage_resistance_%": 30 }
+						},
+						{
+							"id": "ItemFoundRarityIncrease2",
+							"stats": { "base_item_found_rarity_+%": 14 }
+						}
+					],
+					"crafted": [
+						{
+							"id": "EinharMasterMovementVelocity1",
+							"stats": { "base_movement_velocity_+%": 13 }
+						}
+					]
+				},
+				"implicitMods": [
+					"Regenerate 0.2% of Life per second per Endurance Charge",
+					"+6% to Chaos Resistance"
+				],
+				"explicitMods": [
+					"+112 to maximum Life",
+					"+14% to [PlayerItemRarity|Item Rarity]",
+					"+41% to Fire Resistance",
+					"+30% to Chaos Resistance"
+				],
+				"mutatedMods": [],
+				"mutated": false,
+				"scourgeMods": [],
+				"crucibleMods": [],
+				"fracturedMods": [],
+				"craftedMods": ["13% increased Movement Speed"],
+				"enchantMods": [],
+				"utilityMods": [],
+				"properties": [
+					{
+						"name": "Evasion Rating",
+						"values": [["131", 0]],
+						"displayMode": 0,
+						"type": 17
+					},
+					{
+						"name": "Energy Shield",
+						"values": [["27", 0]],
+						"displayMode": 0,
+						"type": 18
+					}
+				],
+				"additionalProperties": [],
+				"requirements": [
+					{
+						"name": "Level",
+						"values": [["70", 0]],
+						"displayMode": 0,
+						"type": 62,
+						"suffix": "(gem)"
+					},
+					{
+						"name": "Str",
+						"values": [["155", 0]],
+						"displayMode": 1,
+						"type": 63,
+						"suffix": "(gem)"
+					},
+					{
+						"name": "Dex",
+						"values": [["62", 0]],
+						"displayMode": 1,
+						"type": 64
+					},
+					{ "name": "Int", "values": [["62", 0]], "displayMode": 1, "type": 65 }
+				],
+				"league": "Covens",
+				"replica": false,
+				"verified": false,
+				"rarity": "Rare"
+			},
+			"itemSlot": 5
+		},
+		{
+			"itemData": {
+				"sockets": [],
+				"vestigial": false,
+				"split": false,
+				"vestigialMods": [],
+				"searing": false,
+				"tangled": false,
+				"id": "9d3826bdd804a614003f2f1305309f5a594a0be04a03f9190b182eafa616c644",
+				"inventoryId": "Amulet",
+				"name": "Rune Gorget",
+				"frameTypeId": "Rare",
+				"frameType": 2,
+				"ilvl": 70,
+				"w": 1,
+				"h": 1,
+				"x": 0,
+				"y": 0,
+				"typeLine": "Agate Amulet",
+				"baseType": "Agate Amulet",
+				"identified": true,
+				"corrupted": false,
+				"fractured": false,
+				"synthesised": false,
+				"duplicated": false,
+				"mods": {
+					"implicit": [
+						{
+							"id": "HybridStrInt",
+							"stats": { "additional_strength_and_intelligence": 16 }
+						}
+					],
+					"enchant": [
+						{
+							"id": "GrantedPassive",
+							"stats": { "mod_granted_passive_hash": -7318 }
+						}
+					],
+					"explicit": [
+						{
+							"id": "ChaosResist5",
+							"stats": { "base_chaos_damage_resistance_%": 30 }
+						},
+						{ "id": "SpellDamage2", "stats": { "spell_damage_+%": 10 } },
+						{
+							"id": "IncreasedEnergyShield4",
+							"stats": { "base_maximum_energy_shield": 15 }
+						},
+						{
+							"id": "LightningResist6",
+							"stats": { "base_lightning_damage_resistance_%": 39 }
+						},
+						{ "id": "IncreasedMana10", "stats": { "base_maximum_mana": 64 } }
+					],
+					"crafted": [
+						{
+							"id": "EinharMasterColdResist2",
+							"stats": { "base_cold_damage_resistance_%": 28 }
+						}
+					]
+				},
+				"implicitMods": ["+16 to Strength and Intelligence"],
+				"explicitMods": [
+					"10% increased Spell Damage",
+					"+15 to maximum Energy Shield",
+					"+64 to maximum Mana",
+					"+39% to Lightning Resistance",
+					"+30% to Chaos Resistance"
+				],
+				"mutatedMods": [],
+				"mutated": false,
+				"scourgeMods": [],
+				"crucibleMods": [],
+				"fracturedMods": [],
+				"craftedMods": ["+28% to Cold Resistance"],
+				"enchantMods": ["Allocates [fitness1212|Purity of Flesh]"],
+				"utilityMods": [],
+				"properties": [],
+				"additionalProperties": [],
+				"requirements": [
+					{
+						"name": "Level",
+						"values": [["55", 0]],
+						"displayMode": 0,
+						"type": 62
+					}
+				],
+				"league": "Covens",
+				"replica": false,
+				"verified": false,
+				"rarity": "Rare"
+			},
+			"itemSlot": 4
+		},
+		{
+			"itemData": {
+				"sockets": [
+					{ "group": 0, "attr": "G", "sColour": "W" },
+					{ "group": 0, "attr": "G", "sColour": "W" },
+					{ "group": 0, "attr": "G", "sColour": "W" },
+					{ "group": 0, "attr": "G", "sColour": "W" },
+					{ "group": 0, "attr": "G", "sColour": "W" },
+					{ "group": 1, "attr": "G", "sColour": "W" }
+				],
+				"vestigial": false,
+				"split": false,
+				"vestigialMods": [],
+				"searing": false,
+				"tangled": false,
+				"id": "4b791d8d92ef4715fccf2d2b7a466efacd39a6d7cb8e0780bc41dd0a2dd95d8d",
+				"inventoryId": "Weapon2",
+				"name": "Ghoul Spiker",
+				"frameTypeId": "Rare",
+				"frameType": 2,
+				"ilvl": 45,
+				"w": 2,
+				"h": 4,
+				"x": 0,
+				"y": 0,
+				"typeLine": "Highland Blade",
+				"baseType": "Highland Blade",
+				"identified": true,
+				"corrupted": false,
+				"fractured": false,
+				"synthesised": false,
+				"duplicated": false,
+				"mods": {
+					"implicit": [
+						{
+							"id": "IncreasedAccuracy2hSwordImplicit5",
+							"stats": { "local_accuracy_rating": 305 }
+						}
+					],
+					"explicit": [
+						{
+							"id": "LocalCriticalMultiplier1",
+							"stats": { "base_critical_strike_multiplier_+": 10 }
+						},
+						{ "id": "StunDuration4", "stats": { "base_stun_duration_+%": 29 } },
+						{
+							"id": "WeaponElementalDamageOnTwohandWeapon1",
+							"stats": { "elemental_damage_with_attack_skills_+%": 20 }
+						},
+						{
+							"id": "LocalIncreasedPhysicalDamagePercentAndAccuracyRating3",
+							"stats": {
+								"local_physical_damage_+%": 27,
+								"local_accuracy_rating": 50
+							}
+						}
+					]
+				},
+				"implicitMods": ["+305 to Accuracy Rating"],
+				"explicitMods": [
+					"27% increased Physical Damage",
+					"+10% to Global Critical Strike Multiplier",
+					"29% increased Stun Duration on Enemies",
+					"+50 to Accuracy Rating",
+					"20% increased Elemental Damage with Attack Skills"
+				],
+				"mutatedMods": [],
+				"mutated": false,
+				"scourgeMods": [],
+				"crucibleMods": [],
+				"fracturedMods": [],
+				"craftedMods": [],
+				"enchantMods": [],
+				"utilityMods": [],
+				"properties": [
+					{ "name": "Two Handed Sword", "values": [], "displayMode": 0 },
+					{
+						"name": "Physical Damage",
+						"values": [["57-107", 1]],
+						"displayMode": 0,
+						"type": 9
+					},
+					{
+						"name": "Critical Strike Chance",
+						"values": [["5.00%", 0]],
+						"displayMode": 0,
+						"type": 12
+					},
+					{
+						"name": "Attacks per Second",
+						"values": [["1.35", 0]],
+						"displayMode": 0,
+						"type": 13
+					},
+					{
+						"name": "Weapon Range: {0} metres",
+						"values": [["1.3", 0]],
+						"displayMode": 3,
+						"type": 14
+					}
+				],
+				"additionalProperties": [],
+				"requirements": [
+					{
+						"name": "Level",
+						"values": [["44", 0]],
+						"displayMode": 0,
+						"type": 62
+					},
+					{
+						"name": "Str",
+						"values": [["77", 0]],
+						"displayMode": 1,
+						"type": 63
+					},
+					{ "name": "Dex", "values": [["77", 0]], "displayMode": 1, "type": 64 }
+				],
+				"league": "Covens",
+				"replica": false,
+				"verified": false,
+				"rarity": "Rare"
+			},
+			"itemSlot": 15
+		},
+		{
+			"itemData": {
+				"sockets": [
+					{ "group": 0, "attr": "G", "sColour": "W" },
+					{ "group": 0, "attr": "G", "sColour": "W" },
+					{ "group": 1, "attr": "G", "sColour": "W" }
+				],
+				"vestigial": false,
+				"split": false,
+				"vestigialMods": [],
+				"searing": false,
+				"tangled": false,
+				"id": "9a00f10f91bc573ac9b4c8de709027b1bf586e894b3c04fe21ecd1baddb26742",
+				"inventoryId": "Offhand",
+				"name": "Redblade Banner",
+				"frameTypeId": "Unique",
+				"frameType": 3,
+				"ilvl": 62,
+				"w": 2,
+				"h": 4,
+				"x": 0,
+				"y": 0,
+				"typeLine": "Painted Tower Shield",
+				"baseType": "Painted Tower Shield",
+				"identified": true,
+				"corrupted": false,
+				"fractured": false,
+				"synthesised": false,
+				"duplicated": false,
+				"mods": {
+					"implicit": [
+						{
+							"id": "IncreasedLifeImplicitShield2",
+							"stats": { "base_maximum_life": 30 }
+						}
+					],
+					"explicit": [
+						{
+							"id": "IncreasedTauntDurationUniqueShieldStr4",
+							"stats": { "taunt_duration_+%": 20 }
+						},
+						{
+							"id": "EnduranceChargeDurationUniqueShieldStr4",
+							"stats": { "endurance_charge_duration_+%": 0 }
+						},
+						{
+							"id": "IncreasedLifeUniqueShieldStr4",
+							"stats": { "base_maximum_life": 59 }
+						},
+						{
+							"id": "AdditionalBlockChanceUniqueShieldStr4",
+							"stats": { "local_additional_block_chance_%": 5 }
+						},
+						{
+							"id": "WarcryCooldownSpeedUnique__1",
+							"stats": { "warcry_cooldown_speed_+%": 50 }
+						},
+						{
+							"id": "LocalIncreasedPhysicalDamageReductionRatingPercentUnique__9",
+							"stats": { "local_physical_damage_reduction_rating_+%": 83 }
+						},
+						{
+							"id": "WarcryInfiniteEnemyPowerUnique__1__",
+							"stats": { "warcries_have_infinite_power": 1 }
+						}
+					]
+				},
+				"implicitMods": ["+30 to maximum Life"],
+				"explicitMods": [
+					"83% increased Armour",
+					"+59 to maximum Life",
+					"20% increased Taunt Duration",
+					"+5% Chance to Block",
+					"50% increased Warcry Cooldown Recovery Rate",
+					"Warcries have infinite Power"
+				],
+				"mutatedMods": [],
+				"mutated": false,
+				"scourgeMods": [],
+				"crucibleMods": [],
+				"fracturedMods": [],
+				"craftedMods": [],
+				"enchantMods": [],
+				"utilityMods": [],
+				"properties": [
+					{
+						"name": "Quality",
+						"values": [["+3%", 1]],
+						"displayMode": 0,
+						"type": 6
+					},
+					{
+						"name": "Chance to Block",
+						"values": [["30%", 1]],
+						"displayMode": 0,
+						"type": 15
+					},
+					{
+						"name": "Armour",
+						"values": [["375", 1]],
+						"displayMode": 0,
+						"type": 16
+					}
+				],
+				"additionalProperties": [],
+				"requirements": [
+					{
+						"name": "Level",
+						"values": [["70", 0]],
+						"displayMode": 0,
+						"type": 62,
+						"suffix": "(gem)"
+					},
+					{
+						"name": "Str",
+						"values": [["155", 0]],
+						"displayMode": 1,
+						"type": 63,
+						"suffix": "(gem)"
+					},
+					{
+						"name": "Int",
+						"values": [["98", 0]],
+						"displayMode": 1,
+						"type": 65,
+						"suffix": "(gem)"
+					}
+				],
+				"league": "Covens",
+				"replica": false,
+				"verified": false,
+				"rarity": "Unique"
+			},
+			"itemSlot": 6
+		}
+	],
+	"flasks": [
+		{
+			"itemData": {
+				"sockets": [],
+				"vestigial": false,
+				"split": false,
+				"vestigialMods": [],
+				"searing": false,
+				"tangled": false,
+				"id": "fc88c1cf39ba5cd93bca53756dddf70eaaf97c4c5b5c1fa2679c13b4b0c59416",
+				"inventoryId": "Flask",
+				"name": "",
+				"frameTypeId": "Normal",
+				"frameType": 0,
+				"ilvl": 72,
+				"w": 1,
+				"h": 2,
+				"x": 3,
+				"y": 0,
+				"typeLine": "Amethyst Flask",
+				"baseType": "Amethyst Flask",
+				"identified": true,
+				"corrupted": false,
+				"fractured": false,
+				"synthesised": false,
+				"duplicated": false,
+				"implicitMods": [],
+				"explicitMods": [],
+				"mutatedMods": [],
+				"mutated": false,
+				"scourgeMods": [],
+				"crucibleMods": [],
+				"fracturedMods": [],
+				"craftedMods": [],
+				"enchantMods": [],
+				"utilityMods": ["+35% to Chaos Resistance"],
+				"properties": [
+					{
+						"name": "Lasts {0} Seconds",
+						"values": [["6.50", 0]],
+						"displayMode": 3
+					},
+					{
+						"name": "Consumes {0} of {1} Charges on use",
+						"values": [["35", 0], ["65", 0]],
+						"displayMode": 3
+					},
+					{
+						"name": "Currently has {0} Charges",
+						"values": [["65", 0]],
+						"displayMode": 3
+					}
+				],
+				"additionalProperties": [],
+				"requirements": [
+					{
+						"name": "Level",
+						"values": [["18", 0]],
+						"displayMode": 0,
+						"type": 62
+					}
+				],
+				"league": "Covens",
+				"replica": false,
+				"verified": false,
+				"rarity": "Normal"
+			},
+			"itemSlot": 14
+		},
+		{
+			"itemData": {
+				"sockets": [],
+				"vestigial": false,
+				"split": false,
+				"vestigialMods": [],
+				"searing": false,
+				"tangled": false,
+				"id": "6438e8f4f1192eb2db75073ad185ae58e86f804da243796fb0d705abc146b59a",
+				"inventoryId": "Flask",
+				"name": "",
+				"frameTypeId": "Magic",
+				"frameType": 1,
+				"ilvl": 42,
+				"w": 1,
+				"h": 2,
+				"x": 4,
+				"y": 0,
+				"typeLine": "Provisioned Granite Flask of the Crystal",
+				"baseType": "Granite Flask",
+				"identified": true,
+				"corrupted": false,
+				"fractured": false,
+				"synthesised": false,
+				"duplicated": false,
+				"mods": {
+					"explicit": [
+						{
+							"id": "FlaskBuffResistancesWhileHealing",
+							"stats": { "local_flask_resistances_+%_while_healing": 13 }
+						},
+						{
+							"id": "FlaskIncreasedRecoveryReducedEffect2_",
+							"stats": {
+								"local_charges_added_+%": 46,
+								"local_flask_effect_+%": -25
+							}
+						}
+					]
+				},
+				"implicitMods": [],
+				"explicitMods": [
+					"46% increased Charge Recovery",
+					"25% reduced effect",
+					"13% additional Elemental Resistances during Effect"
+				],
+				"mutatedMods": [],
+				"mutated": false,
+				"scourgeMods": [],
+				"crucibleMods": [],
+				"fracturedMods": [],
+				"craftedMods": [],
+				"enchantMods": [],
+				"utilityMods": ["+1500 to Armour"],
+				"properties": [
+					{
+						"name": "Lasts {0} Seconds",
+						"values": [["6", 0]],
+						"displayMode": 3
+					},
+					{
+						"name": "Consumes {0} of {1} Charges on use",
+						"values": [["30", 0], ["60", 0]],
+						"displayMode": 3
+					},
+					{
+						"name": "Currently has {0} Charges",
+						"values": [["60", 0]],
+						"displayMode": 3
+					}
+				],
+				"additionalProperties": [],
+				"requirements": [
+					{
+						"name": "Level",
+						"values": [["28", 0]],
+						"displayMode": 0,
+						"type": 62
+					}
+				],
+				"league": "Covens",
+				"replica": false,
+				"verified": false,
+				"rarity": "Magic"
+			},
+			"itemSlot": 14
+		},
+		{
+			"itemData": {
+				"sockets": [],
+				"vestigial": false,
+				"split": false,
+				"vestigialMods": [],
+				"searing": false,
+				"tangled": false,
+				"id": "6362ebd4c10c55bd90fb4fb81615e128145bdb2e5b566da3fe0c1f11af2e6bfb",
+				"inventoryId": "Flask",
+				"name": "",
+				"frameTypeId": "Normal",
+				"frameType": 0,
+				"ilvl": 46,
+				"w": 1,
+				"h": 2,
+				"x": 1,
+				"y": 0,
+				"typeLine": "Hallowed Life Flask",
+				"baseType": "Hallowed Life Flask",
+				"identified": true,
+				"corrupted": false,
+				"fractured": false,
+				"synthesised": false,
+				"duplicated": false,
+				"implicitMods": [],
+				"explicitMods": [],
+				"mutatedMods": [],
+				"mutated": false,
+				"scourgeMods": [],
+				"crucibleMods": [],
+				"fracturedMods": [],
+				"craftedMods": [],
+				"enchantMods": [],
+				"utilityMods": [],
+				"properties": [
+					{
+						"name": "Recovers {0} Life over {1} Seconds",
+						"values": [["1990", 0], ["4", 0]],
+						"displayMode": 3
+					},
+					{
+						"name": "Consumes {0} of {1} Charges on use",
+						"values": [["10", 0], ["30", 0]],
+						"displayMode": 3
+					},
+					{
+						"name": "Currently has {0} Charges",
+						"values": [["30", 0]],
+						"displayMode": 3
+					}
+				],
+				"additionalProperties": [],
+				"requirements": [
+					{
+						"name": "Level",
+						"values": [["42", 0]],
+						"displayMode": 0,
+						"type": 62
+					}
+				],
+				"league": "Covens",
+				"replica": false,
+				"verified": false,
+				"rarity": "Normal"
+			},
+			"itemSlot": 14
+		},
+		{
+			"itemData": {
+				"sockets": [],
+				"vestigial": false,
+				"split": false,
+				"vestigialMods": [],
+				"searing": false,
+				"tangled": false,
+				"id": "e247edac700fa019a3bac4764731dc2aa73de51bef9166df71b9ee91d5c79eff",
+				"inventoryId": "Flask",
+				"name": "",
+				"frameTypeId": "Normal",
+				"frameType": 0,
+				"ilvl": 4,
+				"w": 1,
+				"h": 2,
+				"x": 2,
+				"y": 0,
+				"typeLine": "Quicksilver Flask",
+				"baseType": "Quicksilver Flask",
+				"identified": true,
+				"corrupted": false,
+				"fractured": false,
+				"synthesised": false,
+				"duplicated": false,
+				"implicitMods": [],
+				"explicitMods": [],
+				"mutatedMods": [],
+				"mutated": false,
+				"scourgeMods": [],
+				"crucibleMods": [],
+				"fracturedMods": [],
+				"craftedMods": [],
+				"enchantMods": [],
+				"utilityMods": ["40% increased Movement Speed"],
+				"properties": [
+					{
+						"name": "Lasts {0} Seconds",
+						"values": [["6", 0]],
+						"displayMode": 3
+					},
+					{
+						"name": "Consumes {0} of {1} Charges on use",
+						"values": [["30", 0], ["60", 0]],
+						"displayMode": 3
+					},
+					{
+						"name": "Currently has {0} Charges",
+						"values": [["60", 0]],
+						"displayMode": 3
+					}
+				],
+				"additionalProperties": [],
+				"requirements": [
+					{
+						"name": "Level",
+						"values": [["4", 0]],
+						"displayMode": 0,
+						"type": 62
+					}
+				],
+				"league": "Covens",
+				"replica": false,
+				"verified": false,
+				"rarity": "Normal"
+			},
+			"itemSlot": 14
+		},
+		{
+			"itemData": {
+				"sockets": [],
+				"vestigial": false,
+				"split": false,
+				"vestigialMods": [],
+				"searing": false,
+				"tangled": false,
+				"id": "e32253fe94f45a22bed1b6c90550d3c23336fb63a2c7ffe1eccb3eb50075cd0c",
+				"inventoryId": "Flask",
+				"name": "",
+				"frameTypeId": "Magic",
+				"frameType": 1,
+				"ilvl": 63,
+				"w": 1,
+				"h": 2,
+				"x": 0,
+				"y": 0,
+				"typeLine": "Divine Mana Flask of the Cure",
+				"baseType": "Divine Mana Flask",
+				"identified": true,
+				"corrupted": false,
+				"fractured": false,
+				"synthesised": false,
+				"duplicated": false,
+				"mods": {
+					"explicit": [
+						{
+							"id": "FlaskPoisonImmunity3",
+							"stats": { "local_flask_poison_immunity_if_poisoned_s": 13 }
+						}
+					]
+				},
+				"implicitMods": [],
+				"explicitMods": [
+					"Grants Immunity to Poison for 13 seconds if used while Poisoned"
+				],
+				"mutatedMods": [],
+				"mutated": false,
+				"scourgeMods": [],
+				"crucibleMods": [],
+				"fracturedMods": [],
+				"craftedMods": [],
+				"enchantMods": [],
+				"utilityMods": [],
+				"properties": [
+					{
+						"name": "Recovers {0} Mana over {1} Seconds",
+						"values": [["1400", 0], ["5", 0]],
+						"displayMode": 3
+					},
+					{
+						"name": "Consumes {0} of {1} Charges on use",
+						"values": [["8", 0], ["42", 0]],
+						"displayMode": 3
+					},
+					{
+						"name": "Currently has {0} Charges",
+						"values": [["42", 0]],
+						"displayMode": 3
+					}
+				],
+				"additionalProperties": [],
+				"requirements": [
+					{
+						"name": "Level",
+						"values": [["60", 0]],
+						"displayMode": 0,
+						"type": 62
+					}
+				],
+				"league": "Covens",
+				"replica": false,
+				"verified": false,
+				"rarity": "Magic"
+			},
+			"itemSlot": 14
+		}
+	],
+	"jewels": []
+}

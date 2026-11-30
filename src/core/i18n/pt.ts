@@ -443,6 +443,21 @@ export const pt: Messages = {
 			pricesDenied:
 				"Os preços equivalentes precisam de acesso ao poe.ninja. Nada foi alterado.",
 		},
+		buildSites: {
+			title: "Sites de builds",
+			description:
+				"Buscas de troca a partir de personagens do poe.ninja e builds do pobb.in (PoE1).",
+			toggle: "Botões de troca",
+			toggleHint:
+				'Adiciona um botão "Negociar itens" às páginas de personagem do poe.ninja e às builds do pobb.in. Ele lista o equipamento da build, e cada item abre uma busca que você pode ajustar antes. Ativar pede permissão para ler poe.ninja, pobb.in e pathofexile.com.',
+			denied:
+				"Os botões de troca precisam de acesso a poe.ninja, pobb.in e pathofexile.com. Nada foi alterado.",
+			missingAccess:
+				"Os botões de troca estão ativos em outro navegador, mas este ainda não pode ler poe.ninja, pobb.in e pathofexile.com. Ative a chave para permitir.",
+			minPercent: "Mínimo inicial",
+			minPercentHint:
+				"O mínimo de cada mod começa nesta fração do valor do próprio item. Com 0 o mínimo fica vazio.",
+		},
 		trade: {
 			title: "Site de comércio",
 			tabTitles: "Títulos das abas",
@@ -515,6 +530,34 @@ export const pt: Messages = {
 		about: {
 			title: "Sobre e privacidade",
 			body: "O Exile Ledger guarda seus favoritos no seu navegador e os sincroniza pela conta do navegador. Ele não envia nada para outro lugar: sem análises, sem rastreamento, e nunca lê a sua sessão do Path of Exile. Ele só vê as buscas de comércio que a sua própria página faz.",
+		},
+	},
+	builds: {
+		open: "Negociar itens",
+		title: "Negociar os itens desta build",
+		close: "Fechar",
+		empty: "Ainda não há itens. Eles aparecem quando a página carrega a build.",
+		loading: "Carregando a lista de atributos do site de trocas…",
+		noAccess:
+			"A busca precisa de acesso a pathofexile.com. Ative os botões de troca na página de configurações do Exile Ledger para permitir.",
+		failed: "Não foi possível carregar a lista de atributos do site de trocas.",
+		retry: "Tentar de novo",
+		openSettings: "Abrir configurações",
+		back: "Todos os itens",
+		itemName: "Nome",
+		baseType: "Tipo base",
+		links: "Ligações",
+		league: "Liga",
+		minimum: "Mínimo",
+		noStat: "Não está no site de trocas",
+		search: "Buscar no site de trocas",
+		kinds: {
+			enchant: "encantamento",
+			implicit: "implícito",
+			fractured: "fraturado",
+			explicit: "explícito",
+			crafted: "fabricado",
+			rune: "runa",
 		},
 	},
 	popup: {

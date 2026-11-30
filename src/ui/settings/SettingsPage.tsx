@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useState } from "preact/hooks";
+import { MIN_PERCENT } from "../../core/builds/draft";
 import {
 	type Backup,
 	backupSettings,
@@ -60,6 +61,9 @@ export interface SettingsPageProps {
 	/** Asks for the trade sites, for background watcher checks. */
 	requestTradeAccess: () => Promise<boolean>;
 	hasTradeAccess: () => Promise<boolean>;
+	/** Asks for poe.ninja, pobb.in and the trade site's stat list, for trade buttons on build sites. */
+	requestBuildAccess: () => Promise<boolean>;
+	hasBuildAccess: () => Promise<boolean>;
 	/** Asks for the notifications permission; resolves to whether it was granted. */
 	requestNotifications: () => Promise<boolean>;
 	hasNotifications: () => Promise<boolean>;
@@ -382,6 +386,8 @@ export function SettingsPage({
 	hasPricingAccess,
 	requestTradeAccess,
 	hasTradeAccess,
+	requestBuildAccess,
+	hasBuildAccess,
 	requestNotifications,
 	hasNotifications,
 	version,
@@ -401,6 +407,13 @@ export function SettingsPage({
 	const [tradeAccess, setTradeAccess] = useState<boolean | null>(null);
 	const [tradeDenied, setTradeDenied] = useState(false);
 	const [notifyDenied, setNotifyDenied] = useState(false);
+	const [buildDenied, setBuildDenied] = useState(false);
+	const [buildAccess, setBuildAccess] = useState<boolean | null>(null);
+	useEffect(() => {
+		hasBuildAccess().then(setBuildAccess, () => setBuildAccess(null));
+	}, [hasBuildAccess]);
+	// Like prices: the setting syncs, the permission does not.
+	const buildMissingAccess = prefs.buildTrade && buildAccess === false;
 	const [notifyAccess, setNotifyAccess] = useState<boolean | null>(null);
 	useEffect(() => {
 		hasNotifications().then(setNotifyAccess, () => setNotifyAccess(null));
@@ -645,6 +658,55 @@ export function SettingsPage({
 					{pricingDenied && (
 						<Notice tone="error">{s.results.pricesDenied}</Notice>
 					)}
+				</Section>
+
+				<Section
+					title={s.buildSites.title}
+					description={s.buildSites.description}
+				>
+					<Field label={s.buildSites.toggle} hint={s.buildSites.toggleHint}>
+						<Toggle
+							label={s.buildSites.toggle}
+							checked={prefs.buildTrade && !buildMissingAccess}
+							onChange={async (buildTrade) => {
+								if (buildTrade && !(await requestBuildAccess())) {
+									setBuildDenied(true);
+									return;
+								}
+								if (buildTrade) setBuildAccess(true);
+								setBuildDenied(false);
+								settings.save({ buildTrade });
+							}}
+						/>
+					</Field>
+					{buildMissingAccess && !buildDenied && (
+						<Notice tone="error">{s.buildSites.missingAccess}</Notice>
+					)}
+					{buildDenied && <Notice tone="error">{s.buildSites.denied}</Notice>}
+					<Field
+						label={s.buildSites.minPercent}
+						hint={s.buildSites.minPercentHint}
+					>
+						<div class="flex items-center gap-3">
+							<input
+								type="range"
+								aria-label={s.buildSites.minPercent}
+								min={MIN_PERCENT.min}
+								max={MIN_PERCENT.max}
+								step={5}
+								value={prefs.buildMinPercent}
+								class="w-40 accent-ledger-gold"
+								onChange={(e) =>
+									settings.save({
+										buildMinPercent: Number(e.currentTarget.value),
+									})
+								}
+							/>
+							<span class="w-14 text-right text-[13px] text-ledger-muted tabular-nums">
+								{prefs.buildMinPercent}%
+							</span>
+						</div>
+					</Field>
 				</Section>
 
 				<Section title={s.trade.title}>

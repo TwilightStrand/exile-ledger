@@ -429,6 +429,21 @@ export const fr: Messages = {
 			pricesDenied:
 				"Les prix équivalents ont besoin d'un accès à poe.ninja. Rien n'a été modifié.",
 		},
+		buildSites: {
+			title: "Sites de builds",
+			description:
+				"Recherches d'échange depuis les personnages poe.ninja et les builds pobb.in (PoE1).",
+			toggle: "Boutons d'échange",
+			toggleHint:
+				"Ajoute un bouton « Échanger les objets » aux pages de personnage de poe.ninja et aux builds pobb.in. Il liste l'équipement du build, et chaque objet ouvre une recherche que vous pouvez ajuster d'abord. L'activer demande la permission de lire poe.ninja, pobb.in et pathofexile.com.",
+			denied:
+				"Les boutons d'échange ont besoin d'accéder à poe.ninja, pobb.in et pathofexile.com. Rien n'a été modifié.",
+			missingAccess:
+				"Les boutons d'échange sont activés dans un autre navigateur, mais celui-ci n'a pas encore le droit de lire poe.ninja, pobb.in et pathofexile.com. Activez l'interrupteur pour l'autoriser.",
+			minPercent: "Minimum de départ",
+			minPercentHint:
+				"Le minimum de chaque mod part de cette part de la valeur de l'objet. À 0, le minimum reste vide.",
+		},
 		trade: {
 			title: "Site de commerce",
 			tabTitles: "Titres des onglets",
@@ -503,6 +518,36 @@ export const fr: Messages = {
 		about: {
 			title: "À propos et confidentialité",
 			body: "Exile Ledger garde vos favoris dans votre navigateur et les synchronise via votre compte de navigateur. Il n'envoie rien ailleurs : pas d'analyse, pas de suivi, et il ne lit jamais votre session Path of Exile. Il ne voit que les recherches de commerce que votre propre page effectue.",
+		},
+	},
+	builds: {
+		open: "Échanger les objets",
+		title: "Échanger les objets de ce build",
+		close: "Fermer",
+		empty:
+			"Pas encore d'objets. Ils apparaissent une fois le build chargé par la page.",
+		loading: "Chargement de la liste des statistiques du site d'échange…",
+		noAccess:
+			"La recherche a besoin d'accéder à pathofexile.com. Activez les boutons d'échange dans les réglages d'Exile Ledger pour l'autoriser.",
+		failed:
+			"Impossible de charger la liste des statistiques du site d'échange.",
+		retry: "Réessayer",
+		openSettings: "Ouvrir les réglages",
+		back: "Tous les objets",
+		itemName: "Nom",
+		baseType: "Type de base",
+		links: "Liens",
+		league: "Ligue",
+		minimum: "Minimum",
+		noStat: "Absent du site d'échange",
+		search: "Rechercher sur le site d'échange",
+		kinds: {
+			enchant: "enchantement",
+			implicit: "implicite",
+			fractured: "fracturé",
+			explicit: "explicite",
+			crafted: "artisanal",
+			rune: "rune",
 		},
 	},
 	popup: {

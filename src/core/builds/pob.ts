@@ -1,0 +1,232 @@
+import type { ModKind, Rarity } from "../tradeApi";
+import {
+	type BuildItem,
+	type BuildMod,
+	hasLocalMods,
+	linksOf,
+} from "./buildItem";
+
+/**
+ * Path of Building codes are zlib-compressed XML in URL-safe base64. Returns
+ * null for anything that does not decode, so a damaged code shows a message
+ * instead of throwing.
+ */
+export async function decodePobCode(code: string): Promise<string | null> {
+	try {
+		const base64 = code.trim().replace(/-/g, "+").replace(/_/g, "/");
+		const binary = atob(base64 + "=".repeat((4 - (base64.length % 4)) % 4));
+		const bytes = Uint8Array.from(binary, (c) => c.charCodeAt(0));
+		const stream = new Blob([bytes])
+			.stream()
+			.pipeThrough(new DecompressionStream("deflate"));
+		return await new Response(stream).text();
+	} catch {
+		return null;
+	}
+}
+
+const ENTITIES: Record<string, string> = {
+	amp: "&",
+	lt: "<",
+	gt: ">",
+	quot: '"',
+	apos: "'",
+};
+
+function unescapeXml(text: string): string {
+	return text.replace(/&(#x[0-9a-f]+|#\d+|\w+);/gi, (whole, code: string) => {
+		if (code.startsWith("#x") || code.startsWith("#X"))
+			return String.fromCodePoint(Number.parseInt(code.slice(2), 16));
+		if (code.startsWith("#"))
+			return String.fromCodePoint(Number.parseInt(code.slice(1), 10));
+		return ENTITIES[code] ?? whole;
+	});
+}
+
+function attr(tag: string, name: string): string | null {
+	const match = new RegExp(`\\b${name}="([^"]*)"`).exec(tag);
+	return match?.[1] === undefined ? null : unescapeXml(match[1]);
+}
+
+const RARITIES: Record<string, Rarity> = {
+	NORMAL: "Normal",
+	MAGIC: "Magic",
+	RARE: "Rare",
+	UNIQUE: "Unique",
+};
+
+/** Kind tokens Path of Building puts in front of a mod line. */
+const KIND_TOKENS: Record<string, ModKind> = {
+	crafted: "crafted",
+	fractured: "fractured",
+	enchant: "enchant",
+	// Searing Exarch and Eater of Worlds mods are implicits on the trade site.
+	exarch: "implicit",
+	eater: "implicit",
+};
+
+/** Item lines that describe state rather than a mod. */
+const STATE_LINES = new Set([
+	"Corrupted",
+	"Mirrored",
+	"Split",
+	"Unidentified",
+	"Fractured Item",
+	"Synthesised Item",
+]);
+
+/** Path of Building's default roll when a line has a range but no {range:} token. */
+const DEFAULT_RANGE = 0.5;
+
+function rolled(min: number, max: number, range: number): string {
+	const value = min + (max - min) * range;
+	const integral = Number.isInteger(min) && Number.isInteger(max);
+	return String(integral ? Math.round(value) : Math.round(value * 100) / 100);
+}
+
+interface ModLine {
+	text: string;
+	kind: ModKind | null;
+	variants: number[] | null;
+}
+
+function parseModLine(line: string): ModLine {
+	let rest = line;
+	let kind: ModKind | null = null;
+	let variants: number[] | null = null;
+	let range = DEFAULT_RANGE;
+	for (;;) {
+		const token = /^\{([a-z_]+)(?::([^}]*))?\}/.exec(rest);
+		if (!token) break;
+		const [whole, name = "", value = ""] = token;
+		rest = rest.slice(whole.length);
+		if (name === "variant")
+			variants = value.split(",").map((n) => Number.parseInt(n, 10));
+		else if (name === "range") {
+			const parsed = Number.parseFloat(value);
+			if (Number.isFinite(parsed)) range = parsed;
+		} else kind = KIND_TOKENS[name] ?? kind;
+	}
+	const text = rest.replace(
+		/\((-?\d+(?:\.\d+)?)-(-?\d+(?:\.\d+)?)\)/g,
+		(_, min: string, max: string) =>
+			rolled(Number.parseFloat(min), Number.parseFloat(max), range),
+	);
+	return { text: text.trim(), kind, variants };
+}
+
+/** One item's text as Path of Building stores it, for the slot it is equipped in. */
+export function parsePobItem(raw: string, slot: string): BuildItem | null {
+	const lines = unescapeXml(raw.replace(/<ModRange\b[^>]*\/>/g, ""))
+		.split(/\r?\n/)
+		.map((line) => line.trim())
+		.filter(Boolean);
+	const rarity = RARITIES[/^Rarity: (\w+)/.exec(lines[0] ?? "")?.[1] ?? ""];
+	if (!rarity) return null;
+	const named = rarity === "Rare" || rarity === "Unique";
+	const name = named ? (lines[1] ?? "") : "";
+	const baseType =
+		rarity === "Magic" ? null : ((named ? lines[2] : lines[1]) ?? null);
+
+	let selected: number | null = null;
+	let links = 0;
+	let corrupted = false;
+	let implicitsLeft: number | null = null;
+	const mods: BuildMod[] = [];
+	for (const line of lines.slice(named ? 3 : 2)) {
+		if (implicitsLeft === null) {
+			const variant = /^Selected Variant: (\d+)/.exec(line);
+			if (variant?.[1]) selected = Number.parseInt(variant[1], 10);
+			const sockets = /^Sockets: (.+)/.exec(line);
+			if (sockets?.[1]) links = linksOf(sockets[1]);
+			const implicits = /^Implicits: (\d+)/.exec(line);
+			if (implicits?.[1]) implicitsLeft = Number.parseInt(implicits[1], 10);
+			continue;
+		}
+		if (STATE_LINES.has(line)) {
+			if (line === "Corrupted") corrupted = true;
+			continue;
+		}
+		const mod = parseModLine(line);
+		const implicit = implicitsLeft > 0;
+		if (implicit) implicitsLeft--;
+		if (mod.variants && selected !== null && !mod.variants.includes(selected))
+			continue;
+		if (!mod.text) continue;
+		mods.push({
+			kind: mod.kind ?? (implicit ? "implicit" : "explicit"),
+			text: mod.text,
+		});
+	}
+	return {
+		slot,
+		rarity,
+		name,
+		baseType,
+		mods,
+		links,
+		corrupted,
+		local: hasLocalMods(slot, baseType),
+	};
+}
+
+/** Slots worth searching for; weapon swap sets are left out unless the build uses them. */
+function equippedSlots(xml: string): [slot: string, itemId: string][] {
+	const items = /<Items\b([^>]*)>/.exec(xml)?.[1] ?? "";
+	const active = attr(items, "activeItemSet");
+	const sets = [...xml.matchAll(/<ItemSet\b([^>]*)>([\s\S]*?)<\/ItemSet>/g)];
+	const set =
+		sets.find(([, tag = ""]) => attr(tag, "id") === active) ?? sets[0];
+	const scope = set?.[2] ?? xml;
+	const swaps = set
+		? attr(set[1] ?? "", "useSecondWeaponSet") === "true"
+		: false;
+	return [...scope.matchAll(/<Slot\b([^>]*)\/>/g)].flatMap(([, tag = ""]) => {
+		const name = attr(tag, "name");
+		const itemId = attr(tag, "itemId");
+		if (!name || !itemId || itemId === "0") return [];
+		if (/Swap/.test(name) && !swaps) return [];
+		return [[name, itemId]];
+	});
+}
+
+/** Jewels socketed in the active passive tree. */
+function treeJewels(xml: string): [slot: string, itemId: string][] {
+	const tree = /<Tree\b([^>]*)>([\s\S]*?)<\/Tree>/.exec(xml);
+	if (!tree) return [];
+	const specs = [
+		...(tree[2] ?? "").matchAll(/<Spec\b[^>]*>([\s\S]*?)<\/Spec>/g),
+	];
+	const index = Number.parseInt(attr(tree[1] ?? "", "activeSpec") ?? "1", 10);
+	const spec = specs[index - 1] ?? specs[0];
+	return [...(spec?.[1] ?? "").matchAll(/<Socket\b([^>]*)\/>/g)].flatMap(
+		([, tag = ""]) => {
+			const itemId = attr(tag, "itemId");
+			return itemId && itemId !== "0" ? [["Jewel", itemId]] : [];
+		},
+	);
+}
+
+/** Every equipped item and tree jewel in a decoded Path of Building build. */
+export function parsePobBuild(xml: string): BuildItem[] {
+	const texts = new Map<string, string>();
+	for (const [, tag = "", body = ""] of xml.matchAll(
+		/<Item\b([^>]*)>([\s\S]*?)<\/Item>/g,
+	)) {
+		const id = attr(tag, "id");
+		if (id) texts.set(id, body);
+	}
+	return [...equippedSlots(xml), ...treeJewels(xml)].flatMap(
+		([slot, itemId]) => {
+			const text = texts.get(itemId);
+			const item = text === undefined ? null : parsePobItem(text, slot);
+			return item ? [item] : [];
+		},
+	);
+}
+
+/** The build id from a pobb.in page path, such as "uAAxQhuzsKah" in "/uAAxQhuzsKah". */
+export function pobbBuildId(pathname: string): string | null {
+	const match = /^\/([A-Za-z0-9_-]{6,})\/?$/.exec(pathname);
+	return match?.[1] ?? null;
+}

@@ -1,12 +1,14 @@
 import * as v from "valibot";
 import { browser } from "wxt/browser";
 import { defineBackground } from "wxt/utils/define-background";
+import { syncBuildScripts, tradeStats } from "../background/buildSites";
 import { notify, startNotifications } from "../background/notifications";
 import { startWatchers } from "../background/watchers";
 import {
 	OpenSettingsSchema,
 	PRICING_ACCESS_KEY,
 	RatesRequestSchema,
+	TradeStatsRequestSchema,
 } from "../core/messages";
 import { OFF_STATUS, type SyncStatus, syncOnce } from "../core/syncEngine";
 import { getRates, NINJA_ORIGIN } from "../pricing/ratesService";
@@ -42,6 +44,7 @@ export default defineBackground(() => {
 	startWatchers((events) => {
 		notify(events).catch(() => {});
 	});
+	syncBuildScripts();
 	let timer: ReturnType<typeof setTimeout> | undefined;
 	let running = false;
 	let rerun = false;
@@ -106,6 +109,12 @@ export default defineBackground(() => {
 				browser.runtime.openOptionsPage().catch(() => {});
 				return undefined;
 			}
+			if (v.is(TradeStatsRequestSchema, message)) {
+				tradeStats().then(sendResponse, () =>
+					sendResponse({ status: "failed" }),
+				);
+				return true;
+			}
 			const request = v.safeParse(RatesRequestSchema, message);
 			if (!request.success) return undefined;
 			// sendResponse plus `return true` is the async reply form every
@@ -118,7 +127,12 @@ export default defineBackground(() => {
 		},
 	);
 
+	browser.permissions.onRemoved.addListener(() => {
+		syncBuildScripts();
+	});
+
 	browser.permissions.onAdded.addListener((granted) => {
+		syncBuildScripts();
 		if (granted.origins?.includes(NINJA_ORIGIN)) {
 			// Best effort: open tabs also retry on their next settings change.
 			browser.storage.local

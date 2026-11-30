@@ -427,6 +427,21 @@ export const en = {
 			pricesDenied:
 				"Equivalent prices need access to poe.ninja. Nothing was changed.",
 		},
+		buildSites: {
+			title: "Build sites",
+			description:
+				"Trade searches from poe.ninja characters and pobb.in builds (PoE1).",
+			toggle: "Trade buttons",
+			toggleHint:
+				"Adds a Trade items button to poe.ninja character pages and pobb.in builds. It lists the build's gear, and each item opens a trade search you can adjust first. Turning this on asks permission to read poe.ninja, pobb.in and pathofexile.com.",
+			denied:
+				"Trade buttons need access to poe.ninja, pobb.in and pathofexile.com. Nothing was changed.",
+			missingAccess:
+				"Trade buttons are on in another browser, but this one has not been allowed to read poe.ninja, pobb.in and pathofexile.com. Turn the switch on to allow it.",
+			minPercent: "Starting minimum",
+			minPercentHint:
+				"Each mod's minimum starts at this share of the item's own roll. At 0 the minimum is left empty.",
+		},
 		trade: {
 			title: "Trade site",
 			tabTitles: "Tab titles",
@@ -498,6 +513,34 @@ export const en = {
 		about: {
 			title: "About and privacy",
 			body: "Exile Ledger keeps your bookmarks in your browser and syncs them through your browser account. It sends nothing anywhere else: no analytics, no tracking, and it never reads your Path of Exile session. It only sees the trade searches your own page makes.",
+		},
+	},
+	builds: {
+		open: "Trade items",
+		title: "Trade this build's items",
+		close: "Close",
+		empty: "No items yet. They appear once the page has loaded the build.",
+		loading: "Loading the trade site's stat list…",
+		noAccess:
+			"Searching needs access to pathofexile.com. Turn on trade buttons on Exile Ledger's settings page to allow it.",
+		failed: "Could not load the trade site's stat list.",
+		retry: "Try again",
+		openSettings: "Open settings",
+		back: "All items",
+		itemName: "Name",
+		baseType: "Base type",
+		links: "Links",
+		league: "League",
+		minimum: "Minimum",
+		noStat: "Not on the trade site",
+		search: "Search on trade site",
+		kinds: {
+			enchant: "enchant",
+			implicit: "implicit",
+			fractured: "fractured",
+			explicit: "explicit",
+			crafted: "crafted",
+			rune: "rune",
 		},
 	},
 	popup: {

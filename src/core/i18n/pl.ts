@@ -448,6 +448,21 @@ export const pl: Messages = {
 			pricesDenied:
 				"Ceny w przeliczeniu wymagają dostępu do poe.ninja. Nic nie zmieniono.",
 		},
+		buildSites: {
+			title: "Strony z buildami",
+			description:
+				"Wyszukiwanie handlu z postaci poe.ninja i buildów pobb.in (PoE1).",
+			toggle: "Przyciski handlu",
+			toggleHint:
+				"Dodaje przycisk „Handluj przedmiotami” do stron postaci na poe.ninja i buildów na pobb.in. Pokazuje ekwipunek buildu, a każdy przedmiot otwiera wyszukiwanie, które możesz najpierw dostosować. Włączenie prosi o zgodę na odczyt poe.ninja, pobb.in i pathofexile.com.",
+			denied:
+				"Przyciski handlu wymagają dostępu do poe.ninja, pobb.in i pathofexile.com. Nic nie zmieniono.",
+			missingAccess:
+				"Przyciski handlu są włączone w innej przeglądarce, ale ta nie może jeszcze czytać poe.ninja, pobb.in i pathofexile.com. Włącz przełącznik, aby na to zezwolić.",
+			minPercent: "Początkowe minimum",
+			minPercentHint:
+				"Minimum każdego modu zaczyna się od tej części wartości na samym przedmiocie. Przy 0 minimum pozostaje puste.",
+		},
 		trade: {
 			title: "Strona handlu",
 			tabTitles: "Tytuły kart",
@@ -520,6 +535,34 @@ export const pl: Messages = {
 		about: {
 			title: "O rozszerzeniu i prywatność",
 			body: "Exile Ledger przechowuje Twoje zakładki w przeglądarce i synchronizuje je przez konto przeglądarki. Nie wysyła niczego nigdzie indziej: bez analityki, bez śledzenia, i nigdy nie odczytuje Twojej sesji Path of Exile. Widzi tylko wyszukiwania handlowe, które wykonuje Twoja własna strona.",
+		},
+	},
+	builds: {
+		open: "Handluj przedmiotami",
+		title: "Handluj przedmiotami tego buildu",
+		close: "Zamknij",
+		empty: "Nie ma jeszcze przedmiotów. Pojawią się, gdy strona wczyta build.",
+		loading: "Wczytywanie listy statystyk strony handlu…",
+		noAccess:
+			"Wyszukiwanie wymaga dostępu do pathofexile.com. Włącz przyciski handlu w ustawieniach Exile Ledger, aby na to zezwolić.",
+		failed: "Nie udało się wczytać listy statystyk strony handlu.",
+		retry: "Spróbuj ponownie",
+		openSettings: "Otwórz ustawienia",
+		back: "Wszystkie przedmioty",
+		itemName: "Nazwa",
+		baseType: "Typ bazowy",
+		links: "Połączenia",
+		league: "Liga",
+		minimum: "Minimum",
+		noStat: "Brak na stronie handlu",
+		search: "Szukaj na stronie handlu",
+		kinds: {
+			enchant: "zaklęcie",
+			implicit: "wrodzony",
+			fractured: "pęknięty",
+			explicit: "jawny",
+			crafted: "wytworzony",
+			rune: "runa",
 		},
 	},
 	popup: {

@@ -412,6 +412,20 @@ export const ko: Messages = {
 			pricesDenied:
 				"환산 가격에는 poe.ninja 접근 권한이 필요합니다. 변경된 것은 없습니다.",
 		},
+		buildSites: {
+			title: "빌드 사이트",
+			description: "poe.ninja 캐릭터와 pobb.in 빌드에서 거래 검색(PoE1).",
+			toggle: "거래 버튼",
+			toggleHint:
+				"poe.ninja 캐릭터 페이지와 pobb.in 빌드에 '아이템 거래' 버튼을 추가합니다. 빌드의 장비를 보여 주고, 각 아이템은 먼저 조정할 수 있는 거래 검색을 엽니다. 켜면 poe.ninja, pobb.in, pathofexile.com을 읽을 권한을 요청합니다.",
+			denied:
+				"거래 버튼에는 poe.ninja, pobb.in, pathofexile.com 접근 권한이 필요합니다. 아무것도 변경되지 않았습니다.",
+			missingAccess:
+				"다른 브라우저에서는 거래 버튼이 켜져 있지만, 이 브라우저는 아직 poe.ninja, pobb.in, pathofexile.com을 읽을 수 없습니다. 스위치를 켜서 허용하세요.",
+			minPercent: "시작 최솟값",
+			minPercentHint:
+				"각 모드의 최솟값은 아이템 자체 수치의 이 비율에서 시작합니다. 0이면 최솟값을 비워 둡니다.",
+		},
 		trade: {
 			title: "거래 사이트",
 			tabTitles: "탭 제목",
@@ -483,6 +497,34 @@ export const ko: Messages = {
 		about: {
 			title: "정보 및 개인정보",
 			body: "Exile Ledger는 북마크를 브라우저에 보관하고 브라우저 계정을 통해 동기화합니다. 그 외에는 어디에도 전송하지 않습니다. 분석도, 추적도 없으며 Path of Exile 세션을 읽지도 않습니다. 사용자의 페이지가 보내는 거래 검색만 볼 수 있습니다.",
+		},
+	},
+	builds: {
+		open: "아이템 거래",
+		title: "이 빌드의 아이템 거래",
+		close: "닫기",
+		empty: "아직 아이템이 없습니다. 페이지가 빌드를 불러오면 표시됩니다.",
+		loading: "거래소 속성 목록을 불러오는 중…",
+		noAccess:
+			"검색하려면 pathofexile.com 접근 권한이 필요합니다. Exile Ledger 설정 페이지에서 거래 버튼을 켜서 허용하세요.",
+		failed: "거래소 속성 목록을 불러오지 못했습니다.",
+		retry: "다시 시도",
+		openSettings: "설정 열기",
+		back: "모든 아이템",
+		itemName: "이름",
+		baseType: "기본 유형",
+		links: "연결",
+		league: "리그",
+		minimum: "최솟값",
+		noStat: "거래소에 없음",
+		search: "거래소에서 검색",
+		kinds: {
+			enchant: "인챈트",
+			implicit: "암시적",
+			fractured: "분열된",
+			explicit: "명시적",
+			crafted: "제작",
+			rune: "룬",
 		},
 	},
 	popup: {

@@ -1,4 +1,5 @@
 import * as v from "valibot";
+import { StatEntriesSchema } from "./builds/stats";
 import { WatcherOpSchema } from "./watcherOps";
 
 /** Content script to background: rates for one game and league. */
@@ -51,3 +52,19 @@ export const WatcherWriteSchema = v.object({
 	ops: v.array(WatcherOpSchema),
 });
 export type WatcherWrite = v.InferOutput<typeof WatcherWriteSchema>;
+
+/**
+ * Content script to background: the trade site's stat list, which content
+ * scripts on poe.ninja and pobb.in cannot fetch themselves (pathofexile.com
+ * sends no CORS headers). Replies with a TradeStatsReply.
+ */
+export const TradeStatsRequestSchema = v.object({
+	type: v.literal("exile-ledger:trade-stats"),
+});
+
+export const TradeStatsReplySchema = v.variant("status", [
+	v.object({ status: v.literal("ok"), entries: StatEntriesSchema }),
+	v.object({ status: v.literal("no-access") }),
+	v.object({ status: v.literal("failed") }),
+]);
+export type TradeStatsReply = v.InferOutput<typeof TradeStatsReplySchema>;

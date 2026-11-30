@@ -396,6 +396,20 @@ export const zh: Messages = {
 				"标注因物品等级而无法达到底子插槽数的物品，例如永远不可能有 6 个插槽的 6 孔底子。",
 			pricesDenied: "等值价格需要访问 poe.ninja。未作任何更改。",
 		},
+		buildSites: {
+			title: "流派网站",
+			description: "从 poe.ninja 角色和 pobb.in 流派发起交易搜索（PoE1）。",
+			toggle: "交易按钮",
+			toggleHint:
+				"在 poe.ninja 角色页面和 pobb.in 流派上添加“交易物品”按钮。它会列出流派的装备，每件物品都会打开一个可先调整的交易搜索。开启时会请求读取 poe.ninja、pobb.in 和 pathofexile.com 的权限。",
+			denied:
+				"交易按钮需要访问 poe.ninja、pobb.in 和 pathofexile.com。未做任何更改。",
+			missingAccess:
+				"交易按钮已在另一个浏览器中开启，但此浏览器尚未获准读取 poe.ninja、pobb.in 和 pathofexile.com。打开开关即可允许。",
+			minPercent: "起始最小值",
+			minPercentHint:
+				"每个词缀的最小值从物品自身数值的这个比例开始。为 0 时不设最小值。",
+		},
 		trade: {
 			title: "交易网站",
 			tabTitles: "标签页标题",
@@ -461,6 +475,34 @@ export const zh: Messages = {
 		about: {
 			title: "关于与隐私",
 			body: "Exile Ledger 将你的书签保存在浏览器中，并通过你的浏览器账户同步。它不会向其他任何地方发送数据：没有分析，没有跟踪，也绝不会读取你的 Path of Exile 会话。它只能看到你自己的页面发出的交易搜索。",
+		},
+	},
+	builds: {
+		open: "交易物品",
+		title: "交易此流派的物品",
+		close: "关闭",
+		empty: "还没有物品。页面加载流派后会显示。",
+		loading: "正在加载交易网站的属性列表…",
+		noAccess:
+			"搜索需要访问 pathofexile.com。请在 Exile Ledger 设置页面开启交易按钮以允许访问。",
+		failed: "无法加载交易网站的属性列表。",
+		retry: "重试",
+		openSettings: "打开设置",
+		back: "所有物品",
+		itemName: "名称",
+		baseType: "基底类型",
+		links: "连接",
+		league: "赛季",
+		minimum: "最小值",
+		noStat: "交易网站上没有此属性",
+		search: "在交易网站搜索",
+		kinds: {
+			enchant: "附魔",
+			implicit: "固有",
+			fractured: "破裂",
+			explicit: "词缀",
+			crafted: "工艺",
+			rune: "符文",
 		},
 	},
 	popup: {

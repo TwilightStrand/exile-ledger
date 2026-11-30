@@ -1,0 +1,110 @@
+import type { TradeQuery } from "../query";
+import type { ModKind } from "../tradeApi";
+import type { BuildItem } from "./buildItem";
+import { matchMod, type StatIndex } from "./stats";
+
+export const MIN_PERCENT = { min: 0, max: 100, default: 80 } as const;
+
+export interface DraftFilter {
+	kind: ModKind;
+	text: string;
+	/** Null when no trade stat matches the line; such lines are shown but never searched. */
+	id: string | null;
+	/** The item's own roll. */
+	value: number | null;
+	min: number | null;
+	enabled: boolean;
+}
+
+/** What the search will ask for; the editor changes it before the trade site opens. */
+export interface Draft {
+	useName: boolean;
+	useBase: boolean;
+	useLinks: boolean;
+	filters: DraftFilter[];
+}
+
+/**
+ * Rounded down so the item's own roll always passes its filter, but never to
+ * 0 for a whole-number roll: "+1 to Maximum Endurance Charges" at 80% is
+ * still 1, as a minimum of 0 would match items without the mod.
+ */
+export function minFor(value: number | null, percent: number): number | null {
+	if (value === null || value <= 0 || percent <= 0) return null;
+	const scaled = (value * percent) / 100;
+	return Number.isInteger(value)
+		? Math.max(1, Math.floor(scaled))
+		: Math.floor(scaled * 10) / 10;
+}
+
+/** Kinds searched by default; implicits and enchants usually come with the base or get swapped. */
+const SEARCHED_KINDS: readonly ModKind[] = ["explicit", "crafted", "fractured"];
+
+/**
+ * A loose first search: rares by base and their mods at a share of each
+ * roll, uniques by name with every mod listed but unticked, since the name
+ * already pins them down. Five and six links are kept, as they cost more
+ * than the item.
+ */
+export function draftFor(
+	item: BuildItem,
+	index: StatIndex,
+	percent: number = MIN_PERCENT.default,
+): Draft {
+	const unique = item.rarity === "Unique";
+	return {
+		useName: unique && item.name !== "",
+		useBase: item.baseType !== null,
+		useLinks: item.links >= 5,
+		filters: item.mods.map((mod) => {
+			const match = matchMod(index, mod, item.local);
+			return {
+				kind: mod.kind,
+				text: mod.text,
+				id: match?.id ?? null,
+				value: match?.value ?? null,
+				min: minFor(match?.value ?? null, percent),
+				enabled: match !== null && !unique && SEARCHED_KINDS.includes(mod.kind),
+			};
+		}),
+	};
+}
+
+/**
+ * The trade query for a draft. Unticked stats go in disabled, so they show
+ * on the trade site ready to tick instead of having to be found again.
+ */
+export function queryFor(item: BuildItem, draft: Draft): TradeQuery {
+	const filters = draft.filters.flatMap((f) =>
+		f.id === null
+			? []
+			: [
+					{
+						id: f.id,
+						...(f.min === null ? {} : { value: { min: f.min } }),
+						disabled: !f.enabled,
+					},
+				],
+	);
+	const queryFilters: Record<string, unknown> = {};
+	if (item.rarity === "Unique")
+		queryFilters.type_filters = {
+			filters: { rarity: { option: "unique" } },
+		};
+	if (draft.useLinks && item.links > 0)
+		queryFilters.socket_filters = {
+			filters: { links: { min: item.links } },
+		};
+	return {
+		query: {
+			status: { option: "online" },
+			...(draft.useName && item.name ? { name: item.name } : {}),
+			...(draft.useBase && item.baseType ? { type: item.baseType } : {}),
+			stats: [{ type: "and", filters }],
+			...(Object.keys(queryFilters).length > 0
+				? { filters: queryFilters }
+				: {}),
+		},
+		sort: { price: "asc" },
+	};
+}
