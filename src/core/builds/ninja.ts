@@ -1,6 +1,11 @@
 import * as v from "valibot";
 import { type ModKind, type Rarity, stripMarkup } from "../tradeApi";
-import { type BuildItem, type BuildMod, tradeLeagueOf } from "./buildItem";
+import {
+	type BuildItem,
+	type BuildMod,
+	type LocalKinds,
+	tradeLeagueOf,
+} from "./buildItem";
 
 const Lines = v.fallback(v.nullish(v.array(v.string())), []);
 
@@ -40,6 +45,7 @@ const Entries = v.pipe(
 
 const CharacterSchema = v.looseObject({
 	league: v.string(),
+	useSecondWeaponSet: v.fallback(v.optional(v.boolean()), undefined),
 	items: Entries,
 	flasks: Entries,
 	jewels: Entries,
@@ -47,19 +53,27 @@ const CharacterSchema = v.looseObject({
 
 type ItemData = v.InferOutput<typeof ItemDataSchema>;
 
+const SWAP_SLOTS = new Set(["Weapon2", "Offhand2"]);
+
 export interface BuildCharacter {
 	league: string;
 	items: BuildItem[];
 }
 
 const RARITIES: readonly Rarity[] = ["Normal", "Magic", "Rare", "Unique"];
+/** Foil (relic) uniques have their own frame type but trade as uniques. */
+const FOIL = 9;
 
-/** Properties that only weapons, armour and flasks have, so their mods can be local. */
-const LOCAL_PROPERTIES = new Set([
+/** Properties only armour and shields have, so their defence mods are local. */
+const ARMOUR_PROPERTIES = new Set([
 	"Armour",
 	"Evasion Rating",
 	"Energy Shield",
 	"Ward",
+	"Chance to Block",
+]);
+/** Properties only weapons have, so their attack mods are local. */
+const WEAPON_PROPERTIES = new Set([
 	"Physical Damage",
 	"Attacks per Second",
 	"Critical Strike Chance",
@@ -80,6 +94,18 @@ function linksOf(sockets: readonly { group: number }[]): number {
 	return Math.max(0, ...sizes.values());
 }
 
+function localKinds(
+	slot: string,
+	properties: readonly { name: string }[],
+): LocalKinds {
+	if (slot === "Flask") return { weapon: true, armour: true };
+	const names = properties.map((p) => p.name);
+	return {
+		weapon: names.some((n) => WEAPON_PROPERTIES.has(n)),
+		armour: names.some((n) => ARMOUR_PROPERTIES.has(n)),
+	};
+}
+
 function itemOf(data: ItemData): BuildItem {
 	const slot = data.inventoryId ?? "";
 	const mods: BuildMod[] = KIND_LINES.flatMap(([kind, lines]) =>
@@ -87,15 +113,16 @@ function itemOf(data: ItemData): BuildItem {
 	);
 	return {
 		slot,
-		rarity: RARITIES[data.frameType ?? -1] ?? null,
+		rarity:
+			data.frameType === FOIL
+				? "Unique"
+				: (RARITIES[data.frameType ?? -1] ?? null),
 		name: data.name ?? "",
 		baseType: data.baseType ?? data.typeLine ?? null,
 		mods,
 		links: linksOf(data.sockets ?? []),
 		corrupted: data.corrupted ?? false,
-		local:
-			slot === "Flask" ||
-			(data.properties ?? []).some(({ name }) => LOCAL_PROPERTIES.has(name)),
+		local: localKinds(slot, data.properties ?? []),
 	};
 }
 
@@ -106,10 +133,16 @@ function itemOf(data: ItemData): BuildItem {
 export function parseNinjaCharacter(raw: unknown): BuildCharacter | null {
 	const parsed = v.safeParse(CharacterSchema, raw);
 	if (!parsed.success) return null;
-	const { league, items, flasks, jewels } = parsed.output;
+	const { league, items, flasks, jewels, useSecondWeaponSet } = parsed.output;
+	// Like Path of Building builds, the swap set is listed only when the
+	// character fights with it.
+	const equipped = (items ?? []).filter(
+		(item) =>
+			useSecondWeaponSet === true || !SWAP_SLOTS.has(item.inventoryId ?? ""),
+	);
 	return {
 		league: tradeLeagueOf(league),
-		items: [...(items ?? []), ...(flasks ?? []), ...(jewels ?? [])].map(itemOf),
+		items: [...equipped, ...(flasks ?? []), ...(jewels ?? [])].map(itemOf),
 	};
 }
 

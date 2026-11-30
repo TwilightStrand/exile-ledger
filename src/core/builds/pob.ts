@@ -2,8 +2,8 @@ import type { ModKind, Rarity } from "../tradeApi";
 import {
 	type BuildItem,
 	type BuildMod,
-	hasLocalMods,
 	linksOf,
+	localKindsOf,
 } from "./buildItem";
 
 /**
@@ -68,6 +68,7 @@ const KIND_TOKENS: Record<string, ModKind> = {
 /** Item lines that describe state rather than a mod. */
 const STATE_LINES = new Set([
 	"Corrupted",
+	"Historic",
 	"Mirrored",
 	"Split",
 	"Unidentified",
@@ -105,7 +106,12 @@ function parseModLine(line: string): ModLine {
 		else if (name === "range") {
 			const parsed = Number.parseFloat(value);
 			if (Number.isFinite(parsed)) range = parsed;
-		} else kind = KIND_TOKENS[name] ?? kind;
+		} else {
+			const next = KIND_TOKENS[name];
+			// "{enchant}{crafted}" is an enchant; the crafted mark is how
+			// Path of Building flags lines the user added by hand.
+			if (next && kind !== "enchant") kind = next;
+		}
 	}
 	const text = rest.replace(
 		/\((-?\d+(?:\.\d+)?)-(-?\d+(?:\.\d+)?)\)/g,
@@ -113,6 +119,16 @@ function parseModLine(line: string): ModLine {
 			rolled(Number.parseFloat(min), Number.parseFloat(max), range),
 	);
 	return { text: text.trim(), kind, variants };
+}
+
+/**
+ * Path of Building counts enchants among an item's implicits and marks them
+ * "{crafted}" (anoints, cluster jewel enchants, lab enchants), so a crafted
+ * line inside the implicit block is an enchant.
+ */
+function kindOf(token: ModKind | null, implicit: boolean): ModKind {
+	if (implicit) return token === "crafted" ? "enchant" : (token ?? "implicit");
+	return token ?? "explicit";
 }
 
 /** One item's text as Path of Building stores it, for the slot it is equipped in. */
@@ -129,6 +145,7 @@ export function parsePobItem(raw: string, slot: string): BuildItem | null {
 		rarity === "Magic" ? null : ((named ? lines[2] : lines[1]) ?? null);
 
 	let selected: number | null = null;
+	let variantCount = 0;
 	let links = 0;
 	let corrupted = false;
 	let implicitsLeft: number | null = null;
@@ -137,6 +154,7 @@ export function parsePobItem(raw: string, slot: string): BuildItem | null {
 		if (implicitsLeft === null) {
 			const variant = /^Selected Variant: (\d+)/.exec(line);
 			if (variant?.[1]) selected = Number.parseInt(variant[1], 10);
+			if (/^Variant: /.test(line)) variantCount++;
 			const sockets = /^Sockets: (.+)/.exec(line);
 			if (sockets?.[1]) links = linksOf(sockets[1]);
 			const implicits = /^Implicits: (\d+)/.exec(line);
@@ -150,13 +168,12 @@ export function parsePobItem(raw: string, slot: string): BuildItem | null {
 		const mod = parseModLine(line);
 		const implicit = implicitsLeft > 0;
 		if (implicit) implicitsLeft--;
-		if (mod.variants && selected !== null && !mod.variants.includes(selected))
+		// Path of Building shows the newest variant when none is selected.
+		const shown = selected ?? (variantCount > 0 ? variantCount : null);
+		if (mod.variants && shown !== null && !mod.variants.includes(shown))
 			continue;
 		if (!mod.text) continue;
-		mods.push({
-			kind: mod.kind ?? (implicit ? "implicit" : "explicit"),
-			text: mod.text,
-		});
+		mods.push({ kind: kindOf(mod.kind, implicit), text: mod.text });
 	}
 	return {
 		slot,
@@ -166,7 +183,7 @@ export function parsePobItem(raw: string, slot: string): BuildItem | null {
 		mods,
 		links,
 		corrupted,
-		local: hasLocalMods(slot, baseType),
+		local: localKindsOf(slot, baseType),
 	};
 }
 

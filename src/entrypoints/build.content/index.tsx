@@ -92,16 +92,27 @@ export default defineContentScript({
 	registration: "runtime",
 	cssInjectionMode: "ui",
 	async main(ctx) {
-		const prefs = await browserSettings.load();
 		const build = createMemorySource<BuildState | null>(null);
+		const stops: (() => void)[] = [];
+		ctx.onInvalidated(() => {
+			for (const stop of stops) stop();
+		});
 
+		// Listening starts before the settings read, so a character poe.ninja
+		// loads in the meantime is not missed.
 		if (location.hostname === "poe.ninja") {
 			// The page may load several characters in one visit; going back to
 			// one it already has does not fetch it again.
 			const seen = new Map<string, BuildState>();
+			let shown: BuildState | null = null;
+			// Only a different character replaces the list, so a query-string
+			// change or a repeat response keeps the user's edits.
 			const showCurrent = () => {
 				const key = ninjaCharacterKey(location.pathname);
-				build.update(() => (key ? (seen.get(key) ?? null) : null));
+				const next = key ? (seen.get(key) ?? null) : null;
+				if (next === shown) return;
+				shown = next;
+				build.update(() => next);
 			};
 			const onMessage = (event: MessageEvent) => {
 				if (event.source !== window || event.origin !== location.origin) return;
@@ -116,16 +127,29 @@ export default defineContentScript({
 					return;
 				}
 				const character = parseNinjaCharacter(body);
-				if (!key || !character) return;
+				if (!key || !character || seen.has(key)) return;
 				seen.set(key, character);
 				showCurrent();
 			};
 			window.addEventListener("message", onMessage);
-			ctx.onInvalidated(() => window.removeEventListener("message", onMessage));
-			ctx.onInvalidated(watchLocation(showCurrent));
-		} else {
+			stops.push(() => window.removeEventListener("message", onMessage));
+			stops.push(watchLocation(showCurrent));
+		}
+
+		// The background registers this script only while the setting is on;
+		// this covers a page that loaded just before it was turned off.
+		const prefs = await browserSettings.load();
+		if (!prefs.buildTrade) {
+			for (const stop of stops) stop();
+			return;
+		}
+
+		if (location.hostname !== "poe.ninja") {
+			let loaded: string | null = null;
 			const loadBuild = async () => {
 				const id = pobbBuildId(location.pathname);
+				if (id === loaded) return;
+				loaded = id;
 				if (!id) {
 					build.update(() => null);
 					return;
@@ -141,11 +165,11 @@ export default defineContentScript({
 					if (pobbBuildId(location.pathname) === id)
 						build.update(() => ({ items, league }));
 				} catch {
-					build.update(() => null);
+					if (pobbBuildId(location.pathname) === id) build.update(() => null);
 				}
 			};
 			loadBuild();
-			ctx.onInvalidated(watchLocation(loadBuild));
+			stops.push(watchLocation(loadBuild));
 		}
 
 		await domReady(document);

@@ -2,7 +2,7 @@ import preact from "@preact/preset-vite";
 import tailwindcss from "@tailwindcss/vite";
 import type { Plugin } from "vite";
 import { defineConfig } from "wxt";
-import { TRADE_ORIGINS } from "./src/core/sites";
+import { NINJA_SITE, POBB_SITE, TRADE_ORIGINS } from "./src/core/sites";
 
 const PREACT_INNER_HTML = /\((\w+)\.innerHTML=(\w+)\.__html\)/;
 
@@ -56,7 +56,7 @@ export default defineConfig({
 			// the trade API itself.
 			...TRADE_ORIGINS,
 			// Asked for when trade buttons on build sites are turned on.
-			"https://pobb.in/*",
+			POBB_SITE,
 		],
 		browser_specific_settings: {
 			gecko: {
@@ -105,7 +105,7 @@ export default defineConfig({
 					typeof entry !== "string" &&
 					entry.resources.includes("content-scripts/build.css")
 				)
-					entry.matches = ["https://poe.ninja/*", "https://pobb.in/*"];
+					entry.matches = [NINJA_SITE, POBB_SITE];
 			}
 		},
 	},

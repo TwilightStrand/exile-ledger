@@ -19,18 +19,41 @@ export interface BuildItem {
 	links: number;
 	corrupted: boolean;
 	/**
-	 * Weapons, armour and flasks roll "local" mods that apply to the item
-	 * itself; the trade site files those under separate "(Local)" stats.
+	 * Which "local" mods the item rolls: ones that apply to the item itself,
+	 * which the trade site files under separate "(Local)" stats. Accuracy,
+	 * attack speed and added damage are local only on weapons; armour,
+	 * evasion and energy shield only on armour and shields. Gloves with
+	 * accuracy roll the global stat.
 	 */
-	local: boolean;
+	local: LocalKinds;
 }
 
-/** Leagues the trade site does not list; their characters trade in the parent league. */
-const SOLO = /\bSSF\b\s*/;
+export interface LocalKinds {
+	weapon: boolean;
+	armour: boolean;
+}
 
-/** "SSF Covens" and "Hardcore SSF Covens" trade as "Covens" and "Hardcore Covens". */
+export const NO_LOCAL: LocalKinds = { weapon: false, armour: false };
+
+/**
+ * The trade league for a character's league id. Solo self-found leagues
+ * have no market, so their characters trade in the parent league, and the
+ * game's short ids spell the trade site's names out: "HC SSF Covens" is
+ * "Hardcore Covens", "SSF R Covens" is "Ruthless Covens", "HC SSF R Covens"
+ * is "HC Ruthless Covens".
+ */
 export function tradeLeagueOf(league: string): string {
-	return league.replace(SOLO, "").trim();
+	const trimmed = league.trim();
+	if (trimmed === "Solo Self-Found") return "Standard";
+	const words = trimmed.split(/\s+/).filter((w) => w !== "SSF");
+	const hardcore = words[0] === "HC" || words[0] === "Hardcore";
+	const rest = hardcore ? words.slice(1) : words;
+	const ruthless = rest[0] === "R" || rest[0] === "Ruthless";
+	const name = (ruthless ? rest.slice(1) : rest).join(" ");
+	if (hardcore && ruthless) return ["HC Ruthless", name].join(" ").trim();
+	if (ruthless) return ["Ruthless", name].join(" ").trim();
+	if (hardcore) return ["Hardcore", name].join(" ").trim();
+	return name;
 }
 
 /** Largest linked group from the game's "R-G-B B" socket notation. */
@@ -45,14 +68,25 @@ export function linksOf(sockets: string): number {
 	);
 }
 
-const NON_LOCAL_SLOT = /^(Ring|Amulet|Belt|Jewel)/i;
-const NON_LOCAL_BASE = /\b(Ring|Amulet|Talisman|Belt|Sash|Jewel|Quiver)\b/i;
+const ARMOUR_SLOT = /^(Helmet|Helm|Body Armour|BodyArmour|Gloves|Boots)$/i;
+const WEAPON_SLOT = /^(Weapon|Offhand)/i;
+/** Off-hand bases that are shields; Spiked Bundle is one too. */
+const SHIELD_BASE = /\b(Shield|Buckler|Bundle)\b/i;
 
 /**
- * Whether the item can carry local mods, for sources that do not list the
- * item's properties. Rings, amulets, belts, jewels and quivers never do.
+ * Which local mods an item rolls, for sources that do not list the item's
+ * properties: by slot, with shields and quivers told apart from weapons by
+ * their base. Rings, amulets, belts and jewels roll none.
  */
-export function hasLocalMods(slot: string, baseType: string | null): boolean {
-	if (NON_LOCAL_SLOT.test(slot)) return false;
-	return !(baseType && NON_LOCAL_BASE.test(baseType));
+export function localKindsOf(
+	slot: string,
+	baseType: string | null,
+): LocalKinds {
+	if (/^Flask/i.test(slot)) return { weapon: true, armour: true };
+	if (ARMOUR_SLOT.test(slot)) return { weapon: false, armour: true };
+	if (!WEAPON_SLOT.test(slot)) return NO_LOCAL;
+	if (baseType && /\bQuiver\b/i.test(baseType)) return NO_LOCAL;
+	if (baseType && SHIELD_BASE.test(baseType))
+		return { weapon: false, armour: true };
+	return { weapon: true, armour: false };
 }

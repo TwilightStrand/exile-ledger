@@ -97,6 +97,35 @@ describe("BuildTrade", () => {
 		expect(button(root, "Open settings")).toBeDefined();
 	});
 
+	it("asks again on reopening after access was missing", async () => {
+		let reply: TradeStatsReply = { status: "no-access" };
+		const root = document.createElement("div");
+		document.body.append(root);
+		await act(async () => {
+			render(
+				<BuildTrade
+					build={createMemorySource<BuildState | null>(
+						character ? { items: character.items, league: "Covens" } : null,
+					)}
+					stats={async () => reply}
+					settings={createMemorySettings({ buildTrade: true })}
+					initialSettings={{ ...DEFAULT_SETTINGS, buildTrade: true }}
+					onOpenUrl={() => {}}
+					onOpenSettings={() => {}}
+				/>,
+				root,
+			);
+		});
+		// The build source resolves after the first render.
+		await act(async () => {});
+		await openPanel(root);
+		expect(root.textContent).toContain("needs access");
+		reply = { status: "ok", entries };
+		await act(async () => button(root, "Trade items")?.click());
+		await openPanel(root);
+		expect(button(root, "Corpse Ward")).toBeDefined();
+	});
+
 	it("goes back to the list when the page loads another character", async () => {
 		const { root, build } = await mount();
 		await openPanel(root);

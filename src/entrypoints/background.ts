@@ -44,7 +44,8 @@ export default defineBackground(() => {
 	startWatchers((events) => {
 		notify(events).catch(() => {});
 	});
-	syncBuildScripts();
+	const buildTradeOn = async () => (await browserSettings.load()).buildTrade;
+	syncBuildScripts(buildTradeOn);
 	let timer: ReturnType<typeof setTimeout> | undefined;
 	let running = false;
 	let rerun = false;
@@ -96,7 +97,10 @@ export default defineBackground(() => {
 		if (area === "local" && keys.includes("library")) schedule(PUSH_DELAY_MS);
 		if (area === "sync" && keys.some((k) => k.startsWith("el:")))
 			schedule(PULL_DELAY_MS);
-		if (area === "sync" && keys.includes("settings")) schedule(0);
+		if (area === "sync" && keys.includes("settings")) {
+			schedule(0);
+			syncBuildScripts(buildTradeOn);
+		}
 	});
 
 	browser.runtime.onMessage.addListener(
@@ -128,11 +132,11 @@ export default defineBackground(() => {
 	);
 
 	browser.permissions.onRemoved.addListener(() => {
-		syncBuildScripts();
+		syncBuildScripts(buildTradeOn);
 	});
 
 	browser.permissions.onAdded.addListener((granted) => {
-		syncBuildScripts();
+		syncBuildScripts(buildTradeOn);
 		if (granted.origins?.includes(NINJA_ORIGIN)) {
 			// Best effort: open tabs also retry on their next settings change.
 			browser.storage.local

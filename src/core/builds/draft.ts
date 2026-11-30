@@ -32,9 +32,11 @@ export interface Draft {
 export function minFor(value: number | null, percent: number): number | null {
 	if (value === null || value <= 0 || percent <= 0) return null;
 	const scaled = (value * percent) / 100;
-	return Number.isInteger(value)
-		? Math.max(1, Math.floor(scaled))
-		: Math.floor(scaled * 10) / 10;
+	if (Number.isInteger(value)) return Math.max(1, Math.floor(scaled));
+	// A decimal roll as small as 0.1 would floor to 0, which matches items
+	// without the mod; such a filter is left without a minimum.
+	const decimal = Math.floor(scaled * 10) / 10;
+	return decimal > 0 ? decimal : null;
 }
 
 /** Kinds searched by default; implicits and enchants usually come with the base or get swapped. */
@@ -64,7 +66,14 @@ export function draftFor(
 				id: match?.id ?? null,
 				value: match?.value ?? null,
 				min: minFor(match?.value ?? null, percent),
-				enabled: match !== null && !unique && SEARCHED_KINDS.includes(mod.kind),
+				// A negated roll ("reduced", "-10%") matches the good stat with
+				// a negative value; searching it ticked would find the opposite
+				// of the item, so it starts unticked.
+				enabled:
+					match !== null &&
+					(match.value === null || match.value > 0) &&
+					!unique &&
+					SEARCHED_KINDS.includes(mod.kind),
 			};
 		}),
 	};

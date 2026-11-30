@@ -7,8 +7,9 @@ import {
 } from "../core/builds/stats";
 import type { TradeStatsReply } from "../core/messages";
 
-export const NINJA_SITE = "https://poe.ninja/*";
-export const POBB_SITE = "https://pobb.in/*";
+import { NINJA_SITE, POBB_SITE } from "../core/sites";
+
+export { NINJA_SITE, POBB_SITE };
 /** Where the PoE1 trade site's stat list lives; searches from build pages open there too. */
 export const TRADE_DATA_ORIGIN = "https://www.pathofexile.com/*";
 export const BUILD_ORIGINS = [NINJA_SITE, POBB_SITE, TRADE_DATA_ORIGIN];
@@ -119,39 +120,51 @@ export function plannedScripts(ninja: boolean, pobb: boolean): ScriptPlan[] {
 	];
 }
 
+/** Compares everything a registration carries, so a changed file or world in an update re-registers. */
 function sameScripts(
-	registered: readonly { id: string; matches: string[] }[],
+	registered: readonly ScriptPlan[],
 	planned: readonly ScriptPlan[],
 ): boolean {
-	const key = (id: string, matches: readonly string[]) =>
-		`${id}:${[...matches].sort().join(",")}`;
-	const have = registered.map((s) => key(s.id, s.matches)).sort();
-	const want = planned.map((s) => key(s.id, s.matches)).sort();
+	const key = (s: ScriptPlan) =>
+		[s.id, s.world, [...s.matches].sort().join(","), s.js.join(",")].join(":");
+	const have = registered.map(key).sort();
+	const want = planned.map(key).sort();
 	return have.join("|") === want.join("|");
 }
 
 let syncing: Promise<void> = Promise.resolve();
 
 /**
- * Registers the build-site scripts for whichever of poe.ninja and pobb.in the
- * user has allowed. They are registered at runtime rather than listed in the
- * manifest, because a manifest entry would ask for both sites at install for
- * everyone. Each page checks the setting itself, since poe.ninja access is
- * also granted for equivalent prices.
+ * Registers the build-site scripts while the setting is on, for whichever of
+ * poe.ninja and pobb.in the user has allowed. They are registered at runtime
+ * rather than listed in the manifest, because a manifest entry would ask for
+ * both sites at install for everyone. The setting is checked here and not
+ * only in the page, since poe.ninja access is also granted for equivalent
+ * prices and those users should get no scripts on poe.ninja at all.
  */
-export function syncBuildScripts(): Promise<void> {
+export function syncBuildScripts(
+	enabled: () => Promise<boolean>,
+): Promise<void> {
 	syncing = syncing
 		.then(async () => {
-			const [ninja, pobb] = await Promise.all([
+			const [on, ninja, pobb] = await Promise.all([
+				enabled(),
 				browser.permissions.contains({ origins: [NINJA_SITE] }),
 				browser.permissions.contains({ origins: [POBB_SITE] }),
 			]);
-			const planned = plannedScripts(ninja, pobb);
+			const planned = on ? plannedScripts(ninja, pobb) : [];
 			const ours = (
 				await browser.scripting.getRegisteredContentScripts({
 					ids: [MAIN_SCRIPT_ID, UI_SCRIPT_ID],
 				})
-			).map((s) => ({ id: s.id, matches: s.matches ?? [] }));
+			).map(
+				(s): ScriptPlan => ({
+					id: s.id,
+					matches: s.matches ?? [],
+					js: s.js ?? [],
+					world: s.world === "MAIN" ? "MAIN" : "ISOLATED",
+				}),
+			);
 			if (sameScripts(ours, planned)) return;
 			if (ours.length > 0)
 				await browser.scripting.unregisterContentScripts({
@@ -168,6 +181,9 @@ export function syncBuildScripts(): Promise<void> {
 				})),
 			);
 		})
-		.catch(() => {});
+		.catch((error: unknown) => {
+			// Logged, not thrown: the next permission or setting change tries again.
+			console.warn("Exile Ledger: build-site scripts not registered", error);
+		});
 	return syncing;
 }

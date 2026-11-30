@@ -81,3 +81,7 @@ export function isTradePage(url: URL): boolean {
 	const [first] = url.pathname.split("/").filter(Boolean);
 	return first === "trade" || first === "trade2";
 }
+
+/** Build sites the trade panel runs on, once the user allows them. */
+export const NINJA_SITE = "https://poe.ninja/*";
+export const POBB_SITE = "https://pobb.in/*";

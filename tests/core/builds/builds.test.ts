@@ -3,8 +3,10 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
 	type BuildItem,
-	hasLocalMods,
+	type LocalKinds,
 	linksOf,
+	localKindsOf,
+	NO_LOCAL,
 	tradeLeagueOf,
 } from "../../../src/core/builds/buildItem";
 import { draftFor, minFor, queryFor } from "../../../src/core/builds/draft";
@@ -42,7 +44,7 @@ const item = (patch: Partial<BuildItem>): BuildItem => ({
 	mods: [],
 	links: 0,
 	corrupted: false,
-	local: true,
+	local: { weapon: false, armour: true },
 	...patch,
 });
 
@@ -50,8 +52,15 @@ describe("build item helpers", () => {
 	it.each([
 		["Covens", "Covens"],
 		["SSF Covens", "Covens"],
-		["Hardcore SSF Covens", "Hardcore Covens"],
+		["HC Covens", "Hardcore Covens"],
+		["HC SSF Covens", "Hardcore Covens"],
+		["R Covens", "Ruthless Covens"],
+		["SSF R Covens", "Ruthless Covens"],
+		["HC SSF R Covens", "HC Ruthless Covens"],
+		["Hardcore Covens", "Hardcore Covens"],
 		["Standard", "Standard"],
+		["Solo Self-Found", "Standard"],
+		["Hardcore SSF", "Hardcore"],
 	])("trades %s in %s", (league, expected) => {
 		expect(tradeLeagueOf(league)).toBe(expected);
 	});
@@ -65,21 +74,25 @@ describe("build item helpers", () => {
 		expect(linksOf(sockets)).toBe(links);
 	});
 
+	const WEAPON: LocalKinds = { weapon: true, armour: false };
+	const ARMOUR: LocalKinds = { weapon: false, armour: true };
 	it.each([
-		["Ring 1", "Coral Ring", false],
-		["Jewel", "Viridian Jewel", false],
-		["Weapon 2", "Spike-Point Arrow Quiver", false],
-		["Weapon 1", "Imperial Staff", true],
-		["Flask 1", null, true],
-	])("knows whether %s %s rolls local mods", (slot, base, local) => {
-		expect(hasLocalMods(slot, base)).toBe(local);
+		["Ring 1", "Coral Ring", NO_LOCAL],
+		["Jewel", "Viridian Jewel", NO_LOCAL],
+		["Weapon 2", "Spike-Point Arrow Quiver", NO_LOCAL],
+		["Weapon 2", "Archon Kite Shield", ARMOUR],
+		["Weapon 1", "Imperial Staff", WEAPON],
+		["Gloves", "Titan Gauntlets", ARMOUR],
+		["Flask 1", null, { weapon: true, armour: true }],
+	])("knows which local mods %s %s rolls", (slot, base, local) => {
+		expect(localKindsOf(slot, base)).toEqual(local);
 	});
 });
 
 describe("poe.ninja characters", () => {
 	it("reads the league and every slot, flask and jewel", () => {
 		expect(ninja?.league).toBe("Covens");
-		expect(ninja?.items).toHaveLength(16);
+		expect(ninja?.items).toHaveLength(15);
 	});
 
 	it("keeps name, base, links and mod kinds", () => {
@@ -89,7 +102,7 @@ describe("poe.ninja characters", () => {
 			name: "Corpse Ward",
 			baseType: "Deicide Mask",
 			links: 4,
-			local: true,
+			local: { weapon: false, armour: true },
 		});
 		expect(helm?.mods).toContainEqual({
 			kind: "crafted",
@@ -104,9 +117,32 @@ describe("poe.ninja characters", () => {
 		);
 	});
 
-	it("marks rings and amulets as having no local mods", () => {
-		expect(ninja?.items.find((i) => i.slot === "Ring")?.local).toBe(false);
-		expect(ninja?.items.find((i) => i.slot === "Amulet")?.local).toBe(false);
+	it("tells weapons, shields and jewellery apart by their properties", () => {
+		const local = (slot: string) =>
+			ninja?.items.find((i) => i.slot === slot)?.local;
+		expect(local("Ring")).toEqual(NO_LOCAL);
+		expect(local("Amulet")).toEqual(NO_LOCAL);
+		expect(local("Weapon")).toEqual({ weapon: true, armour: false });
+		expect(local("Offhand")).toEqual({ weapon: false, armour: true });
+	});
+
+	it("leaves out the weapon swap unless the character fights with it", () => {
+		expect(ninja?.items.some((i) => i.slot === "Weapon2")).toBe(false);
+		const raw = JSON.parse(fixture("ninja-character.json"));
+		const swapping = parseNinjaCharacter({ ...raw, useSecondWeaponSet: true });
+		expect(swapping?.items.some((i) => i.slot === "Weapon2")).toBe(true);
+	});
+
+	it("searches foil uniques as uniques", () => {
+		const foil = parseNinjaCharacter({
+			league: "Covens",
+			items: [
+				{
+					itemData: { frameType: 9, name: "Mageblood", baseType: "Heavy Belt" },
+				},
+			],
+		});
+		expect(foil?.items[0]?.rarity).toBe("Unique");
 	});
 
 	it("drops a malformed item and keeps the rest", () => {
@@ -201,13 +237,57 @@ describe("Path of Building builds", () => {
 			].join("\n"),
 			"Helmet",
 		);
-		expect(parsed).toMatchObject({ links: 4, corrupted: true, local: true });
+		expect(parsed).toMatchObject({
+			links: 4,
+			corrupted: true,
+			local: { weapon: false, armour: true },
+		});
 		expect(parsed?.mods).toEqual([
 			{ kind: "enchant", text: "Rage Vortex has 20% increased Area of Effect" },
 			{ kind: "implicit", text: "20% increased Armour" },
 			{ kind: "fractured", text: "+85 to maximum Life" },
 			{ kind: "crafted", text: "+30% to Fire Resistance" },
 		]);
+	});
+
+	it("reads Path of Building's crafted implicit lines as enchants", () => {
+		const parsed = parsePobItem(
+			[
+				"Rarity: RARE",
+				"Gale Gorget",
+				"Turquoise Amulet",
+				"Implicits: 2",
+				"{crafted}Allocates Disciple of the Unyielding",
+				"+24 to Dexterity and Intelligence",
+				"{enchant}{crafted}+1 to Maximum Endurance Charges",
+				"{crafted}+16% to Fire and Lightning Resistances",
+			].join("\n"),
+			"Amulet",
+		);
+		expect(parsed?.mods.map((m) => m.kind)).toEqual([
+			"enchant",
+			"implicit",
+			"enchant",
+			"crafted",
+		]);
+	});
+
+	it("shows the newest variant when none is selected, and skips state lines", () => {
+		const parsed = parsePobItem(
+			[
+				"Rarity: UNIQUE",
+				"Kaom's Sign",
+				"Coral Ring",
+				"Variant: Old",
+				"Variant: Current",
+				"Implicits: 0",
+				"{variant:1}+10 to Strength",
+				"{variant:2}+20 to Strength",
+				"Historic",
+			].join("\n"),
+			"Ring 1",
+		);
+		expect(parsed?.mods.map((m) => m.text)).toEqual(["+20 to Strength"]);
 	});
 
 	it("unescapes XML entities in names", () => {
@@ -262,28 +342,28 @@ describe("stat matching", () => {
 	];
 	const small = buildStatIndex(entries);
 
+	const ARMOUR_LOCAL: LocalKinds = { weapon: false, armour: true };
+	const WEAPON_LOCAL: LocalKinds = { weapon: true, armour: false };
 	it.each([
-		[true, "explicit.local_armour"],
-		[false, "explicit.global_armour"],
-	])(
-		"picks the local armour stat when the item rolls local mods: %s",
-		(local, id) => {
-			expect(
-				matchMod(
-					small,
-					{ kind: "explicit", text: "84% increased Armour" },
-					local,
-				),
-			).toEqual({ id, value: 84 });
-		},
-	);
+		[ARMOUR_LOCAL, "explicit.local_armour"],
+		[WEAPON_LOCAL, "explicit.global_armour"],
+		[NO_LOCAL, "explicit.global_armour"],
+	])("picks the local armour stat only on armour: %o", (local, id) => {
+		expect(
+			matchMod(
+				small,
+				{ kind: "explicit", text: "84% increased Armour" },
+				local,
+			),
+		).toEqual({ id, value: 84 });
+	});
 
 	it("uses the only stat there is, local or not", () => {
 		expect(
 			matchMod(
 				small,
 				{ kind: "explicit", text: "Adds 10 to 20 Physical Damage" },
-				false,
+				NO_LOCAL,
 			),
 		).toEqual({ id: "explicit.flat_phys", value: 15 });
 	});
@@ -293,7 +373,7 @@ describe("stat matching", () => {
 			matchMod(
 				small,
 				{ kind: "explicit", text: "8% increased Mana Cost of Skills" },
-				false,
+				NO_LOCAL,
 			),
 		).toEqual({ id: "explicit.mana_cost", value: -8 });
 	});
@@ -303,7 +383,7 @@ describe("stat matching", () => {
 			matchMod(
 				small,
 				{ kind: "explicit", text: "1 Added Passive Skill is Fuel the Fight" },
-				false,
+				NO_LOCAL,
 			),
 		).toEqual({ id: "explicit.added", value: null });
 	});
@@ -313,7 +393,7 @@ describe("stat matching", () => {
 			matchMod(
 				small,
 				{ kind: "explicit", text: "Grants Level 10 Enduring Cry Skill" },
-				false,
+				NO_LOCAL,
 			)?.id,
 		).toBe("explicit.cry");
 		expect(
@@ -323,28 +403,66 @@ describe("stat matching", () => {
 					kind: "explicit",
 					text: "Socketed Gems are supported by Level 1 Chance to Bleed",
 				},
-				true,
+				WEAPON_LOCAL,
 			)?.id,
 		).toBe("explicit.bleed");
 	});
 
 	it("matches shield block as the item's own stat", () => {
 		expect(
-			matchMod(small, { kind: "explicit", text: "+5% Chance to Block" }, true)
-				?.id,
+			matchMod(
+				small,
+				{ kind: "explicit", text: "+5% Chance to Block" },
+				ARMOUR_LOCAL,
+			)?.id,
 		).toBe("explicit.block");
 	});
 
 	it("falls back to the explicit stat for a crafted line", () => {
 		expect(
-			matchMod(small, { kind: "crafted", text: "20% increased Armour" }, false)
-				?.id,
+			matchMod(
+				small,
+				{ kind: "crafted", text: "20% increased Armour" },
+				NO_LOCAL,
+			)?.id,
 		).toBe("explicit.global_armour");
+	});
+
+	it("keeps attack stats global on armour and local on weapons", () => {
+		const attack = buildStatIndex([
+			["explicit", "explicit.global_accuracy", "+# to Accuracy Rating"],
+			["explicit", "explicit.local_accuracy", "+# to Accuracy Rating (Local)"],
+		]);
+		const line = { kind: "explicit" as const, text: "+322 to Accuracy Rating" };
+		expect(matchMod(attack, line, ARMOUR_LOCAL)?.id).toBe(
+			"explicit.global_accuracy",
+		);
+		expect(matchMod(attack, line, WEAPON_LOCAL)?.id).toBe(
+			"explicit.local_accuracy",
+		);
+	});
+
+	it("prefers the exact spelling among stats that differ only in case", () => {
+		const cased = buildStatIndex([
+			["explicit", "explicit.lower", "Grants level # Affliction"],
+			["explicit", "explicit.upper", "Grants Level # Affliction"],
+		]);
+		expect(
+			matchMod(
+				cased,
+				{ kind: "explicit", text: "Grants Level 22 Affliction Skill" },
+				NO_LOCAL,
+			)?.id,
+		).toBe("explicit.upper");
 	});
 
 	it("returns null for a line no stat matches", () => {
 		expect(
-			matchMod(small, { kind: "explicit", text: "Nothing like this" }, false),
+			matchMod(
+				small,
+				{ kind: "explicit", text: "Nothing like this" },
+				NO_LOCAL,
+			),
 		).toBeNull();
 	});
 
@@ -362,6 +480,7 @@ describe("drafts and queries", () => {
 		[100, 80, 80],
 		[1, 80, 1],
 		[0.2, 80, 0.1],
+		[0.1, 80, null],
 		[-18, 80, null],
 		[null, 80, null],
 		[50, 0, null],
@@ -390,6 +509,26 @@ describe("drafts and queries", () => {
 		const draft = ring ? draftFor(ring, index) : null;
 		expect(draft?.useName).toBe(true);
 		expect(draft?.filters.every((f) => !f.enabled)).toBe(true);
+	});
+
+	it("leaves a negated roll unticked so it never searches for the opposite", () => {
+		const gloves = item({
+			slot: "Gloves",
+			mods: [{ kind: "explicit", text: "18% reduced Attribute Requirements" }],
+		});
+		const [filter] = draftFor(gloves, index).filters;
+		expect(filter?.id).not.toBeNull();
+		expect(filter?.enabled).toBe(false);
+	});
+
+	it("searches accuracy on gloves as the global stat", () => {
+		const gloves = pob.find((i) => i.slot === "Gloves");
+		const accuracy = gloves
+			? draftFor(gloves, index).filters.find((f) =>
+					f.text.includes("Accuracy Rating"),
+				)
+			: undefined;
+		expect(accuracy?.id).toBe("explicit.stat_803737631");
 	});
 
 	it("keeps five and six links", () => {

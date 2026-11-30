@@ -1,6 +1,6 @@
 import * as v from "valibot";
 import type { ModKind } from "../tradeApi";
-import type { BuildMod } from "./buildItem";
+import type { BuildMod, LocalKinds } from "./buildItem";
 
 /** The stat groups a build item's mods can land in; pseudo, league and map groups are left out. */
 export const STAT_GROUPS = [
@@ -52,6 +52,8 @@ export interface StatMatch {
 interface Candidate {
 	id: string;
 	local: boolean;
+	/** As the trade site writes it, less any local suffix; breaks ties between stats that differ only in case. */
+	text: string;
 }
 
 export type StatIndex = Map<string, Candidate[]>;
@@ -72,9 +74,10 @@ export function buildStatIndex(entries: readonly StatEntry[]): StatIndex {
 	const index: StatIndex = new Map();
 	for (const [group, id, text] of entries) {
 		const local = LOCAL_SUFFIX.test(text);
-		const key = keyOf(group, text.replace(LOCAL_SUFFIX, ""));
+		const plain = text.replace(LOCAL_SUFFIX, "");
+		const key = keyOf(group, plain);
 		const list = index.get(key) ?? [];
-		list.push({ id, local });
+		list.push({ id, local, text: plain });
 		index.set(key, list);
 	}
 	return index;
@@ -141,14 +144,19 @@ const GROUPS_FOR: Record<ModKind, readonly StatGroup[]> = {
 	rune: ["explicit"],
 };
 
+/** Local defence stats; every other "(Local)" stat is a weapon's. */
+const DEFENCE = /\b(Armour|Evasion|Energy Shield|Ward|Block)\b/i;
+
 /**
- * The trade stat for one mod line. On weapons, armour and flasks a stat that
- * exists both plain and "(Local)" is the local one; elsewhere the plain one.
+ * The trade stat for one mod line. A stat that exists both plain and
+ * "(Local)" is the local one when the item rolls that kind of local mod
+ * (defences on armour and shields, attack stats on weapons), otherwise the
+ * plain one. Among stats that differ only in case, the exact spelling wins.
  */
 export function matchMod(
 	index: StatIndex,
 	mod: BuildMod,
-	local: boolean,
+	local: LocalKinds,
 ): StatMatch | null {
 	// Some stats keep their number in the text, as "1 Added Passive Skill is
 	// Fuel the Fight" does, so the line as written is tried first.
@@ -160,7 +168,12 @@ export function matchMod(
 		for (const variant of spellings) {
 			const candidates = index.get(keyOf(group, variant.text));
 			if (!candidates?.length) continue;
-			const pick = candidates.find((c) => c.local === local) ?? candidates[0];
+			const wantLocal = DEFENCE.test(variant.text)
+				? local.armour
+				: local.weapon;
+			const fits = candidates.filter((c) => c.local === wantLocal);
+			const pool = fits.length > 0 ? fits : candidates;
+			const pick = pool.find((c) => c.text === variant.text) ?? pool[0];
 			if (pick) return { id: pick.id, value: variant.value };
 		}
 	}

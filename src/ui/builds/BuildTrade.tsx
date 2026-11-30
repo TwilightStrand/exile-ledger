@@ -403,7 +403,17 @@ export function BuildTrade({
 				type="button"
 				class={`${PRIMARY_BUTTON} bg-ledger-panel shadow-lg`}
 				aria-expanded={open}
-				onClick={() => setOpen(!open)}
+				onClick={() => {
+					// Reopening retries a list that failed or lacked access, so
+					// granting access in settings works without a reload.
+					if (
+						!open &&
+						(statsState?.status === "no-access" ||
+							statsState?.status === "failed")
+					)
+						setStatsState(null);
+					setOpen(!open);
+				}}
 			>
 				<Search class="size-4" />
 				{t.open}
