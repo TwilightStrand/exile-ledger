@@ -19,21 +19,21 @@
 
 A panel docked beside the trade site, plus a few touches on the result list itself.
 
-| Area              | Included                                                                                |
-| ----------------- | --------------------------------------------------------------------------------------- |
-| **Bookmarks**     | One-click save, nested folders (five levels), drag and drop, icons, archive, done marks |
-| **Leagues**       | Bookmarks reopen in the current league; a folder can be moved to a new league in one go |
-| **History**       | Every search per game, kept on each machine, one click to rerun or save                 |
-| **Results**       | Searched mods highlighted, listing time, prefix and suffix count, copy item, wiki links |
-| **Prices**        | Optional poe.ninja equivalents, divination card stack values                            |
-| **Watchers**      | Background checks on listings (sold, back, repriced) and saved searches (new results)   |
-| **Search checks** | Warnings for searches that cannot match, such as an uncorrupted level 4 Empower         |
-| **Trade site**    | Tab titles, Back and Forward between searches, `~` fuzzy prefix, keyboard shortcuts     |
-| **Sharing**       | Share strings per folder, full backup and restore                                       |
-| **Imports**       | Better Trading, Poe Trade Plus and TFT exports                                          |
-| **Panel**         | Left or right, floats or pushes the page aside, resizable, five themes, compact mode    |
-| **Sync**          | Bookmarks and settings through Firefox Sync or your Google account                      |
-| **Languages**     | English, Deutsch, Español, 简体中文, Français, Português, Русский, Polski, 한국어       |
+| Area              | Included                                                                                                                                                 |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Bookmarks**     | One-click save, nested folders (five levels), drag and drop, icons, archive, done marks                                                                  |
+| **Leagues**       | Bookmarks reopen in the current league; a folder can be moved to a new league in one go                                                                  |
+| **History**       | Every search per game, kept on each machine, one click to rerun or save                                                                                  |
+| **Results**       | Searched mods highlighted, listing time, prefix and suffix count, copy item, links to the wiki, PoEDB, Craft of Exile and the timeless jewel seed viewer |
+| **Prices**        | Optional poe.ninja equivalents, divination card stack values                                                                                             |
+| **Watchers**      | Background checks on listings (sold, back, repriced) and saved searches (new results)                                                                    |
+| **Search checks** | Warnings for searches that cannot match, such as an uncorrupted level 4 Empower                                                                          |
+| **Trade site**    | Tab titles, Back and Forward between searches, `~` fuzzy prefix, keyboard shortcuts                                                                      |
+| **Sharing**       | Share strings per folder, full backup and restore                                                                                                        |
+| **Imports**       | Better Trading, Poe Trade Plus and TFT exports                                                                                                           |
+| **Panel**         | Left or right, floats or pushes the page aside, resizable, five themes, compact mode                                                                     |
+| **Sync**          | Bookmarks and settings through Firefox Sync or your Google account                                                                                       |
+| **Languages**     | English, Deutsch, Español, 简体中文, Français, Português, Русский, Polski, 한국어                                                                        |
 
 ## Quick start
 

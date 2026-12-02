@@ -3,10 +3,15 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { countAffixes, type ModLine } from "../../src/core/items/affixes";
 import {
+	craftOfExileUrl,
+	poedbUrl,
+	timelessJewelUrl,
+	wikiUrl,
+} from "../../src/core/items/itemLinks";
+import {
 	buildItemText,
 	itemClassOf,
 	itemTextFromBase64,
-	wikiUrl,
 } from "../../src/core/items/itemText";
 import {
 	socketShortfall,
@@ -175,6 +180,168 @@ describe("wikiUrl", () => {
 		expect(wikiUrl("poe1", { rarity: null, name: "", baseType: "" })).toBe(
 			null,
 		);
+	});
+});
+
+const item = (over: Partial<Parameters<typeof poedbUrl>[1]> = {}) => ({
+	rarity: "Rare",
+	name: "Doom Tread",
+	baseType: "Two-Toned Boots",
+	ilvl: 84,
+	mods: [],
+	...over,
+});
+
+describe("poedbUrl", () => {
+	it("drops apostrophes as PoEDB's page names do", () => {
+		expect(
+			poedbUrl("poe1", item({ rarity: "Unique", name: "Kaom's Heart" })),
+		).toBe("https://poedb.tw/us/Kaoms_Heart");
+		expect(poedbUrl("poe2", item({ baseType: "Hatungo Garb" }))).toBe(
+			"https://poe2db.tw/us/Hatungo_Garb",
+		);
+		expect(poedbUrl("poe1", item({ baseType: "" }))).toBeNull();
+	});
+});
+
+describe("craftOfExileUrl", () => {
+	it("picks the variant of a shared base name by its implicit", () => {
+		const url = craftOfExileUrl(
+			"poe1",
+			item({
+				mods: [
+					{ kind: "implicit", text: "+10% to Fire and Lightning Resistances" },
+				],
+			}),
+		);
+		expect(url).toBe("https://www.craftofexile.com/?b=43&bi=7540&lv=84");
+	});
+
+	it("links no variant when the base implicit is gone", () => {
+		const exarch = {
+			kind: "implicit" as const,
+			text: "12% increased Fire Damage",
+		};
+		expect(craftOfExileUrl("poe1", item({ mods: [exarch] }))).toBeNull();
+		// Two-Stone Ring variants share a base, so that alone still opens.
+		expect(
+			craftOfExileUrl(
+				"poe1",
+				item({ baseType: "Two-Stone Ring", ilvl: null, mods: [exarch] }),
+			),
+		).toBe("https://www.craftofexile.com/?b=1");
+	});
+
+	it("matches a Shadowed Ring variant by its slot-worded implicit", () => {
+		expect(
+			craftOfExileUrl(
+				"poe1",
+				item({
+					baseType: "Shadowed Ring",
+					mods: [
+						{
+							kind: "implicit",
+							text: "Left ring slot: 25% of Lightning Damage from Hits taken as Cold Damage",
+						},
+					],
+				}),
+			),
+		).toBe("https://www.craftofexile.com/?b=1&bi=8332&lv=84");
+	});
+
+	it("skips uniques, PoE2 and bases it does not know", () => {
+		expect(craftOfExileUrl("poe1", item({ rarity: "Unique" }))).toBeNull();
+		expect(craftOfExileUrl("poe2", item())).toBeNull();
+		expect(
+			craftOfExileUrl("poe1", item({ baseType: "Divine Orb" })),
+		).toBeNull();
+		// A plain object lookup would find Object.prototype's members.
+		expect(
+			craftOfExileUrl("poe1", item({ baseType: "constructor" })),
+		).toBeNull();
+	});
+});
+
+describe("timelessJewelUrl", () => {
+	const jewel = (name: string, text: string) =>
+		item({
+			rarity: "Unique",
+			name,
+			baseType: "Timeless Jewel",
+			mods: [
+				{ kind: "explicit", text },
+				{
+					kind: "explicit",
+					text: "Passives in radius are Conquered by the Vaal",
+				},
+			],
+		});
+
+	it("reads the seed and conqueror from the jewel's first line", () => {
+		expect(
+			timelessJewelUrl(
+				"poe1",
+				jewel(
+					"Glorious Vanity",
+					"Bathed in the blood of 3546 sacrificed in the name of Doryani",
+				),
+			),
+		).toBe(
+			"https://vilsol.github.io/timeless-jewels/tree?jewel=1&conqueror=Doryani&seed=3546&mode=seed",
+		);
+		expect(
+			timelessJewelUrl(
+				"poe1",
+				jewel(
+					"Militant Faith",
+					"Carved to glorify 7214 new faithful converted by High Templar Avarius",
+				),
+			),
+		).toBe(
+			"https://vilsol.github.io/timeless-jewels/tree?jewel=4&conqueror=Avarius&seed=7214&mode=seed",
+		);
+		expect(
+			timelessJewelUrl(
+				"poe1",
+				jewel(
+					"Elegant Hubris",
+					"Commissioned 145640 coins to commemorate Cadiro",
+				),
+			),
+		).toContain("jewel=5&conqueror=Cadiro&seed=145640");
+		expect(
+			timelessJewelUrl(
+				"poe1",
+				jewel(
+					"Heroic Tragedy",
+					"Remembrancing 4120 songworthy deeds by the line of Medved",
+				),
+			),
+		).toContain("jewel=6&conqueror=Medved&seed=4120");
+	});
+
+	it("gives nothing for other jewels or a conqueror it does not know", () => {
+		expect(
+			timelessJewelUrl("poe1", jewel("Watcher's Eye", "Bathed in 12")),
+		).toBeNull();
+		expect(
+			timelessJewelUrl(
+				"poe1",
+				jewel(
+					"Lethal Pride",
+					"Commanded leadership over 12000 warriors under Someone",
+				),
+			),
+		).toBeNull();
+		expect(
+			timelessJewelUrl(
+				"poe2",
+				jewel(
+					"Lethal Pride",
+					"Commanded leadership over 12000 warriors under Kaom",
+				),
+			),
+		).toBeNull();
 	});
 });
 

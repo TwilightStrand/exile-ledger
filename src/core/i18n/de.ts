@@ -245,6 +245,12 @@ export const de: Messages = {
 		copyFailed: "Kopieren fehlgeschlagen",
 		wiki: "Wiki",
 		wikiTitle: (page: string) => `${page} im Wiki öffnen`,
+		poedb: "PoEDB",
+		poedbTitle: (page: string) => `${page} auf PoEDB öffnen`,
+		craftOfExile: "Craft of Exile",
+		craftOfExileTitle: (base: string) => `${base} in Craft of Exile öffnen`,
+		timelessSeed: "Seed",
+		timelessSeedTitle: "Den Seed dieses Juwels im Timeless-Jewel-Viewer öffnen",
 		socketShortfall: (itemLevel: number, max: number) =>
 			`Gegenstandsstufe ${itemLevel}: höchstens ${max} Sockel`,
 		titleSegment: (item: string, league: string) => `${item} (${league})`,
@@ -420,9 +426,9 @@ export const de: Messages = {
 			affixCount: "Anzahl Präfixe und Suffixe",
 			affixCountHint:
 				"Zeigt, wie viele Präfixe und Suffixe jeder Gegenstand hat, anhand der Modifikatorstufen, die die Seite sendet.",
-			itemTools: "Gegenstand kopieren und Wiki-Link",
+			itemTools: "Gegenstand kopieren und Gegenstandslinks",
 			itemToolsHint:
-				"Fügt eine Schaltfläche hinzu, die den Gegenstand als Spieltext kopiert, und einen Link zur Wiki-Seite des Gegenstands.",
+				"Fügt eine Schaltfläche hinzu, die den Gegenstand als Spieltext kopiert, und Links zum Gegenstand im Wiki und auf PoEDB. PoE1-Gegenstände erhalten zusätzlich Craft of Exile für ihre Basis, zeitlose Juwelen einen Link zu ihrem Seed.",
 			socketWarning: "Sockelwarnung (PoE1)",
 			socketWarningHint:
 				"Weist auf Gegenstände hin, deren Gegenstandsstufe sie unter der Sockelzahl der Basis hält, etwa eine Basis mit 6 Sockeln, die nie 6 haben kann.",

@@ -232,6 +232,12 @@ export const ko: Messages = {
 		copyFailed: "복사 실패",
 		wiki: "위키",
 		wikiTitle: (page: string) => `위키에서 ${page} 열기`,
+		poedb: "PoEDB",
+		poedbTitle: (page: string) => `PoEDB에서 ${page} 열기`,
+		craftOfExile: "Craft of Exile",
+		craftOfExileTitle: (base: string) => `Craft of Exile에서 ${base} 열기`,
+		timelessSeed: "시드",
+		timelessSeedTitle: "타임리스 주얼 뷰어에서 이 주얼의 시드 열기",
 		socketShortfall: (itemLevel: number, max: number) =>
 			`아이템 레벨 ${itemLevel}: 소켓 최대 ${max}개`,
 		titleSegment: (item: string, league: string) => `${item} (${league})`,
@@ -403,9 +409,9 @@ export const ko: Messages = {
 			affixCount: "접두/접미 개수",
 			affixCountHint:
 				"사이트가 보내는 옵션 티어를 바탕으로 각 아이템의 접두와 접미 개수를 표시합니다.",
-			itemTools: "아이템 복사 및 위키 링크",
+			itemTools: "아이템 복사 및 아이템 링크",
 			itemToolsHint:
-				"아이템을 게임 내 텍스트로 복사하는 버튼과 아이템의 위키 페이지 링크를 추가합니다.",
+				"아이템을 게임 내 텍스트로 복사하는 버튼과 위키 및 PoEDB의 아이템 링크를 추가합니다. PoE1 아이템에는 베이스의 Craft of Exile 링크가, 타임리스 주얼에는 시드 링크가 추가됩니다.",
 			socketWarning: "소켓 경고 (PoE1)",
 			socketWarningHint:
 				"아이템 레벨 때문에 베이스의 소켓 수에 도달할 수 없는 아이템을 알려줍니다. 예를 들어 6소켓이 될 수 없는 6소켓 베이스입니다.",

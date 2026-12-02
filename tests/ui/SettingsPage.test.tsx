@@ -416,7 +416,7 @@ describe("result helper switches", () => {
 		["Socket warning (PoE1)", "socketWarning", false],
 		["Fuzzy stat filter search", "tildePrefixFilters", true],
 		["Prefix and suffix count", "affixCount", true],
-		["Copy item and wiki link", "itemTools", true],
+		["Copy item and item links", "itemTools", true],
 	];
 	it.each(cases)(
 		"%s starts as the default and saves",

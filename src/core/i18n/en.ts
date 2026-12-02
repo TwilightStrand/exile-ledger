@@ -243,6 +243,12 @@ export const en = {
 		copyFailed: "Copy failed",
 		wiki: "Wiki",
 		wikiTitle: (page: string) => `Open ${page} on the wiki`,
+		poedb: "PoEDB",
+		poedbTitle: (page: string) => `Open ${page} on PoEDB`,
+		craftOfExile: "Craft of Exile",
+		craftOfExileTitle: (base: string) => `Open this ${base} in Craft of Exile`,
+		timelessSeed: "Seed",
+		timelessSeedTitle: "Open this jewel's seed in the timeless jewel viewer",
 		socketShortfall: (itemLevel: number, max: number) =>
 			`Item level ${itemLevel}: at most ${max} sockets`,
 		/** The tab title segment for an unsaved search. */
@@ -418,9 +424,9 @@ export const en = {
 			affixCount: "Prefix and suffix count",
 			affixCountHint:
 				"Shows how many prefixes and suffixes each item has, from the mod tiers the site sends.",
-			itemTools: "Copy item and wiki link",
+			itemTools: "Copy item and item links",
 			itemToolsHint:
-				"Adds a button that copies the item as in-game text, and a link to the item's wiki page.",
+				"Adds a button that copies the item as in-game text, and links to the item on the wiki and PoEDB. PoE1 items also get Craft of Exile for their base, and timeless jewels a link to their seed.",
 			socketWarning: "Socket warning (PoE1)",
 			socketWarningHint:
 				"Notes items whose item level keeps them below the base's socket count, so a 6-socket base that can never have 6.",

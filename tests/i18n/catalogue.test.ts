@@ -34,6 +34,8 @@ const CALLS: Record<string, (t: Messages) => string> = {
 	"trade.affixes": (t) => t.trade.affixes(2, 3),
 	"trade.affixesTitle": (t) => t.trade.affixesTitle(1, 2),
 	"trade.wikiTitle": (t) => t.trade.wikiTitle("Tabula Rasa"),
+	"trade.poedbTitle": (t) => t.trade.poedbTitle("Tabula Rasa"),
+	"trade.craftOfExileTitle": (t) => t.trade.craftOfExileTitle("Astral Plate"),
 	"trade.socketShortfall": (t) => t.trade.socketShortfall(35, 5),
 	"trade.stackValue": (t) => t.trade.stackValue(5, ["10 c", "0.01 div"]),
 	"trade.priceEquivalents": (t) =>

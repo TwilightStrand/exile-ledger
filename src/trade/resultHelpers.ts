@@ -1,5 +1,12 @@
 import { en, type Messages } from "../core/i18n";
-import { buildItemText, itemClassOf, wikiUrl } from "../core/items/itemText";
+import {
+	craftOfExileUrl,
+	pageTitleOf,
+	poedbUrl,
+	timelessJewelUrl,
+	wikiUrl,
+} from "../core/items/itemLinks";
+import { buildItemText, itemClassOf } from "../core/items/itemText";
 import { socketShortfall } from "../core/items/sockets";
 import type { ResultItem } from "../core/tradeApi";
 import type { Game } from "../core/tradeUrl";
@@ -28,10 +35,39 @@ export function copyTextOf(item: ResultItem): string {
 	return item.text ?? buildItemText(item);
 }
 
+interface ItemLink {
+	href: string;
+	label: string;
+	title: string;
+}
+
+/** Wiki, PoEDB, Craft of Exile and the timeless seed viewer, as far as each applies. */
+function linksFor(item: ResultItem, game: Game, t: Messages): ItemLink[] {
+	const page = pageTitleOf(item) ?? "";
+	const candidates: [string | null, string, string][] = [
+		[wikiUrl(game, item), t.trade.wiki, t.trade.wikiTitle(page)],
+		[poedbUrl(game, item), t.trade.poedb, t.trade.poedbTitle(page)],
+		[
+			craftOfExileUrl(game, item),
+			t.trade.craftOfExile,
+			t.trade.craftOfExileTitle(item.baseType),
+		],
+		[
+			timelessJewelUrl(game, item),
+			t.trade.timelessSeed,
+			t.trade.timelessSeedTitle,
+		],
+	];
+	return candidates.flatMap(([href, label, title]) =>
+		href ? [{ href, label, title }] : [],
+	);
+}
+
 /**
- * Affix count, Copy item and Wiki in one line. Rebuilt only when what it shows
- * changes, so re-running on every results mutation does not loop the observer;
- * the copy handler is a property, which the observer does not see.
+ * Affix count, Copy item and the item links in one line. Rebuilt only when
+ * what it shows changes, so re-running on every results mutation does not
+ * loop the observer; the copy handler is a property, which the observer does
+ * not see.
  */
 function placeTools(
 	host: Element,
@@ -44,17 +80,18 @@ function placeTools(
 ): boolean {
 	const existing = host.querySelector<HTMLElement>(`:scope > [${TOOLS_ATTR}]`);
 	const affixes = options.affixCount ? (item?.affixes ?? null) : null;
-	const wiki = options.itemTools && item && game ? wikiUrl(game, item) : null;
+	const links =
+		options.itemTools && item && game ? linksFor(item, game, t) : [];
 	const canCopy = options.itemTools && item !== undefined;
-	if (!item || (!affixes && !wiki && !canCopy)) {
+	if (!item || (!affixes && links.length === 0 && !canCopy)) {
 		existing?.remove();
 		return false;
 	}
-	// The copy label is in the key so a language switch rebuilds the strip.
+	// Labels are in the key so a language switch rebuilds the strip.
 	const key = JSON.stringify([
 		item.id,
 		affixes,
-		wiki,
+		links,
 		canCopy,
 		t.trade.copyItem,
 	]);
@@ -78,15 +115,13 @@ function placeTools(
 			button.title = t.trade.copyItemTitle;
 			el.append(button);
 		}
-		if (wiki) {
+		for (const { href, label, title } of links) {
 			const link = doc.createElement("a");
-			link.href = wiki;
+			link.href = href;
 			link.target = "_blank";
 			link.rel = "noopener noreferrer";
-			link.textContent = t.trade.wiki;
-			link.title = t.trade.wikiTitle(
-				decodeURIComponent(wiki.split("/wiki/")[1] ?? "").replaceAll("_", " "),
-			);
+			link.textContent = label;
+			link.title = title;
 			el.append(link);
 		}
 		host.insertBefore(el, before);
