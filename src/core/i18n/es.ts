@@ -259,6 +259,13 @@ export const es: Messages = {
 		copyFailed: "No se pudo copiar",
 		wiki: "Wiki",
 		wikiTitle: (page: string) => `Abrir ${page} en la wiki`,
+		poedb: "PoEDB",
+		poedbTitle: (page: string) => `Abrir ${page} en PoEDB`,
+		craftOfExile: "Craft of Exile",
+		craftOfExileTitle: (base: string) => `Abrir ${base} en Craft of Exile`,
+		timelessSeed: "Semilla",
+		timelessSeedTitle:
+			"Abrir la semilla de esta joya en el visor de joyas atemporales",
 		socketShortfall: (itemLevel: number, max: number) =>
 			`Nivel de objeto ${itemLevel}: como máximo ${max} engarces`,
 		titleSegment: (item: string, league: string) => `${item} (${league})`,
@@ -436,9 +443,9 @@ export const es: Messages = {
 			affixCount: "Recuento de prefijos y sufijos",
 			affixCountHint:
 				"Muestra cuántos prefijos y sufijos tiene cada objeto, a partir de los rangos de modificadores que envía el sitio.",
-			itemTools: "Copiar objeto y enlace a la wiki",
+			itemTools: "Copiar objeto y enlaces del objeto",
 			itemToolsHint:
-				"Añade un botón que copia el objeto como texto del juego, y un enlace a la página del objeto en la wiki.",
+				"Añade un botón que copia el objeto como texto del juego, y enlaces al objeto en la wiki y en PoEDB. Los objetos de PoE1 también enlazan su base en Craft of Exile, y las joyas atemporales su semilla.",
 			socketWarning: "Aviso de engarces (PoE1)",
 			socketWarningHint:
 				"Avisa de los objetos cuyo nivel de objeto los deja por debajo del número de engarces de la base, por ejemplo una base de 6 engarces que nunca podrá tener 6.",

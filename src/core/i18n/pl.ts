@@ -259,6 +259,13 @@ export const pl: Messages = {
 		copyFailed: "Nie udało się skopiować",
 		wiki: "Wiki",
 		wikiTitle: (page: string) => `Otwórz ${page} na wiki`,
+		poedb: "PoEDB",
+		poedbTitle: (page: string) => `Otwórz ${page} w PoEDB`,
+		craftOfExile: "Craft of Exile",
+		craftOfExileTitle: (base: string) => `Otwórz ${base} w Craft of Exile`,
+		timelessSeed: "Ziarno",
+		timelessSeedTitle:
+			"Otwórz ziarno tego klejnotu w przeglądarce ponadczasowych klejnotów",
 		socketShortfall: (itemLevel: number, max: number) =>
 			`Poziom przedmiotu ${itemLevel}: maksymalnie ${max} gniazd`,
 		titleSegment: (item: string, league: string) => `${item} (${league})`,
@@ -439,9 +446,9 @@ export const pl: Messages = {
 			affixCount: "Liczba prefiksów i sufiksów",
 			affixCountHint:
 				"Pokazuje, ile prefiksów i sufiksów ma każdy przedmiot, na podstawie poziomów modyfikatorów przesyłanych przez stronę.",
-			itemTools: "Kopiowanie przedmiotu i link do wiki",
+			itemTools: "Kopiowanie przedmiotu i linki do przedmiotu",
 			itemToolsHint:
-				"Dodaje przycisk kopiujący przedmiot jako tekst z gry oraz link do strony przedmiotu na wiki.",
+				"Dodaje przycisk kopiujący przedmiot jako tekst z gry oraz linki do przedmiotu na wiki i w PoEDB. Przedmioty z PoE1 dostają też link do bazy w Craft of Exile, a ponadczasowe klejnoty link do swojego ziarna.",
 			socketWarning: "Ostrzeżenie o gniazdach (PoE1)",
 			socketWarningHint:
 				"Oznacza przedmioty, których poziom przedmiotu nie pozwala osiągnąć liczby gniazd bazy, np. bazę z 6 gniazdami, która nigdy nie będzie miała 6.",

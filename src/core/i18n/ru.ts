@@ -257,6 +257,13 @@ export const ru: Messages = {
 		copyFailed: "Не удалось скопировать",
 		wiki: "Вики",
 		wikiTitle: (page: string) => `Открыть ${page} на вики`,
+		poedb: "PoEDB",
+		poedbTitle: (page: string) => `Открыть ${page} на PoEDB`,
+		craftOfExile: "Craft of Exile",
+		craftOfExileTitle: (base: string) => `Открыть ${base} в Craft of Exile`,
+		timelessSeed: "Сид",
+		timelessSeedTitle:
+			"Открыть сид этого самоцвета в просмотрщике вневременных самоцветов",
 		socketShortfall: (itemLevel: number, max: number) =>
 			`Уровень предмета ${itemLevel}: максимум гнёзд ${max}`,
 		titleSegment: (item: string, league: string) => `${item} (${league})`,
@@ -435,9 +442,9 @@ export const ru: Messages = {
 			affixCount: "Число префиксов и суффиксов",
 			affixCountHint:
 				"Показывает, сколько префиксов и суффиксов у каждого предмета, по уровням модификаторов, которые присылает сайт.",
-			itemTools: "Копирование предмета и ссылка на вики",
+			itemTools: "Копирование предмета и ссылки на предмет",
 			itemToolsHint:
-				"Добавляет кнопку, копирующую предмет как игровой текст, и ссылку на страницу предмета в вики.",
+				"Добавляет кнопку, копирующую предмет как игровой текст, и ссылки на предмет в вики и на PoEDB. Предметы PoE1 также получают ссылку на основу в Craft of Exile, а вневременные самоцветы получают ссылку на свой сид.",
 			socketWarning: "Предупреждение о гнёздах (PoE1)",
 			socketWarningHint:
 				"Отмечает предметы, у которых уровень предмета не позволяет достичь числа гнёзд базы, например базу с 6 гнёздами, у которой их никогда не будет 6.",

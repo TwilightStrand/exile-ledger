@@ -1,5 +1,4 @@
 import type { ModKind } from "../tradeApi";
-import type { Game } from "../tradeUrl";
 
 /**
  * The item as the game's Ctrl+C text. PoE1 fetch responses carry exactly that,
@@ -71,16 +70,4 @@ export function buildItemText(item: {
 	}
 	if (item.corrupted) sections.push(["Corrupted"]);
 	return sections.map((lines) => lines.join("\n")).join(`\n${SECTION}\n`);
-}
-
-/** The wiki page for an item: the unique's own page, otherwise its base type. */
-export function wikiUrl(
-	game: Game,
-	item: { rarity: string | null; name: string; baseType: string },
-): string | null {
-	const title =
-		item.rarity === "Unique" && item.name ? item.name : item.baseType;
-	if (!title) return null;
-	const host = game === "poe2" ? "www.poe2wiki.net" : "www.poewiki.net";
-	return `https://${host}/wiki/${encodeURIComponent(title.replaceAll(" ", "_"))}`;
 }

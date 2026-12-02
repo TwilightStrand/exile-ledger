@@ -223,6 +223,12 @@ export const zh: Messages = {
 		copyFailed: "复制失败",
 		wiki: "Wiki",
 		wikiTitle: (page: string) => `在 Wiki 中打开 ${page}`,
+		poedb: "PoEDB",
+		poedbTitle: (page: string) => `在 PoEDB 中打开 ${page}`,
+		craftOfExile: "Craft of Exile",
+		craftOfExileTitle: (base: string) => `在 Craft of Exile 中打开 ${base}`,
+		timelessSeed: "种子",
+		timelessSeedTitle: "在永恒珠宝查看器中打开此珠宝的种子",
 		socketShortfall: (itemLevel: number, max: number) =>
 			`物品等级 ${itemLevel}：最多 ${max} 个插槽`,
 		titleSegment: (item: string, league: string) => `${item} (${league})`,
@@ -388,9 +394,9 @@ export const zh: Messages = {
 			listingTimeHint: "在网站自带的“2 小时前”旁显示每件物品的上架日期和时间。",
 			affixCount: "前缀和后缀数量",
 			affixCountHint: "根据网站发送的词缀阶层，显示每件物品有多少前缀和后缀。",
-			itemTools: "复制物品和 Wiki 链接",
+			itemTools: "复制物品和物品链接",
 			itemToolsHint:
-				"添加一个以游戏内文本格式复制物品的按钮，以及指向该物品 Wiki 页面的链接。",
+				"添加一个以游戏内文本格式复制物品的按钮，以及指向该物品 Wiki 和 PoEDB 页面的链接。PoE1 物品还会附带其基底的 Craft of Exile 链接，永恒珠宝则附带其种子链接。",
 			socketWarning: "插槽警告 (PoE1)",
 			socketWarningHint:
 				"标注因物品等级而无法达到底子插槽数的物品，例如永远不可能有 6 个插槽的 6 孔底子。",

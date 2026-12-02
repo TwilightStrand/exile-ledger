@@ -257,6 +257,13 @@ export const pt: Messages = {
 		copyFailed: "Falha ao copiar",
 		wiki: "Wiki",
 		wikiTitle: (page: string) => `Abrir ${page} na wiki`,
+		poedb: "PoEDB",
+		poedbTitle: (page: string) => `Abrir ${page} no PoEDB`,
+		craftOfExile: "Craft of Exile",
+		craftOfExileTitle: (base: string) => `Abrir ${base} no Craft of Exile`,
+		timelessSeed: "Semente",
+		timelessSeedTitle:
+			"Abrir a semente desta joia no visualizador de joias atemporais",
 		socketShortfall: (itemLevel: number, max: number) =>
 			`Nível do item ${itemLevel}: no máximo ${max} encaixes`,
 		titleSegment: (item: string, league: string) => `${item} (${league})`,
@@ -434,9 +441,9 @@ export const pt: Messages = {
 			affixCount: "Contagem de prefixos e sufixos",
 			affixCountHint:
 				"Mostra quantos prefixos e sufixos cada item tem, a partir dos níveis de modificadores que o site envia.",
-			itemTools: "Copiar item e link da wiki",
+			itemTools: "Copiar item e links do item",
 			itemToolsHint:
-				"Adiciona um botão que copia o item como texto do jogo e um link para a página do item na wiki.",
+				"Adiciona um botão que copia o item como texto do jogo e links para o item na wiki e no PoEDB. Itens de PoE1 também ganham o Craft of Exile para a base, e joias atemporais um link para a semente.",
 			socketWarning: "Aviso de encaixes (PoE1)",
 			socketWarningHint:
 				"Avisa sobre itens cujo nível do item os deixa abaixo da quantidade de encaixes da base, como uma base de 6 encaixes que nunca poderá ter 6.",

@@ -130,6 +130,53 @@ describe("item tools", () => {
 		expect(link?.rel).toContain("noopener");
 	});
 
+	it("adds PoEDB and Craft of Exile after the wiki for a rare", () => {
+		rows();
+		annotateResults(document, poe1Capture(), { ...OFF, itemTools: true });
+		const links = [
+			...document.querySelectorAll<HTMLAnchorElement>(`[${TOOLS_ATTR}] a`),
+		].slice(0, 3);
+		expect(links.map((a) => [a.textContent, a.href])).toEqual([
+			["Wiki", "https://www.poewiki.net/wiki/Astral_Plate"],
+			["PoEDB", "https://poedb.tw/us/Astral_Plate"],
+			["Craft of Exile", "https://www.craftofexile.com/?b=45&bi=7492&lv=86"],
+		]);
+		expect(links[2]?.title).toBe("Open this Astral Plate in Craft of Exile");
+	});
+
+	it("treats a foil unique as the unique, with no crafting link", () => {
+		const [foil] =
+			parseFetchResponse({
+				result: [
+					{
+						...poe1Fetch.result[0],
+						item: {
+							...poe1Fetch.result[0]?.item,
+							frameType: 9,
+							name: "Mageblood",
+							baseType: "Heavy Belt",
+							typeLine: "Heavy Belt",
+						},
+					},
+				],
+			}) ?? [];
+		expect(foil?.rarity).toBe("Unique");
+		document.body.innerHTML = `<div class="resultset"><div class="row" data-id="${foil?.id}"><div class="details"><div class="btns"></div></div></div></div>`;
+		annotateResults(
+			document,
+			{ ...poe1Capture(), results: new Map(foil ? [[foil.id, foil]] : []) },
+			{ ...OFF, itemTools: true },
+		);
+		const links = [
+			...document.querySelectorAll<HTMLAnchorElement>(`[${TOOLS_ATTR}] a`),
+		];
+		expect(links.map((a) => a.href)).toEqual([
+			"https://www.poewiki.net/wiki/Mageblood",
+			"https://poedb.tw/us/Mageblood",
+		]);
+		expect(links[0]?.title).toBe("Open Mageblood on the wiki");
+	});
+
 	it("does not rebuild unchanged tools", () => {
 		rows();
 		const options = { ...OFF, affixCount: true, itemTools: true };

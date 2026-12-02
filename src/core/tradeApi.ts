@@ -172,6 +172,14 @@ const DIVINATION_CARD = 6;
 
 export type Rarity = "Normal" | "Magic" | "Rare" | "Unique";
 const RARITIES: readonly Rarity[] = ["Normal", "Magic", "Rare", "Unique"];
+/** Foil (relic) and supporter foil uniques have their own frame but are uniques in every other way. */
+const FOIL_FRAMES: readonly number[] = [9, 10];
+
+function rarityOf(frameType: number | undefined): Rarity | null {
+	if (frameType === undefined) return null;
+	if (FOIL_FRAMES.includes(frameType)) return "Unique";
+	return RARITIES[frameType] ?? null;
+}
 
 type Item = v.InferOutput<typeof ItemSchema>;
 type ModLineData = v.InferOutput<typeof ModLine>;
@@ -240,7 +248,7 @@ export function parseFetchResponse(response: unknown): ResultItem[] | null {
 					}
 				: null,
 			indexed: entry.listing.indexed ?? null,
-			rarity: RARITIES[entry.item.frameType ?? -1] ?? null,
+			rarity: rarityOf(entry.item.frameType),
 			text: entry.item.extended?.text
 				? itemTextFromBase64(entry.item.extended.text)
 				: null,
