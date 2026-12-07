@@ -29,6 +29,30 @@ describe("titleOfQuery", () => {
 			}),
 			"new.thing",
 		],
+		[
+			"a category in a switched-off group as any item",
+			q({
+				filters: {
+					type_filters: {
+						disabled: true,
+						filters: { category: { option: "armour.chest" } },
+					},
+				},
+			}),
+			"Any item",
+		],
+		[
+			"a category in a group switched on",
+			q({
+				filters: {
+					type_filters: {
+						disabled: false,
+						filters: { category: { option: "armour.chest" } },
+					},
+				},
+			}),
+			"Body Armour",
+		],
 	])("names %s", (_label, query, expected) => {
 		expect(titleOfQuery(query)).toBe(expected);
 	});
