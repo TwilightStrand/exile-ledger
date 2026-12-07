@@ -96,6 +96,10 @@ export const es: Messages = {
 		problems: "Problemas de la búsqueda",
 		save: "Guardar búsqueda",
 		empty: "Haz una búsqueda en el sitio de comercio y aparecerá aquí.",
+		fracturedMods: "Modificadores con forma fracturada",
+		fractured: "Fracturado",
+		searchFractured: (mod: string) => `Buscar ${mod} como fracturado`,
+		searchNotFractured: (mod: string) => `Buscar ${mod} sin exigir fracturado`,
 	},
 	bookmarks: {
 		defaultFolder: "Búsquedas guardadas",

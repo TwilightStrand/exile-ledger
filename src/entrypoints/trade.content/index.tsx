@@ -5,6 +5,7 @@ import { createShadowRootUi } from "wxt/utils/content-script-ui/shadow-root";
 import { defineContentScript } from "wxt/utils/define-content-script";
 import { storage } from "wxt/utils/storage";
 import { modPartsOf, tabTitleOfQuery } from "../../core/describe";
+import { hasFracturableFilters } from "../../core/fractured";
 import { nameHistoryEntry, recordSearch } from "../../core/history";
 import { messagesFor, resolveLocale } from "../../core/i18n";
 import { PRICING_ACCESS_KEY } from "../../core/messages";
@@ -194,7 +195,13 @@ export default defineContentScript({
 		// Asks for the list without waiting; the title is set again when it comes.
 		const loadLabels = () => {
 			const search = feed.get().search;
-			if (prefs.modNames && search && hasStatFilters(search.search.query))
+			if (!search) return;
+			const query = search.search.query;
+			// The fractured toggles in the panel need the list too.
+			if (
+				(prefs.modNames && hasStatFilters(query)) ||
+				hasFracturableFilters(query)
+			)
 				statLabels.load(search.game).catch(() => {});
 		};
 		ctx.onInvalidated(

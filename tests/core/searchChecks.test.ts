@@ -204,6 +204,30 @@ describe("checkSearch: contradictory filters", () => {
 		).toEqual(["fractured-unique"]);
 	});
 
+	it("flags fractured relic uniques, but not a switched-off group", () => {
+		expect(
+			ids(
+				withFilters({
+					type_filters: { rarity: { option: "uniquefoil" } },
+					misc_filters: { fractured_item: { option: "true" } },
+				}),
+			),
+		).toEqual(["fractured-unique"]);
+		expect(
+			ids({
+				query: {
+					filters: {
+						type_filters: { filters: { rarity: { option: "unique" } } },
+						misc_filters: {
+							disabled: true,
+							filters: { fractured_item: { option: "true" } },
+						},
+					},
+				},
+			}),
+		).toEqual([]);
+	});
+
 	it("flags a minimum above the maximum in filters and enabled stats, in both games", () => {
 		const query = withFilters(
 			{ trade_filters: { price: { min: 10, max: 5 } } },

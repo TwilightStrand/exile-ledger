@@ -82,6 +82,10 @@ export const ko: Messages = {
 		problems: "검색 문제",
 		save: "검색 저장",
 		empty: "거래 사이트에서 검색하면 여기에 표시됩니다.",
+		fracturedMods: "분열 형태가 있는 속성",
+		fractured: "분열",
+		searchFractured: (mod: string) => `${mod} 분열 속성으로 검색`,
+		searchNotFractured: (mod: string) => `${mod} 분열 조건 없이 검색`,
 	},
 	bookmarks: {
 		defaultFolder: "저장한 검색",

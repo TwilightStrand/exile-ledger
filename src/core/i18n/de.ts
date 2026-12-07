@@ -88,6 +88,10 @@ export const de: Messages = {
 		problems: "Suchprobleme",
 		save: "Suche speichern",
 		empty: "Starte eine Suche auf der Handelsseite, dann erscheint sie hier.",
+		fracturedMods: "Mods mit zersplitterter Form",
+		fractured: "Zersplittert",
+		searchFractured: (mod: string) => `${mod} als zersplittert suchen`,
+		searchNotFractured: (mod: string) => `${mod} ohne „zersplittert“ suchen`,
 	},
 	bookmarks: {
 		defaultFolder: "Gespeicherte Suchen",

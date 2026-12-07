@@ -87,6 +87,11 @@ export const en = {
 		problems: "Search problems",
 		save: "Save search",
 		empty: "Run a search on the trade site and it shows up here.",
+		fracturedMods: "Mods with a fractured form",
+		fractured: "Fractured",
+		searchFractured: (mod: string) => `Search ${mod} as fractured`,
+		searchNotFractured: (mod: string) =>
+			`Search ${mod} without requiring fractured`,
 	},
 	bookmarks: {
 		/** Name of the folder a first save creates; also how later saves find it. */

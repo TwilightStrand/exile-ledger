@@ -1646,3 +1646,110 @@ describe("Panel mod names", () => {
 		expect(treeText(root)).toContain("Cobalt Jewel");
 	});
 });
+
+describe("Panel fractured toggles", () => {
+	it("links each fracturable mod to the same search with that mod fractured", async () => {
+		const feed = createCaptureFeed();
+		feed.push({
+			kind: "search",
+			game: "poe1",
+			realm: null,
+			league: "Standard",
+			search: {
+				query: {
+					query: {
+						stats: [
+							{
+								type: "and",
+								filters: [
+									{ id: "explicit.stat_3299347043", value: { min: 80 } },
+								],
+							},
+						],
+					},
+				},
+				searchId: "q1",
+				total: 4,
+				resultIds: [],
+			},
+		});
+		const root = await mount({
+			feed,
+			page: pageAt("https://www.pathofexile.com/trade/search/Standard/q1"),
+			statLabels: createMemorySource<StatLabelsByGame>({
+				poe1: new Map([
+					["explicit.stat_3299347043", "+# to maximum Life"],
+					["fractured.stat_3299347043", "+# to maximum Life"],
+				]),
+			}),
+		});
+		const link = searchCard(root)?.querySelector<HTMLAnchorElement>(
+			"[aria-label='Search +80 to maximum Life as fractured']",
+		);
+		const target = new URL(link?.href ?? "");
+		expect(target.pathname).toBe("/trade/search/Standard");
+		expect(JSON.parse(target.searchParams.get("q") ?? "")).toEqual({
+			query: {
+				stats: [
+					{
+						type: "and",
+						filters: [{ id: "fractured.stat_3299347043", value: { min: 80 } }],
+					},
+				],
+			},
+		});
+	});
+
+	it("marks a fractured mod and links back to the plain search", async () => {
+		const feed = createCaptureFeed();
+		feed.push({
+			kind: "search",
+			game: "poe1",
+			realm: null,
+			league: "Standard",
+			search: {
+				query: {
+					query: {
+						stats: [
+							{
+								type: "and",
+								filters: [
+									{ id: "fractured.stat_3299347043", value: { min: 80 } },
+								],
+							},
+						],
+					},
+				},
+				searchId: "q1",
+				total: 4,
+				resultIds: [],
+			},
+		});
+		const root = await mount({
+			feed,
+			page: pageAt("https://www.pathofexile.com/trade/search/Standard/q1"),
+			statLabels: createMemorySource<StatLabelsByGame>({
+				poe1: new Map([
+					["explicit.stat_3299347043", "+# to maximum Life"],
+					["fractured.stat_3299347043", "+# to maximum Life"],
+				]),
+			}),
+		});
+		const link = searchCard(root)?.querySelector<HTMLAnchorElement>(
+			"[aria-label='Search +80 to maximum Life without requiring fractured']",
+		);
+		expect(link?.hasAttribute("data-on")).toBe(true);
+		expect(link?.querySelector("svg")).not.toBeNull();
+		const target = new URL(link?.href ?? "");
+		expect(target.searchParams.get("q")).toContain("explicit.stat_3299347043");
+	});
+
+	it("shows no toggles before the stat list has loaded", async () => {
+		const root = await mount({ feed: capturedFeed() });
+		expect(
+			searchCard(root)?.querySelector(
+				"[aria-label='Mods with a fractured form']",
+			),
+		).toBeNull();
+	});
+});

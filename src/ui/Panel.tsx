@@ -8,6 +8,7 @@ import {
 } from "preact/hooks";
 import { titleOfParts, titleOfQuery } from "../core/describe";
 import { encodeShare } from "../core/exchange";
+import { fractureToggles } from "../core/fractured";
 import { clearHistory, type HistoryEntry } from "../core/history";
 import type { Messages } from "../core/i18n/en";
 import {
@@ -24,7 +25,7 @@ import { searchWatcherHref } from "../core/openUrl";
 import { type PinnedItem, unpin } from "../core/pins";
 import { applyPlace } from "../core/placement";
 import { queryFits } from "../core/query";
-import type { StatLabelsByGame } from "../core/searchNames";
+import { modText, type StatLabelsByGame } from "../core/searchNames";
 import {
 	clampPanelWidth,
 	DEFAULT_SETTINGS,
@@ -62,7 +63,7 @@ import {
 } from "../core/watchers";
 import type { CaptureFeed, CaptureState } from "../trade/captureFeed";
 import { BookmarkTree, type TreeActions } from "./BookmarkTree";
-import { CurrentSearch } from "./CurrentSearch";
+import { CurrentSearch, type FractureLink } from "./CurrentSearch";
 import { type HistoryActions, HistoryList } from "./HistoryList";
 import { useMessages } from "./i18n";
 import { ChevronLeft, ChevronRight, Mark } from "./icons";
@@ -561,6 +562,28 @@ export function Panel({
 			prefs.modNames,
 		],
 	);
+	const fractures = useMemo((): FractureLink[] => {
+		const stats = search ? allLabels[search.game] : undefined;
+		const origin = currentPage?.origin;
+		if (!search || !stats || !origin) return [];
+		return (
+			fractureToggles(search.search.query, stats)
+				// Over the size bookmarks open through ?q=, the link may not load.
+				.filter((toggle) => queryFits(toggle.switched))
+				.map((toggle) => ({
+					key: `${toggle.group}-${toggle.filter}`,
+					text: modText(toggle.stat, stats) ?? toggle.stat.id,
+					fractured: toggle.fractured,
+					href: searchWatcherHref({
+						origin,
+						game: search.game,
+						realm: search.realm,
+						league: search.league,
+						query: toggle.switched,
+					}),
+				}))
+		);
+	}, [search, allLabels, currentPage]);
 	const searchId = search?.search.searchId;
 	const saved =
 		searchId !== undefined &&
@@ -1009,6 +1032,7 @@ export function Panel({
 									)
 								: ""
 						}
+						fractures={fractures}
 						saved={saved}
 						onSave={saveCurrent}
 					/>

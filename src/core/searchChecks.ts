@@ -75,7 +75,10 @@ type FilterValue = v.InferOutput<typeof FilterValue>;
 
 const FilterGroups = v.record(
 	v.string(),
-	v.looseObject({ filters: v.optional(v.record(v.string(), v.unknown())) }),
+	v.looseObject({
+		disabled: v.optional(v.boolean()),
+		filters: v.optional(v.record(v.string(), v.unknown())),
+	}),
 );
 
 /** query.filters[group].filters[key], when it has the usual min/max/option shape. */
@@ -86,12 +89,19 @@ function filterOf(
 ): FilterValue | null {
 	const groups = v.safeParse(FilterGroups, query.query.filters);
 	if (!groups.success) return null;
-	const value = v.safeParse(FilterValue, groups.output[group]?.filters?.[key]);
+	const found = groups.output[group];
+	// The site keeps a switched-off group's values but does not search on them.
+	if (found?.disabled) return null;
+	const value = v.safeParse(FilterValue, found?.filters?.[key]);
 	return value.success ? value.output : null;
 }
 
 /** "true", "false" or null for a yes/no filter left on Any. */
-function yesNo(query: TradeQuery, group: string, key: string): string | null {
+export function yesNo(
+	query: TradeQuery,
+	group: string,
+	key: string,
+): string | null {
 	const option = filterOf(query, group, key)?.option;
 	return option === undefined || option === null ? null : String(option);
 }
@@ -243,9 +253,14 @@ const mirroredAndCorrupted: Check = (query) =>
 		? [{ kind: "mirrored-and-corrupted", id: "mirrored-and-corrupted" }]
 		: [];
 
+/** Unique or Unique (Relic), which the site lists as "uniquefoil". */
+export function searchesUniques(query: TradeQuery): boolean {
+	return yesNo(query, "type_filters", "rarity")?.startsWith("unique") ?? false;
+}
+
 const fracturedUnique: Check = (query) =>
 	yesNo(query, "misc_filters", "fractured_item") === "true" &&
-	yesNo(query, "type_filters", "rarity") === "unique"
+	searchesUniques(query)
 		? [{ kind: "fractured-unique", id: "fractured-unique" }]
 		: [];
 

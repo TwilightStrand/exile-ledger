@@ -99,6 +99,10 @@ export const pl: Messages = {
 		problems: "Problemy z wyszukiwaniem",
 		save: "Zapisz wyszukiwanie",
 		empty: "Wyszukaj coś na stronie handlu, a pojawi się tutaj.",
+		fracturedMods: "Modyfikatory z pękniętą formą",
+		fractured: "Pęknięty",
+		searchFractured: (mod: string) => `Szukaj ${mod} jako: Pęknięty`,
+		searchNotFractured: (mod: string) => `Szukaj ${mod} bez wymogu: Pęknięty`,
 	},
 	bookmarks: {
 		defaultFolder: "Zapisane wyszukiwania",
