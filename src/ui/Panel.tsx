@@ -469,9 +469,24 @@ export function Panel({
 		setPicked(null);
 	}
 	const game: Game | null = picked ?? pageGame;
+	const openLeague = currentPage?.location.league ?? "";
+	const openGame = currentPage?.location.game ?? null;
+	useEffect(() => {
+		if (!openGame || !openLeague) return;
+		uiStateSource.update((state) =>
+			state.leagues[openGame] === openLeague
+				? state
+				: { ...state, leagues: { ...state.leagues, [openGame]: openLeague } },
+		);
+	}, [uiStateSource, openGame, openLeague]);
+	// Keyed on the strings: other UI state changes must not rebuild every link.
+	const leagues = useMemo(
+		() => ({ poe1: ui.leagues.poe1, poe2: ui.leagues.poe2 }),
+		[ui.leagues.poe1, ui.leagues.poe2],
+	);
 	const bookmarks = useMemo(
-		() => (game ? libraryView(library, game, currentPage) : []),
-		[library, game, currentPage],
+		() => (game ? libraryView(library, game, currentPage, leagues) : []),
+		[library, game, currentPage, leagues],
 	);
 	const archived = useMemo(
 		() => (game ? archivedView(library, game) : []),
@@ -479,8 +494,10 @@ export function Panel({
 	);
 	const history = useMemo(
 		() =>
-			game ? historyView(historyEntries, library, game, currentPage, t) : [],
-		[historyEntries, library, game, currentPage, t],
+			game
+				? historyView(historyEntries, library, game, currentPage, t, leagues)
+				: [],
+		[historyEntries, library, game, currentPage, t, leagues],
 	);
 	const searchId = search?.search.searchId;
 	const saved =
@@ -541,6 +558,8 @@ export function Panel({
 			setLastSavedId(saved.bookmark.id);
 			return saved.library;
 		});
+		// The bookmark goes into the search's game; show that game so it is seen.
+		setPicked(null);
 		// clock and latest read the newest render through a ref.
 	}, []);
 	// The clock is read again on each tick, when a tab or the panel opens, and
@@ -551,6 +570,18 @@ export function Panel({
 		[now, tick, tab, open, historyEntries, watchers, sync],
 	);
 	const canOverwrite = search !== null && search.game === game;
+	// Waiting between retries keeps a dismissal; only a working or switched-off
+	// sync clears it, so the same problem coming back later shows again.
+	const syncSettled = sync.state === "on" || sync.state === "off";
+	useEffect(() => {
+		if (syncSettled && ui.syncDismissed !== null)
+			uiStateSource.update((state) => ({ ...state, syncDismissed: null }));
+	}, [syncSettled, ui.syncDismissed, uiStateSource]);
+	const dismissSync = useCallback(
+		(problem: string) =>
+			uiStateSource.update((state) => ({ ...state, syncDismissed: problem })),
+		[uiStateSource],
+	);
 	// The background rewrites watchers after every check; keeping the same Set
 	// while the watched bookmarks are unchanged keeps the tree from re-rendering.
 	const watchedRef = useRef<ReadonlySet<string>>(new Set());
@@ -778,7 +809,7 @@ export function Panel({
 		[],
 	);
 	const shownWatchers = useMemo(
-		() => (game ? watchers.filter((w) => w.game === game) : watchers),
+		() => (game ? watchers.filter((w) => w.game === game) : []),
 		[watchers, game],
 	);
 	const counts: Record<TabId, number> = {
@@ -886,7 +917,8 @@ export function Panel({
 					/>
 					<SyncNotice
 						status={sync}
-						now={clockNow}
+						dismissed={ui.syncDismissed}
+						onDismiss={dismissSync}
 						onOpenSettings={onOpenSettings}
 					/>
 					<CurrentSearch search={search} saved={saved} onSave={saveCurrent} />

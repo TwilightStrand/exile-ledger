@@ -17,7 +17,7 @@ import {
 import { createMemorySource } from "../../src/core/source";
 import { parseFetchResponse, parseSearch } from "../../src/core/tradeApi";
 import { parseTradeUrl } from "../../src/core/tradeUrl";
-import type { UiState } from "../../src/core/uiState";
+import { DEFAULT_UI_STATE, type UiState } from "../../src/core/uiState";
 import type { ListingWatcher, Watcher } from "../../src/core/watchers";
 import { createCaptureFeed } from "../../src/trade/captureFeed";
 import { Panel, type PanelProps } from "../../src/ui/Panel";
@@ -134,6 +134,7 @@ describe("Panel render work", () => {
 		const lib = library(3);
 		const folderId = (await lib.load()).folders[0]?.id ?? "";
 		const uiState = createMemorySource<UiState>({
+			...DEFAULT_UI_STATE,
 			collapsed: [folderId],
 			panelOpen: true,
 		});

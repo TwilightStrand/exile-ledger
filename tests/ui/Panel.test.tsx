@@ -21,7 +21,7 @@ import { OFF_STATUS, type SyncStatus } from "../../src/core/syncEngine";
 import { THEMES } from "../../src/core/themes";
 import { parseSearch } from "../../src/core/tradeApi";
 import { parseTradeUrl } from "../../src/core/tradeUrl";
-import type { UiState } from "../../src/core/uiState";
+import { DEFAULT_UI_STATE, type UiState } from "../../src/core/uiState";
 import type {
 	ListingWatcher,
 	SearchWatcher,
@@ -407,6 +407,7 @@ describe("Panel folders", () => {
 
 	it("remembers collapsed folders in the UI state", async () => {
 		const uiState = createMemorySource<UiState>({
+			...DEFAULT_UI_STATE,
 			collapsed: [],
 			panelOpen: true,
 		});
@@ -459,9 +460,7 @@ describe("Panel ordering and icons", () => {
 				}),
 			);
 		});
-		const names = [...root.querySelectorAll("nav a")].map((a) =>
-			a.textContent?.replace("PoE2", ""),
-		);
+		const names = [...root.querySelectorAll("nav a")].map((a) => a.textContent);
 		expect(names).toEqual(["Second", "First"]);
 		const stored = (await library.load()).bookmarks.sort(
 			(a, b) => a.order - b.order,
@@ -577,6 +576,7 @@ describe("Panel layout and sharing", () => {
 	it("resizes from the keyboard and remembers the open state", async () => {
 		const settings = createMemorySettings();
 		const uiState = createMemorySource<UiState>({
+			...DEFAULT_UI_STATE,
 			collapsed: [],
 			panelOpen: true,
 		});
@@ -1412,9 +1412,32 @@ describe("Panel game switch", () => {
 		expect(treeText(root)).toContain("Hatungo Garb");
 	});
 
-	it("shows no game labels on the rows", async () => {
-		const root = await mount({ library: twoGames() });
+	it("shows no game labels on the rows or the search card", async () => {
+		const root = await mount({ library: twoGames(), feed: capturedFeed() });
+		expect(treeText(root)).toContain("Hatungo Garb");
 		expect(treeText(root)).not.toContain("PoE2");
+		expect(searchCard(root)?.textContent).not.toContain("PoE2");
+	});
+
+	it("links the other game's bookmarks to the league last open for it", async () => {
+		const uiState = createMemorySource<UiState>({
+			...DEFAULT_UI_STATE,
+			leagues: { poe1: "Covens" },
+		});
+		const root = await mount({ library: twoGames(), uiState });
+		await act(async () => gameRadio(root, "poe1")?.click());
+		const link = root.querySelector<HTMLAnchorElement>("nav a");
+		expect(new URL(link?.href ?? "").pathname).toBe("/trade/search/Covens");
+		// The open page's league is remembered for its own game.
+		expect((await uiState.load()).leagues.poe2).toBe("Dawn");
+	});
+
+	it("shows the search's game again after saving it", async () => {
+		const library = twoGames();
+		const root = await mount({ library, feed: capturedFeed() });
+		await act(async () => gameRadio(root, "poe1")?.click());
+		await act(async () => button(root, "Save search")?.click());
+		expect(gameRadio(root, "poe2")?.checked).toBe(true);
 	});
 });
 
@@ -1424,7 +1447,7 @@ describe("Panel sync notice", () => {
 		error: string | null = null,
 	): SyncStatus => ({ ...OFF_STATUS, state, error });
 	const notice = (root: HTMLElement) =>
-		root.querySelector<HTMLElement>("[role=status]");
+		root.querySelector<HTMLElement>("[role=alert]");
 
 	it("says nothing while sync is off, waiting or working", async () => {
 		for (const state of ["off", "waiting", "on"] as const) {
@@ -1457,5 +1480,33 @@ describe("Panel sync notice", () => {
 			await sync.update(() => status("error", "QUOTA_BYTES_PER_ITEM"));
 		});
 		expect(notice(root)?.textContent).toContain("QUOTA_BYTES_PER_ITEM");
+	});
+
+	it("keeps a dismissal across reopening, until sync works again", async () => {
+		const sync = createMemorySource(status("quota"));
+		const uiState = createMemorySource<UiState>(DEFAULT_UI_STATE);
+		const root = await mount({ syncStatus: sync, uiState });
+		await act(async () => button(root, "Dismiss")?.click());
+		await act(async () => button(root, en.panel.collapse)?.click());
+		await act(async () => button(root, en.panel.expand)?.click());
+		expect(notice(root)).toBeNull();
+
+		// A retry in between keeps it dismissed.
+		await act(async () => {
+			await sync.update(() => status("waiting"));
+		});
+		await act(async () => {
+			await sync.update(() => status("quota"));
+		});
+		expect(notice(root)).toBeNull();
+
+		// Working again, then the same problem: it shows.
+		await act(async () => {
+			await sync.update(() => status("on"));
+		});
+		await act(async () => {
+			await sync.update(() => status("quota"));
+		});
+		expect(notice(root)?.textContent).toContain(en.sync.quota);
 	});
 });
