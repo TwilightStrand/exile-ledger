@@ -3,7 +3,8 @@ import { type HistoryEntry, historyFor } from "../core/history";
 import { en, type Messages } from "../core/i18n";
 import { bookmarkTree, type FolderNode } from "../core/library";
 import type { Library } from "../core/model";
-import { bookmarkHref } from "../core/openUrl";
+import { bookmarkHref, bookmarkMarket } from "../core/openUrl";
+import { type PriceHistory, searchKey, summarize } from "../core/priceHistory";
 import type { Game, ParsedTradeUrl } from "../core/tradeUrl";
 import { archivedRoots, subtreeStats } from "../core/tree";
 import type {
@@ -18,6 +19,7 @@ export function libraryView(
 	game: Game,
 	page: ParsedTradeUrl | null,
 	leagues: Partial<Record<Game, string | undefined>> = {},
+	prices: PriceHistory = {},
 ): TreeNodeView[] {
 	const toView = (node: FolderNode, depth: number): TreeNodeView => ({
 		kind: "folder",
@@ -38,6 +40,11 @@ export function libraryView(
 					done: b.done ?? false,
 					watchable: b.query !== undefined,
 					href: page ? bookmarkHref(b, page, leagues) : "#",
+					price: summarize(
+						prices[b.id] ?? [],
+						b.query ? searchKey(b.query) : null,
+						page ? bookmarkMarket(b, page, leagues) : null,
+					),
 				}),
 			),
 		],

@@ -9,6 +9,7 @@ import {
 	useState,
 } from "preact/hooks";
 import { FOLDER_ICONS, type FolderIcon } from "../core/model";
+import { describePrice } from "../core/priceHistory";
 import { MAX_DEPTH } from "../core/tree";
 import { FOLDER_ICON_COMPONENTS } from "./folderIcons";
 import { useMessages } from "./i18n";
@@ -27,6 +28,7 @@ import {
 	Share,
 	Trash,
 } from "./icons";
+import { PriceTrend } from "./PriceTrend";
 import { EmptyState, RowTitle } from "./parts";
 import {
 	type ArchivedFolderView,
@@ -457,6 +459,12 @@ const BookmarkRow = memo(function BookmarkRow({
 		);
 	}
 
+	// The line is for the league the link opens in, which can differ from
+	// the one the bookmark was saved in.
+	const priceLeague = bookmark.price?.latest.league;
+	const priceText = bookmark.price
+		? `${describePrice(bookmark.price, bookmark.game, t)}${priceLeague !== bookmark.league ? ` (${priceLeague})` : ""}`
+		: null;
 	const overwrite = actions?.onOverwrite;
 	const watched = actions?.watched?.has(bookmark.id) ?? false;
 	if (mode === "confirm-overwrite" && overwrite) {
@@ -478,7 +486,7 @@ const BookmarkRow = memo(function BookmarkRow({
 			<a
 				class={`${ROW} text-ledger-text no-underline ${actions?.highlightId === bookmark.id ? "animate-glow" : ""}`}
 				href={bookmark.href}
-				title={`${bookmark.title} · ${bookmark.league}`}
+				title={`${bookmark.title} · ${bookmark.league}${priceText ? `\n${priceText}` : ""}`}
 				draggable={false}
 				aria-keyshortcuts={actions ? KEY_HINT : undefined}
 				onKeyDown={onKeyDown}
@@ -492,6 +500,10 @@ const BookmarkRow = memo(function BookmarkRow({
 				>
 					{bookmark.title}
 				</RowTitle>
+				{bookmark.price && (
+					<PriceTrend price={bookmark.price} game={bookmark.game} />
+				)}
+				{priceText && <span class="sr-only">{priceText}</span>}
 				{watched && (
 					<span
 						class="shrink-0 text-ledger-gold"

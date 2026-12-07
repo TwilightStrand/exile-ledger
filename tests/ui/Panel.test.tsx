@@ -10,6 +10,7 @@ import {
 	saveSearch,
 } from "../../src/core/library";
 import type { PinnedItem } from "../../src/core/pins";
+import { type PriceHistory, searchKey } from "../../src/core/priceHistory";
 import { QUERY_MAX_BYTES } from "../../src/core/query";
 import type { StatLabelsByGame } from "../../src/core/searchNames";
 import {
@@ -1751,5 +1752,70 @@ describe("Panel fractured toggles", () => {
 				"[aria-label='Mods with a fractured form']",
 			),
 		).toBeNull();
+	});
+});
+
+describe("Panel price trend", () => {
+	it("shows a bookmark's cheapest price line and its range", async () => {
+		const { library, bookmark } = saveSearch(
+			emptyLibrary(),
+			{
+				game: "poe2",
+				league: "Standard",
+				name: "Garb",
+				query: { query: { term: "Garb" } },
+				searchId: "garb",
+				live: false,
+			},
+			{ now: 1, newId: () => `pt${++n}` },
+		);
+		const root = await mount({
+			library: createMemoryLibrary(library),
+			priceHistory: createMemorySource<PriceHistory>({
+				[bookmark.id]: [
+					{
+						at: Date.UTC(2026, 10, 1),
+						value: 300,
+						divine: 100,
+						realm: "poe2",
+						league: "Dawn",
+						key: searchKey({ query: { term: "Garb" } }),
+					},
+					{
+						at: Date.UTC(2026, 10, 2),
+						value: 80,
+						divine: 100,
+						realm: "poe2",
+						league: "Dawn",
+						key: searchKey({ query: { term: "Garb" } }),
+					},
+				],
+			}),
+		});
+		const trend = root.querySelector("[data-testid=price-trend]");
+		expect(trend?.querySelector("svg")).not.toBeNull();
+		expect(trend?.textContent).toContain("↓80 ex");
+		const link = trend?.closest("a");
+		const words =
+			"Cheapest 80 ex, was 3 div; low 80 ex, high 3 div since Nov 1 (Dawn)";
+		expect(link?.getAttribute("title")).toContain(words);
+		expect(link?.querySelector(".sr-only")?.textContent).toBe(words);
+	});
+
+	it("shows nothing for a bookmark never priced", async () => {
+		const { library } = saveSearch(
+			emptyLibrary(),
+			{
+				game: "poe2",
+				league: "Standard",
+				name: "Garb",
+				query: { query: { term: "Garb" } },
+				searchId: "garb",
+				live: false,
+			},
+			{ now: 1, newId: () => `pn${++n}` },
+		);
+		const root = await mount({ library: createMemoryLibrary(library) });
+		expect(root.querySelector("[data-testid=price-trend]")).toBeNull();
 	});
 });

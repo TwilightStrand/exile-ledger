@@ -167,6 +167,15 @@ export const en = {
 			].filter(Boolean);
 			return `Delete “${name}”${inside.length ? ` and its ${inside.join(" and ")}` : ""}?`;
 		},
+		/** A bookmark's price line: the latest cheapest listing and its range so far. */
+		priceTrend: (
+			latest: string,
+			previous: string | null,
+			low: string,
+			high: string,
+			since: string,
+		) =>
+			`Cheapest ${latest}${previous ? `, was ${previous}` : ""}; low ${low}, high ${high} since ${since}`,
 	},
 	history: {
 		emptyTitle: "No history yet",
