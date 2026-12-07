@@ -80,6 +80,10 @@ export const zh: Messages = {
 		problems: "搜索问题",
 		save: "保存搜索",
 		empty: "在交易网站上进行搜索后，结果会显示在这里。",
+		fracturedMods: "有断裂形式的词缀",
+		fractured: "断裂",
+		searchFractured: (mod: string) => `按断裂词缀搜索 ${mod}`,
+		searchNotFractured: (mod: string) => `搜索 ${mod}，不要求断裂`,
 	},
 	bookmarks: {
 		defaultFolder: "已保存的搜索",

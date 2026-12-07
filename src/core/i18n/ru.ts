@@ -99,6 +99,10 @@ export const ru: Messages = {
 		problems: "Проблемы поиска",
 		save: "Сохранить поиск",
 		empty: "Выполните поиск на торговом сайте, и он появится здесь.",
+		fracturedMods: "Свойства с расколотой формой",
+		fractured: "Расколот",
+		searchFractured: (mod: string) => `Искать ${mod} как «Расколот»`,
+		searchNotFractured: (mod: string) => `Искать ${mod} без условия «Расколот»`,
 	},
 	bookmarks: {
 		defaultFolder: "Сохранённые поиски",

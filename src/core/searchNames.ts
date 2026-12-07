@@ -85,7 +85,7 @@ function requiredFilters(query: TradeQuery): StatFilter[] {
 }
 
 /** "+# to Intelligence" with min 15 reads "+15 to Intelligence"; text with several numbers keeps its "#". */
-function modText(filter: StatFilter, labels: StatLabels): string | null {
+export function modText(filter: StatFilter, labels: StatLabels): string | null {
 	const text = labels.get(filter.id);
 	if (text === undefined) return null;
 	const min = filter.value?.min;

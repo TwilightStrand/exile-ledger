@@ -87,6 +87,11 @@ export const fr: Messages = {
 		problems: "Problèmes de recherche",
 		save: "Enregistrer la recherche",
 		empty: "Lancez une recherche sur le site de commerce et elle apparaît ici.",
+		fracturedMods: "Modificateurs avec une forme fracturée",
+		fractured: "Fracturé",
+		searchFractured: (mod: string) => `Rechercher ${mod} comme fracturé`,
+		searchNotFractured: (mod: string) =>
+			`Rechercher ${mod} sans exiger fracturé`,
 	},
 	bookmarks: {
 		defaultFolder: "Recherches enregistrées",

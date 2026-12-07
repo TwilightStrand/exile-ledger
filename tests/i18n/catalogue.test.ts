@@ -28,6 +28,10 @@ const CALLS: Record<string, (t: Messages) => string> = {
 		t.bookmarks.confirmDeleteBookmark("Garb"),
 	"bookmarks.confirmDeleteFolder": (t) =>
 		t.bookmarks.confirmDeleteFolder("Maps", 3, 1),
+	"currentSearch.searchFractured": (t) =>
+		t.currentSearch.searchFractured("Garb"),
+	"currentSearch.searchNotFractured": (t) =>
+		t.currentSearch.searchNotFractured("Garb"),
 	"history.saveAs": (t) => t.history.saveAs("Garb"),
 	"pins.unpin": (t) => t.pins.unpin("Garb"),
 	"trade.listedAt": (t) => t.trade.listedAt(Date.UTC(2026, 10, 24, 12)),

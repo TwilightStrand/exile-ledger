@@ -1,4 +1,5 @@
 /// <reference types="vite/client" />
+import type { StatLabelsByGame } from "../src/core/searchNames";
 import "./preview.css";
 import { type ComponentChildren, render } from "preact";
 import { createPortal } from "preact/compat";
@@ -73,6 +74,15 @@ const EMPOWER_SEARCH = {
 };
 
 const grantAccess = async () => true;
+
+// A slice of the site's stat list, enough to name the sample search and offer
+// its fractured toggle.
+const PREVIEW_LABELS = createMemorySource<StatLabelsByGame>({
+	poe2: new Map([
+		["explicit.stat_3299347043", "+# to maximum Life"],
+		["fractured.stat_3299347043", "+# to maximum Life"],
+	]),
+});
 
 function feedFor(withSearch: boolean) {
 	const feed = createCaptureFeed();
@@ -279,6 +289,7 @@ function Preview() {
 					library={library}
 					page={page}
 					history={history}
+					statLabels={PREVIEW_LABELS}
 					syncStatus={syncStatus}
 					initiallyOpen={params.get("open") !== "0"}
 					initialTab={startTab}
