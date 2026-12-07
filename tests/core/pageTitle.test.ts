@@ -21,6 +21,11 @@ describe("composeTitle", () => {
 			{ siteTitle: SITE, segment: null, live: false },
 			"Trade - Path of Exile",
 		],
+		[
+			"Trade - Path of Exile",
+			{ siteTitle: SITE, segment: " Bow  T1 ", live: false },
+			"Bow T1 - Trade - Path of Exile",
+		],
 	])("from %j", (current, parts, expected) => {
 		expect(composeTitle(current, parts)).toBe(expected);
 	});

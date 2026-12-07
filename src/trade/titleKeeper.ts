@@ -5,14 +5,16 @@ import { composeTitle, siteTitleOf, type TitleParts } from "../core/pageTitle";
  * time we change it. Both sides react inside the same microtask cascade, so
  * the page never gets to run again and the tab hangs. When the same foreign
  * title replaces ours more than this many times in a row, quickly, we step
- * aside and leave it be until the title becomes anything else.
+ * aside until another title shows up, the same one returns after a pause, or
+ * our segment changes. Pins seen in the wild hold one fixed title, which is
+ * what this detects.
  */
 const MAX_REVERTS = 3;
 /**
- * A fight takes microseconds per round. The site's own rewrites (whisper
- * counts) differ each time and come from separate network messages, so they
- * never chain up inside this window. Timestamps rather than a reset timer,
- * because background tabs delay timers by up to a second.
+ * A fight takes microseconds per round. The site's own rewrites come from
+ * separate network messages, so they rarely chain up inside this window, and
+ * a false yield ends with the site's next write. Timestamps rather than a
+ * reset timer, because background tabs delay timers by up to a second.
  */
 const FIGHT_WINDOW_MS = 100;
 
@@ -49,11 +51,11 @@ export function createTitleKeeper(doc: Document) {
 	const onTitleChange = () => {
 		const current = doc.title;
 		if (current === lastSet) return;
+		const now = performance.now();
 		if (yielded) {
-			if (current === rival) return;
+			if (current === rival && now - lastRevertAt <= FIGHT_WINDOW_MS) return;
 			resetFight();
 		}
-		const now = Date.now();
 		if (current === rival && now - lastRevertAt <= FIGHT_WINDOW_MS) reverts++;
 		else {
 			rival = current;

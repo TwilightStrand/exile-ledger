@@ -132,4 +132,31 @@ describe("createTitleKeeper and the site's whisper count", () => {
 		}
 		keeper.stop();
 	});
+
+	it("takes the title back when the site repeats the same title after a pause", async () => {
+		vi.useFakeTimers();
+		document.head.innerHTML = "<title>Trade - Path of Exile</title>";
+		const keeper = createTitleKeeper(document);
+		keeper.set({ segment: "Bow", live: false });
+		// Five identical rewrites close together look like a pin, so we yield.
+		for (let i = 0; i < 5; i++) {
+			document.title = "(2) Trade - Path of Exile";
+			await microtasks();
+			vi.advanceTimersByTime(30);
+		}
+		vi.advanceTimersByTime(5000);
+		document.title = "(2) Trade - Path of Exile";
+		await microtasks();
+		expect(document.title).toBe("(2) Bow - Trade - Path of Exile");
+		keeper.stop();
+	});
+
+	it("does not wrap its own title when the segment has stray spaces", async () => {
+		document.head.innerHTML = "<title>Trade - Path of Exile</title>";
+		const keeper = createTitleKeeper(document);
+		keeper.set({ segment: " Bow  T1", live: false });
+		await settle();
+		expect(document.title).toBe("Bow T1 - Trade - Path of Exile");
+		keeper.stop();
+	});
 });
