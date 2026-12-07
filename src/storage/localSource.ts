@@ -17,3 +17,20 @@ export function localSource<T>(
 		watch: (onChange) => item.watch((value) => onChange(parse(value))),
 	};
 }
+
+/**
+ * Runs a source's updates one after another. Each update is a read then a
+ * write, so two in flight in one page would let the later one drop the
+ * earlier one's change.
+ */
+export function queuedSource<T>(source: Source<T>): Source<T> {
+	let queue: Promise<unknown> = Promise.resolve();
+	return {
+		...source,
+		update: (change) => {
+			const run = queue.then(() => source.update(change));
+			queue = run.catch(() => {});
+			return run;
+		},
+	};
+}

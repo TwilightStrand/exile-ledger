@@ -441,6 +441,9 @@ export const pl: Messages = {
 				"Pokazuje każdą cenę w chaosach i boskich (PoE1) lub wywyższonych i boskich (PoE2), według kursów poe.ninja odświeżanych co 30 minut. Włączenie prosi o zgodę na odczyt poe.ninja.",
 			pricesMissingAccess:
 				"Ceny w przeliczeniu są włączone w innej przeglądarce, ale ta nie ma zgody na odczyt poe.ninja. Włącz przełącznik, aby ją nadać.",
+			modNames: "Nazywaj wyszukiwania ich modyfikatorami",
+			modNamesHint:
+				"Historia, tytuły kart i nowe zakładki używają szukanych modyfikatorów i znanych wariantów unikatów. Lista modyfikatorów strony jest czytana raz na stronę.",
 			listingTime: "Dokładny czas wystawienia",
 			listingTimeHint:
 				"Pokazuje datę i godzinę wystawienia każdego przedmiotu, obok napisu strony w rodzaju „2 godziny temu”.",
@@ -528,6 +531,16 @@ export const pl: Messages = {
 		about: {
 			title: "O rozszerzeniu i prywatność",
 			body: "Exile Ledger przechowuje Twoje zakładki w przeglądarce i synchronizuje je przez konto przeglądarki. Nie wysyła niczego nigdzie indziej: bez analityki, bez śledzenia, i nigdy nie odczytuje Twojej sesji Path of Exile. Widzi tylko wyszukiwania handlowe, które wykonuje Twoja własna strona.",
+		},
+	},
+	searchNames: {
+		withVariant: (item: string, variant: string) => `${item} (${variant})`,
+		withVariantTab: (item: string, variant: string) => `${item}, ${variant}`,
+		withMods: (base: string | null, mods: string[], more: number) =>
+			`${base ? `${base}: ` : ""}${mods.join(", ")}${more > 0 ? ` +${more} więcej` : ""}`,
+		variants: {
+			energyShield: "Tarcza energetyczna",
+			crusaderIntelligence: "Inteligencja Krzyżowca",
 		},
 	},
 	popup: {

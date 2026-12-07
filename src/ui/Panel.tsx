@@ -6,9 +6,10 @@ import {
 	useRef,
 	useState,
 } from "preact/hooks";
-import { titleOfQuery } from "../core/describe";
+import { titleOfParts, titleOfQuery } from "../core/describe";
 import { encodeShare } from "../core/exchange";
 import { clearHistory, type HistoryEntry } from "../core/history";
+import type { Messages } from "../core/i18n/en";
 import {
 	type Clock,
 	deleteBookmark,
@@ -23,6 +24,7 @@ import { searchWatcherHref } from "../core/openUrl";
 import { type PinnedItem, unpin } from "../core/pins";
 import { applyPlace } from "../core/placement";
 import { queryFits } from "../core/query";
+import type { StatLabelsByGame } from "../core/searchNames";
 import {
 	clampPanelWidth,
 	DEFAULT_SETTINGS,
@@ -161,6 +163,24 @@ function useSettings(
 		};
 	}, [settings]);
 	return value;
+}
+
+const NO_LABELS: StatLabelsByGame = {};
+
+/**
+ * Named from the mods recorded with the search, which had the stat list
+ * then; the list may not be loaded now, or be for the other game.
+ */
+function historyName(
+	entry: HistoryEntry,
+	t: Messages,
+	labels: StatLabelsByGame,
+	modNames: boolean,
+): string {
+	if (!modNames) return titleOfQuery(entry.query, t);
+	return entry.mods
+		? titleOfParts(entry.query, t, entry.mods)
+		: titleOfQuery(entry.query, t, labels[entry.game] ?? null);
 }
 
 const KEY_RESIZE_SAVE_MS = 400;
@@ -374,6 +394,8 @@ export interface PanelProps {
 	onOpenSettings?: () => void;
 	/** Goes to a URL in this tab; injectable for tests. */
 	navigate?: (href: string) => void;
+	/** The site's stat texts, for naming searches by their mods. */
+	statLabels?: Source<StatLabelsByGame>;
 	/** Searches the page ran; recorded by the content script, read here. */
 	history?: Source<HistoryEntry[]>;
 	/** Clipboard write; injectable because tests and previews have no clipboard. */
@@ -395,6 +417,7 @@ export function Panel({
 	uiState,
 	page,
 	history: historySource,
+	statLabels: statLabelsSource,
 	syncStatus: syncStatusSource,
 	pins: pinsSource,
 	watchers: watchersSource,
@@ -452,6 +475,12 @@ export function Panel({
 	const [ownHistory] = useState(() => createMemorySource<HistoryEntry[]>([]));
 	const historyStore = historySource ?? ownHistory;
 	const historyEntries = useSource(historyStore, (): HistoryEntry[] => []);
+	const [ownLabels] = useState(() => createMemorySource<StatLabelsByGame>({}));
+	const allLabels = useSource(
+		statLabelsSource ?? ownLabels,
+		(): StatLabelsByGame => ({}),
+	);
+	const labels = prefs.modNames ? allLabels : NO_LABELS;
 	const [ui, uiLoaded] = useLoadedSource(uiStateSource, () => ({
 		...DEFAULT_UI_STATE,
 		panelOpen: initiallyOpen,
@@ -511,9 +540,26 @@ export function Panel({
 	const history = useMemo(
 		() =>
 			game
-				? historyView(historyEntries, library, game, currentPage, t, leagues)
+				? historyView(
+						historyEntries,
+						library,
+						game,
+						currentPage,
+						t,
+						leagues,
+						(h) => historyName(h, t, labels, prefs.modNames),
+					)
 				: [],
-		[historyEntries, library, game, currentPage, t, leagues],
+		[
+			historyEntries,
+			library,
+			game,
+			currentPage,
+			t,
+			leagues,
+			labels,
+			prefs.modNames,
+		],
 	);
 	const searchId = search?.search.searchId;
 	const saved =
@@ -530,6 +576,7 @@ export function Panel({
 		historyEntries,
 		prefs,
 		t,
+		labels,
 		now,
 		newId,
 		librarySource,
@@ -548,7 +595,14 @@ export function Panel({
 	});
 
 	const saveCurrent = useCallback(() => {
-		const { search: event, t, page, librarySource, report } = latest.current;
+		const {
+			search: event,
+			t,
+			labels,
+			page,
+			librarySource,
+			report,
+		} = latest.current;
 		if (!event) return;
 		// Read now: the site may have switched to live search since the last render.
 		const currentPage = page();
@@ -563,7 +617,7 @@ export function Panel({
 				{
 					game: event.game,
 					league: event.league,
-					name: titleOfQuery(query, t),
+					name: titleOfQuery(query, t, labels[event.game] ?? null),
 					query,
 					searchId: event.search.searchId,
 					live: currentPage?.location.live ?? false,
@@ -795,7 +849,8 @@ export function Panel({
 	const historyActions = useMemo<HistoryActions>(
 		() => ({
 			onSave: (id) => {
-				const { historyEntries, librarySource, report, t } = latest.current;
+				const { historyEntries, librarySource, report, t, labels, prefs } =
+					latest.current;
 				const entry = historyEntries.find((h) => h.id === id);
 				if (!entry) return;
 				if (!queryFits(entry.query)) {
@@ -808,7 +863,7 @@ export function Panel({
 						{
 							game: entry.game,
 							league: entry.league,
-							name: titleOfQuery(entry.query, t),
+							name: historyName(entry, t, labels, prefs.modNames),
 							query: entry.query,
 							searchId: entry.searchId,
 							live: false,
@@ -943,7 +998,20 @@ export function Panel({
 							onOpenSettings={onOpenSettings}
 						/>
 					)}
-					<CurrentSearch search={search} saved={saved} onSave={saveCurrent} />
+					<CurrentSearch
+						search={search}
+						title={
+							search
+								? titleOfQuery(
+										search.search.query,
+										t,
+										labels[search.game] ?? null,
+									)
+								: ""
+						}
+						saved={saved}
+						onSave={saveCurrent}
+					/>
 
 					<div
 						role="tablist"

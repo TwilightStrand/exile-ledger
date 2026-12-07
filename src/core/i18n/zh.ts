@@ -391,6 +391,9 @@ export const zh: Messages = {
 				"以混沌石和神圣石（PoE1）或崇高石和神圣石（PoE2）显示每个价格，使用每 30 分钟刷新一次的 poe.ninja 汇率。开启时会请求读取 poe.ninja 的权限。",
 			pricesMissingAccess:
 				"等值价格已在另一个浏览器中开启，但此浏览器尚未被允许读取 poe.ninja。打开开关即可允许。",
+			modNames: "按词缀命名搜索",
+			modNamesHint:
+				"历史记录、标签页标题和新书签使用所搜索的词缀以及已知的传奇变体。交易站的词缀列表每个页面读取一次。",
 			listingTime: "确切上架时间",
 			listingTimeHint: "在网站自带的“2 小时前”旁显示每件物品的上架日期和时间。",
 			affixCount: "前缀和后缀数量",
@@ -468,6 +471,16 @@ export const zh: Messages = {
 		about: {
 			title: "关于与隐私",
 			body: "Exile Ledger 将你的书签保存在浏览器中，并通过你的浏览器账户同步。它不会向其他任何地方发送数据：没有分析，没有跟踪，也绝不会读取你的 Path of Exile 会话。它只能看到你自己的页面发出的交易搜索。",
+		},
+	},
+	searchNames: {
+		withVariant: (item: string, variant: string) => `${item} (${variant})`,
+		withVariantTab: (item: string, variant: string) => `${item}, ${variant}`,
+		withMods: (base: string | null, mods: string[], more: number) =>
+			`${base ? `${base}: ` : ""}${mods.join("、")}${more > 0 ? ` 另外${more}项` : ""}`,
+		variants: {
+			energyShield: "能量护盾",
+			crusaderIntelligence: "圣战者智慧",
 		},
 	},
 	popup: {

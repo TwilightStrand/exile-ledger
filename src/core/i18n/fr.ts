@@ -422,6 +422,9 @@ export const fr: Messages = {
 				"Affiche chaque prix en chaos et divine (PoE1) ou en exalté et divine (PoE2), avec les taux de poe.ninja actualisés toutes les 30 minutes. L'activer demande l'autorisation de lire poe.ninja.",
 			pricesMissingAccess:
 				"Les prix équivalents sont activés dans un autre navigateur, mais celui-ci n'a pas reçu l'autorisation de lire poe.ninja. Activez l'interrupteur pour l'autoriser.",
+			modNames: "Nommer les recherches par leurs modificateurs",
+			modNamesHint:
+				"L'historique, les titres d'onglet et les nouveaux favoris utilisent les modificateurs recherchés et les variantes connues des uniques. La liste des modificateurs du site est lue une fois par page.",
 			listingTime: "Heure exacte de mise en vente",
 			listingTimeHint:
 				"Affiche la date et l'heure de mise en vente de chaque objet, à côté du « il y a 2 heures » du site.",
@@ -511,6 +514,16 @@ export const fr: Messages = {
 		about: {
 			title: "À propos et confidentialité",
 			body: "Exile Ledger garde vos favoris dans votre navigateur et les synchronise via votre compte de navigateur. Il n'envoie rien ailleurs : pas d'analyse, pas de suivi, et il ne lit jamais votre session Path of Exile. Il ne voit que les recherches de commerce que votre propre page effectue.",
+		},
+	},
+	searchNames: {
+		withVariant: (item: string, variant: string) => `${item} (${variant})`,
+		withVariantTab: (item: string, variant: string) => `${item}, ${variant}`,
+		withMods: (base: string | null, mods: string[], more: number) =>
+			`${base ? `${base}: ` : ""}${mods.join(", ")}${more > 0 ? ` +${more} autres` : ""}`,
+		variants: {
+			energyShield: "Bouclier d'énergie",
+			crusaderIntelligence: "Intelligence du Croisé",
 		},
 	},
 	popup: {

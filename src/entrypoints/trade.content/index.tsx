@@ -4,11 +4,18 @@ import { browser } from "wxt/browser";
 import { createShadowRootUi } from "wxt/utils/content-script-ui/shadow-root";
 import { defineContentScript } from "wxt/utils/define-content-script";
 import { storage } from "wxt/utils/storage";
-import { titleOfQuery } from "../../core/describe";
-import { recordSearch } from "../../core/history";
+import { modPartsOf, tabTitleOfQuery } from "../../core/describe";
+import { nameHistoryEntry, recordSearch } from "../../core/history";
 import { messagesFor, resolveLocale } from "../../core/i18n";
 import { PRICING_ACCESS_KEY } from "../../core/messages";
 import { type PinnedItem, togglePin } from "../../core/pins";
+import {
+	hasStatFilters,
+	knowsEveryMod,
+	type StatLabels,
+	type StatLabelsByGame,
+} from "../../core/searchNames";
+import type { Settings } from "../../core/settings";
 import { isTradePage, TRADE_MATCHES } from "../../core/sites";
 import { createMemorySource } from "../../core/source";
 import { parseTradeUrl } from "../../core/tradeUrl";
@@ -42,6 +49,7 @@ import { createRatesClient } from "../../trade/ratesClient";
 import { historyEntryFrom } from "../../trade/recordHistory";
 import { applyReserve, createReserver } from "../../trade/reserve";
 import { annotateResults } from "../../trade/resultHelpers";
+import { createStatLabelLoader } from "../../trade/statLabels";
 import { installTildePrefix } from "../../trade/tildePrefix";
 import { createTitleKeeper } from "../../trade/titleKeeper";
 import { syncWatchButtons } from "../../trade/watchButtons";
@@ -65,6 +73,15 @@ export default defineContentScript({
 		if (!isTradePage(new URL(location.href))) return;
 
 		const feed = createCaptureFeed();
+		const statLabels = createStatLabelLoader(location.origin);
+		let labels: StatLabelsByGame = {};
+		type SearchEvent = Extract<CaptureEvent, { kind: "search" }>;
+		const labelsFor = (event: SearchEvent): Promise<StatLabels | null> =>
+			hasStatFilters(event.search.query)
+				? statLabels.load(event.game)
+				: Promise.resolve(null);
+		const messagesOf = (p: Settings) =>
+			messagesFor(resolveLocale(p.language, browserLanguages()));
 		const reserver = createReserver(document);
 		ctx.onInvalidated(() => {
 			reserver.stop();
@@ -78,19 +95,28 @@ export default defineContentScript({
 				}
 			}),
 		);
-		function recordIfEnabled(event: Extract<CaptureEvent, { kind: "search" }>) {
-			browserSettings.load().then((prefs) => {
+		function recordIfEnabled(event: SearchEvent) {
+			browserSettings.load().then(async (prefs) => {
 				if (!prefs.historyEnabled) return;
+				// Recorded at once, so leaving the page while the stat list loads
+				// does not lose the search; the name is added when it comes.
 				const entry = historyEntryFrom(event, Date.now(), crypto.randomUUID());
-				browserHistory.update((history) => recordSearch(history, entry));
+				await browserHistory.update((history) => recordSearch(history, entry));
+				const found = prefs.modNames ? await labelsFor(event) : null;
+				if (!found) return;
+				const mods = modPartsOf(event.search.query, found);
+				// A list that lags new stat ids is left out, so the panel names the
+				// entry later from a newer one.
+				if (!mods || !knowsEveryMod(event.search.query, found)) return;
+				await browserHistory.update((history) =>
+					nameHistoryEntry(history, entry.id, mods),
+				);
 			});
 		}
 
 		await domReady(document);
 		installPageStyles(document);
 		let prefs = await browserSettings.load();
-		const messagesOf = (p: typeof prefs) =>
-			messagesFor(resolveLocale(p.language, browserLanguages()));
 		let t = messagesOf(prefs);
 		setPageTheme(document, prefs.theme);
 		const pins = createMemorySource<PinnedItem[]>([]);
@@ -144,7 +170,11 @@ export default defineContentScript({
 				segment:
 					bookmark?.name ??
 					t.trade.titleSegment(
-						titleOfQuery(search.search.query, t),
+						tabTitleOfQuery(
+							search.search.query,
+							t,
+							prefs.modNames ? (labels[search.game] ?? null) : null,
+						),
 						search.league,
 					),
 				live: page?.location.live ?? false,
@@ -161,6 +191,24 @@ export default defineContentScript({
 				box === "item" ? prefs.tildePrefix : prefs.tildePrefixFilters,
 			),
 		);
+		// Asks for the list without waiting; the title is set again when it comes.
+		const loadLabels = () => {
+			const search = feed.get().search;
+			if (prefs.modNames && search && hasStatFilters(search.search.query))
+				statLabels.load(search.game).catch(() => {});
+		};
+		ctx.onInvalidated(
+			statLabels.source.watch((next) => {
+				labels = next;
+				updateTitle();
+			}),
+		);
+		// The first search's list may have arrived before the watch above.
+		labels = await statLabels.source.load();
+		// The first search came before the feed subscription below, and with
+		// history off nothing has asked for its list yet.
+		loadLabels();
+		updateTitle();
 		ctx.onInvalidated(
 			browserLibrary.watch((next) => {
 				library = next;
@@ -206,6 +254,7 @@ export default defineContentScript({
 				if (next.equivalentPricing && !prefs.equivalentPricing) rates.reset();
 				prefs = next;
 				t = messagesOf(prefs);
+				loadLabels();
 				setBackForwardFlag();
 				setPageTheme(document, prefs.theme);
 				updateTitle();
@@ -233,6 +282,7 @@ export default defineContentScript({
 		ctx.onInvalidated(
 			feed.subscribe((_, event) => {
 				if (event.kind === "search") {
+					loadLabels();
 					// Titles matter most in background tabs, where frames do not run.
 					updateTitle();
 					enhancer.all();
@@ -263,6 +313,7 @@ export default defineContentScript({
 							library={browserLibrary}
 							uiState={browserUiState}
 							history={browserHistory}
+							statLabels={statLabels.source}
 							syncStatus={browserSyncStatus}
 							pins={pins}
 							watchers={browserWatchers}

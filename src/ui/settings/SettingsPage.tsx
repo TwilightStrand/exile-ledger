@@ -593,6 +593,13 @@ export function SettingsPage({
 							onChange={(highlightMods) => settings.save({ highlightMods })}
 						/>
 					</Field>
+					<Field label={s.results.modNames} hint={s.results.modNamesHint}>
+						<Toggle
+							label={s.results.modNames}
+							checked={prefs.modNames}
+							onChange={(modNames) => settings.save({ modNames })}
+						/>
+					</Field>
 					<Field label={s.results.listingTime} hint={s.results.listingTimeHint}>
 						<Toggle
 							label={s.results.listingTime}

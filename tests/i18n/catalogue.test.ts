@@ -41,6 +41,11 @@ const CALLS: Record<string, (t: Messages) => string> = {
 	"trade.priceEquivalents": (t) =>
 		t.trade.priceEquivalents(["74.1 c", "0.088 div"]),
 	"trade.titleSegment": (t) => t.trade.titleSegment("Body Armour", "Standard"),
+	"searchNames.withVariant": (t) => t.searchNames.withVariant("Garb", "Rings"),
+	"searchNames.withVariantTab": (t) =>
+		t.searchNames.withVariantTab("Garb", "Rings"),
+	"searchNames.withMods": (t) =>
+		t.searchNames.withMods("Garb", ["Maps", "Dawn"], 2),
 	"searchChecks.gemLevelOutOfReach": (t) =>
 		t.searchChecks.gemLevelOutOfReach(t.searchChecks.gems.empower, 4, 5),
 	"searchChecks.gemLevelNeedsCorruption": (t) =>

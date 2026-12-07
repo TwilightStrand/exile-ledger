@@ -2,6 +2,7 @@ import * as v from "valibot";
 import { CATEGORY_LABELS } from "./categories";
 import { en, type Messages } from "./i18n/en";
 import type { TradeQuery } from "./query";
+import { type ModParts, modParts, type StatLabels } from "./searchNames";
 
 const CategoryFilter = v.object({
 	type_filters: v.object({
@@ -13,18 +14,79 @@ function nameOf(value: TradeQuery["query"]["type"]): string | undefined {
 	return typeof value === "string" ? value : value?.option;
 }
 
-/** A short title for a search, in the order a player would describe it. */
-export function titleOfQuery(query: TradeQuery, t: Messages = en): string {
+/** What the search is for, before any mods: item, free text or category. */
+function baseOf(query: TradeQuery): {
+	base: string | null;
+	itemName: string | null;
+} {
 	const { name, type, term, filters } = query.query;
-	const item = [nameOf(name), nameOf(type)].filter(Boolean).join(" ");
-	if (item) return item;
-	if (term) return term;
+	const itemName = nameOf(name) ?? null;
+	const item = [itemName, nameOf(type)].filter(Boolean).join(" ");
+	if (item) return { base: item, itemName };
+	if (term) return { base: term, itemName };
 	const category = v.safeParse(CategoryFilter, filters);
 	if (category.success) {
 		const id = category.output.type_filters.filters.category.option;
-		return CATEGORY_LABELS[id] ?? id;
+		return { base: CATEGORY_LABELS[id] ?? id, itemName };
 	}
-	return t.common.anyItem;
+	return { base: null, itemName };
+}
+
+function format(
+	query: TradeQuery,
+	t: Messages,
+	parts: ModParts | null,
+	withVariant: (item: string, variant: string) => string,
+): string {
+	const { base } = baseOf(query);
+	if (base && parts?.variant)
+		return withVariant(base, t.searchNames.variants[parts.variant]);
+	if (parts && parts.mods.length > 0)
+		return t.searchNames.withMods(base, parts.mods, parts.more);
+	return base ?? t.common.anyItem;
+}
+
+/** The mod part of a search's name; null without labels (still loading, off, or failed). */
+export function modPartsOf(
+	query: TradeQuery,
+	labels: StatLabels | null,
+): ModParts | null {
+	return labels ? modParts(query, baseOf(query).itemName, labels) : null;
+}
+
+/**
+ * A short title for a search, in the order a player would describe it. With
+ * stat labels, the searched mods (or a known unique variant) are added.
+ */
+export function titleOfQuery(
+	query: TradeQuery,
+	t: Messages = en,
+	labels: StatLabels | null = null,
+): string {
+	return titleOfParts(query, t, modPartsOf(query, labels));
+}
+
+/** The same, from parts worked out earlier, such as those history stores. */
+export function titleOfParts(
+	query: TradeQuery,
+	t: Messages,
+	parts: ModParts | null,
+): string {
+	return format(query, t, parts, t.searchNames.withVariant);
+}
+
+/** The same, for the tab title, which already ends in "(league)". */
+export function tabTitleOfQuery(
+	query: TradeQuery,
+	t: Messages = en,
+	labels: StatLabels | null = null,
+): string {
+	return format(
+		query,
+		t,
+		modPartsOf(query, labels),
+		t.searchNames.withVariantTab,
+	);
 }
 
 const MINUTE = 60_000;

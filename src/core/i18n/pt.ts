@@ -436,6 +436,9 @@ export const pt: Messages = {
 				"Mostra cada preço em chaos e divine (PoE1) ou exalted e divine (PoE2), usando as taxas do poe.ninja atualizadas a cada 30 minutos. Ao ativar, é pedida permissão para ler o poe.ninja.",
 			pricesMissingAccess:
 				"Os preços equivalentes estão ativados em outro navegador, mas este não tem permissão para ler o poe.ninja. Ative a chave para permitir.",
+			modNames: "Nomear buscas pelos modificadores",
+			modNamesHint:
+				"Histórico, títulos de aba e novos favoritos usam os modificadores buscados e variantes conhecidas de únicos. A lista de modificadores do site é lida uma vez por página.",
 			listingTime: "Hora exata do anúncio",
 			listingTimeHint:
 				'Mostra a data e a hora em que cada item foi anunciado, ao lado do "há 2 horas" do site.',
@@ -523,6 +526,16 @@ export const pt: Messages = {
 		about: {
 			title: "Sobre e privacidade",
 			body: "O Exile Ledger guarda seus favoritos no seu navegador e os sincroniza pela conta do navegador. Ele não envia nada para outro lugar: sem análises, sem rastreamento, e nunca lê a sua sessão do Path of Exile. Ele só vê as buscas de comércio que a sua própria página faz.",
+		},
+	},
+	searchNames: {
+		withVariant: (item: string, variant: string) => `${item} (${variant})`,
+		withVariantTab: (item: string, variant: string) => `${item}, ${variant}`,
+		withMods: (base: string | null, mods: string[], more: number) =>
+			`${base ? `${base}: ` : ""}${mods.join(", ")}${more > 0 ? ` +${more} mais` : ""}`,
+		variants: {
+			energyShield: "Escudo de Energia",
+			crusaderIntelligence: "Inteligência de Cruzado",
 		},
 	},
 	popup: {
