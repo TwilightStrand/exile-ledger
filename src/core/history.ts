@@ -1,5 +1,6 @@
 import * as v from "valibot";
 import { TradeQuerySchema } from "./query";
+import { type ModParts, ModPartsSchema } from "./searchNames";
 import type { Game } from "./tradeUrl";
 
 /** Per game; matches the spec and keeps the list scannable. */
@@ -13,6 +14,12 @@ export const HistoryEntrySchema = v.object({
 	searchId: v.string(),
 	total: v.number(),
 	at: v.number(),
+	/**
+	 * The mod part of the name, worked out while the stat list was loaded; the
+	 * list may be missing or for the other game when history is shown. Dropped,
+	 * not the entry, if a later version no longer reads it.
+	 */
+	mods: v.fallback(v.optional(ModPartsSchema), undefined),
 });
 export type HistoryEntry = v.InferOutput<typeof HistoryEntrySchema>;
 
@@ -36,9 +43,22 @@ export function recordSearch(
 		h.game === entry.game &&
 		h.league === entry.league &&
 		h.searchId === entry.searchId;
-	const next = [entry, ...history.filter((h) => !same(h))];
+	// The same search id is the same query, so its earlier name still fits
+	// until this run's own name comes.
+	const earlier = history.find(same)?.mods;
+	const recorded = earlier && !entry.mods ? { ...entry, mods: earlier } : entry;
+	const next = [recorded, ...history.filter((h) => !same(h))];
 	const kept: Record<Game, number> = { poe1: 0, poe2: 0 };
 	return next.filter((h) => ++kept[h.game] <= HISTORY_CAP);
+}
+
+/** Adds the name's mod part, worked out after the entry was recorded. */
+export function nameHistoryEntry(
+	history: HistoryEntry[],
+	id: string,
+	mods: ModParts,
+): HistoryEntry[] {
+	return history.map((h) => (h.id === id ? { ...h, mods } : h));
 }
 
 export function historyFor(

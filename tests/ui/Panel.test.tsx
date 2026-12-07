@@ -11,6 +11,7 @@ import {
 } from "../../src/core/library";
 import type { PinnedItem } from "../../src/core/pins";
 import { QUERY_MAX_BYTES } from "../../src/core/query";
+import type { StatLabelsByGame } from "../../src/core/searchNames";
 import {
 	createMemorySettings,
 	parseSettings,
@@ -1550,5 +1551,98 @@ describe("Panel sync notice", () => {
 			await sync.update(() => status("quota"));
 		});
 		expect(notice(root)?.textContent).toContain(en.sync.quota);
+	});
+});
+
+describe("Panel mod names", () => {
+	const jewelFeed = () => {
+		const feed = createCaptureFeed();
+		feed.push({
+			kind: "search",
+			game: "poe1",
+			realm: null,
+			league: "Standard",
+			search: {
+				query: {
+					query: {
+						type: "Cobalt Jewel",
+						stats: [
+							{
+								type: "and",
+								filters: [
+									{ id: "explicit.stat_328541901", value: { min: 20 } },
+								],
+							},
+						],
+					},
+				},
+				searchId: "q1",
+				total: 4,
+				resultIds: [],
+			},
+		});
+		return feed;
+	};
+	const statLabels = () =>
+		createMemorySource<StatLabelsByGame>({
+			poe1: new Map([["explicit.stat_328541901", "+# to Intelligence"]]),
+		});
+	const POE1_PAGE = "https://www.pathofexile.com/trade/search/Standard";
+
+	it("names the current search and its bookmark by the searched mods", async () => {
+		const library = createMemoryLibrary();
+		const root = await mount({
+			feed: jewelFeed(),
+			statLabels: statLabels(),
+			library,
+			page: pageAt(POE1_PAGE),
+		});
+		expect(searchCard(root)?.querySelector("h2")?.textContent).toBe(
+			"Cobalt Jewel: +20 to Intelligence",
+		);
+		await act(async () => {
+			button(root, "Save search")?.click();
+		});
+		expect((await library.load()).bookmarks.map((b) => b.name)).toEqual([
+			"Cobalt Jewel: +20 to Intelligence",
+		]);
+	});
+
+	it("names by item only when the setting is off", async () => {
+		const root = await mount({
+			feed: jewelFeed(),
+			statLabels: statLabels(),
+			settings: createMemorySettings({ modNames: false }),
+			page: pageAt(POE1_PAGE),
+		});
+		expect(searchCard(root)?.querySelector("h2")?.textContent).toBe(
+			"Cobalt Jewel",
+		);
+	});
+
+	it("names history from the mods it recorded, unless the setting is off", async () => {
+		const recorded: HistoryEntry = {
+			id: "h1",
+			game: "poe1",
+			league: "Standard",
+			query: { query: { type: "Cobalt Jewel" } },
+			searchId: "s1",
+			total: 2,
+			at: 900,
+			mods: { variant: null, mods: ["+20 to Intelligence"], more: 0 },
+		};
+		const settings = createMemorySettings();
+		const root = await mount({
+			history: createMemorySource([recorded]),
+			settings,
+			page: pageAt(POE1_PAGE),
+			initialTab: "history",
+		});
+		expect(treeText(root)).toContain("Cobalt Jewel: +20 to Intelligence");
+		await act(async () => {
+			await settings.save({ modNames: false });
+		});
+		expect(treeText(root)).not.toContain("+20 to Intelligence");
+		expect(treeText(root)).toContain("Cobalt Jewel");
 	});
 });

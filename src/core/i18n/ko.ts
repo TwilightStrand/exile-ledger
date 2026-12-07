@@ -404,6 +404,9 @@ export const ko: Messages = {
 				"각 가격을 카오스 오브와 디바인 오브(PoE1) 또는 엑잘티드 오브와 디바인 오브(PoE2)로 표시하며, 30분마다 갱신되는 poe.ninja 시세를 사용합니다. 켜면 poe.ninja를 읽을 권한을 요청합니다.",
 			pricesMissingAccess:
 				"환산 가격이 다른 브라우저에서는 켜져 있지만, 이 브라우저는 poe.ninja를 읽도록 허용되지 않았습니다. 스위치를 켜서 허용하세요.",
+			modNames: "옵션으로 검색 이름 짓기",
+			modNamesHint:
+				"기록, 탭 제목, 새 북마크에 검색한 옵션과 알려진 고유 아이템 변형을 사용합니다. 거래소 옵션 목록은 페이지마다 한 번 읽습니다.",
 			listingTime: "정확한 등록 시각",
 			listingTimeHint:
 				"사이트에 표시되는 ‘2시간 전’ 옆에 각 아이템이 등록된 날짜와 시각을 표시합니다.",
@@ -490,6 +493,16 @@ export const ko: Messages = {
 		about: {
 			title: "정보 및 개인정보",
 			body: "Exile Ledger는 북마크를 브라우저에 보관하고 브라우저 계정을 통해 동기화합니다. 그 외에는 어디에도 전송하지 않습니다. 분석도, 추적도 없으며 Path of Exile 세션을 읽지도 않습니다. 사용자의 페이지가 보내는 거래 검색만 볼 수 있습니다.",
+		},
+	},
+	searchNames: {
+		withVariant: (item: string, variant: string) => `${item} (${variant})`,
+		withVariantTab: (item: string, variant: string) => `${item}, ${variant}`,
+		withMods: (base: string | null, mods: string[], more: number) =>
+			`${base ? `${base}: ` : ""}${mods.join(", ")}${more > 0 ? ` 외 ${more}개` : ""}`,
+		variants: {
+			energyShield: "에너지 보호막",
+			crusaderIntelligence: "성전사 지능",
 		},
 	},
 	popup: {

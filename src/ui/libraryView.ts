@@ -63,11 +63,12 @@ export function historyView(
 	page: ParsedTradeUrl | null,
 	t: Messages = en,
 	leagues: Partial<Record<Game, string | undefined>> = {},
+	nameOf: (entry: HistoryEntry) => string = (h) => titleOfQuery(h.query, t),
 ): HistoryEntryView[] {
 	const savedIds = new Set(library.bookmarks.map((b) => b.searchId));
 	return historyFor(history, game).map((h) => ({
 		id: h.id,
-		title: titleOfQuery(h.query, t),
+		title: nameOf(h),
 		game: h.game,
 		league: h.league,
 		at: h.at,

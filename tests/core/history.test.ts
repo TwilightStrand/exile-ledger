@@ -4,9 +4,11 @@ import {
 	HISTORY_CAP,
 	type HistoryEntry,
 	historyFor,
+	nameHistoryEntry,
 	parseHistory,
 	recordSearch,
 } from "../../src/core/history";
+import type { ModParts } from "../../src/core/searchNames";
 
 const entry = (
 	searchId: string,
@@ -21,6 +23,12 @@ const entry = (
 	total: 5,
 	at,
 });
+
+const mods: ModParts = {
+	variant: null,
+	mods: ["+20 to Intelligence"],
+	more: 0,
+};
 
 describe("recordSearch", () => {
 	it("puts new searches first", () => {
@@ -59,5 +67,41 @@ describe("parseHistory", () => {
 			parseHistory([entry("a", 1), { nope: 1 }]).map((h) => h.searchId),
 		).toEqual(["a"]);
 		expect(parseHistory("x")).toEqual([]);
+	});
+
+	it("keeps recorded mods, and entries from before mods were recorded", () => {
+		const named = { ...entry("a", 1), mods };
+		expect(parseHistory([named, entry("b", 2)]).map((h) => h.mods)).toEqual([
+			mods,
+			undefined,
+		]);
+	});
+
+	it("keeps the entry but drops mods it cannot read, like a variant it no longer knows", () => {
+		const parsed = parseHistory([
+			{ ...entry("a", 1), mods: { variant: "gone", mods: [], more: 0 } },
+		]);
+		expect(parsed.map((h) => [h.searchId, h.mods])).toEqual([["a", undefined]]);
+	});
+});
+
+describe("nameHistoryEntry", () => {
+	it("names only the entry it was given", () => {
+		const history = [entry("a", 1), entry("b", 2)];
+		const named = nameHistoryEntry(history, history[1]?.id ?? "", mods);
+		expect(named.map((h) => h.mods)).toEqual([undefined, mods]);
+	});
+
+	it("leaves history alone when the entry is gone", () => {
+		const history = [entry("a", 1)];
+		expect(nameHistoryEntry(history, "gone", mods)).toEqual(history);
+	});
+});
+
+describe("recordSearch with names", () => {
+	it("keeps the earlier name when the same search runs again", () => {
+		const named = nameHistoryEntry([entry("a", 1)], entry("a", 1).id, mods);
+		const again = recordSearch(named, entry("a", 5));
+		expect(again.map((h) => [h.at, h.mods])).toEqual([[5, mods]]);
 	});
 });

@@ -47,6 +47,8 @@ export interface Settings {
 	equivalentPricing: boolean;
 	/** Bookmark name or item and league in the browser tab title. */
 	tabTitles: boolean;
+	/** Name searches after their mods, read from the site's stat list. */
+	modNames: boolean;
 	/** Prefix "~" (fuzzy match) in the item search box. */
 	tildePrefix: boolean;
 	/** The same in the stat filter pickers, where exact matches matter more often. */
@@ -87,6 +89,7 @@ export const DEFAULT_SETTINGS: Settings = {
 	highlightMods: true,
 	equivalentPricing: false,
 	tabTitles: true,
+	modNames: true,
 	tildePrefix: true,
 	tildePrefixFilters: true,
 	listingTime: true,
@@ -178,6 +181,7 @@ export const SettingsSchema = v.fallback(
 		syncEnabled: v.fallback(v.boolean(), DEFAULT_SETTINGS.syncEnabled),
 		highlightMods: v.fallback(v.boolean(), DEFAULT_SETTINGS.highlightMods),
 		tabTitles: v.fallback(v.boolean(), DEFAULT_SETTINGS.tabTitles),
+		modNames: v.fallback(v.boolean(), DEFAULT_SETTINGS.modNames),
 		tildePrefix: v.fallback(v.boolean(), DEFAULT_SETTINGS.tildePrefix),
 		tildePrefixFilters: v.fallback(
 			v.boolean(),

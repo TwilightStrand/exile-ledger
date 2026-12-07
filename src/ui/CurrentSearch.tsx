@@ -1,5 +1,4 @@
 import { memo } from "preact/compat";
-import { titleOfQuery } from "../core/describe";
 import { searchWarningText } from "../core/i18n";
 import { checkSearch } from "../core/searchChecks";
 import type { CaptureState } from "../trade/captureFeed";
@@ -9,10 +8,13 @@ import { Chip, Eyebrow } from "./parts";
 
 export const CurrentSearch = memo(function CurrentSearch({
 	search: event,
+	title,
 	saved = false,
 	onSave,
 }: {
 	search: CaptureState["search"];
+	/** Named by the panel, which knows the stat labels and settings. */
+	title: string;
 	/** True when this exact search is already bookmarked. */
 	saved?: boolean;
 	onSave?: (() => void) | undefined;
@@ -29,7 +31,7 @@ export const CurrentSearch = memo(function CurrentSearch({
 			{event ? (
 				<>
 					<h2 class="mt-1 truncate font-display text-[16px] leading-6 text-ledger-text">
-						{titleOfQuery(event.search.query, t)}
+						{title}
 					</h2>
 					<div class="mt-2 flex flex-wrap items-center gap-1.5">
 						<Chip>{event.league}</Chip>

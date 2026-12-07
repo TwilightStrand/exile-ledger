@@ -1,5 +1,8 @@
 import { parseHistory } from "../core/history";
-import { localSource } from "./localSource";
+import { localSource, queuedSource } from "./localSource";
 
-// Local only: history is per machine and too large for storage.sync.
-export const browserHistory = localSource("local:history", parseHistory);
+// Local only: history is per machine and too large for storage.sync. Queued
+// because a search is recorded and then named in a second, later write.
+export const browserHistory = queuedSource(
+	localSource("local:history", parseHistory),
+);

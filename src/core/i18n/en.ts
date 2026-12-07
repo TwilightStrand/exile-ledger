@@ -419,6 +419,9 @@ export const en = {
 				"Shows each price in chaos and divine (PoE1) or exalted and divine (PoE2), using poe.ninja rates refreshed every 30 minutes. Turning this on asks permission to read poe.ninja.",
 			pricesMissingAccess:
 				"Equivalent prices are on in another browser, but this one has not been allowed to read poe.ninja. Turn the switch on to allow it.",
+			modNames: "Name searches by their mods",
+			modNamesHint:
+				"History, tab titles and new bookmarks use the searched mods, and known variants of uniques. The trade site's mod list is read once per page.",
 			listingTime: "Exact listing time",
 			listingTimeHint:
 				'Shows the date and time each item was listed, next to the site\'s "2 hours ago".',
@@ -505,6 +508,16 @@ export const en = {
 		about: {
 			title: "About and privacy",
 			body: "Exile Ledger keeps your bookmarks in your browser and syncs them through your browser account. It sends nothing anywhere else: no analytics, no tracking, and it never reads your Path of Exile session. It only sees the trade searches your own page makes.",
+		},
+	},
+	searchNames: {
+		withVariant: (item: string, variant: string) => `${item} (${variant})`,
+		withVariantTab: (item: string, variant: string) => `${item}, ${variant}`,
+		withMods: (base: string | null, mods: string[], more: number) =>
+			`${base ? `${base}: ` : ""}${mods.join(", ")}${more > 0 ? ` +${more} more` : ""}`,
+		variants: {
+			energyShield: "Energy Shield",
+			crusaderIntelligence: "Crusader Intelligence",
 		},
 	},
 	popup: {

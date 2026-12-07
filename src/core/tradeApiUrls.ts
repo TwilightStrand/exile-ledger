@@ -1,6 +1,6 @@
 import type { Game } from "./tradeUrl";
 
-const apiRoot = (game: Game) => (game === "poe2" ? "trade2" : "trade");
+export const apiRoot = (game: Game) => (game === "poe2" ? "trade2" : "trade");
 
 /** The search endpoint the trade page itself posts to: `/api/{trade|trade2}/search/[realm/]{league}`. */
 export function searchApiUrl(

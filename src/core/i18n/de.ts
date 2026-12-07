@@ -421,6 +421,9 @@ export const de: Messages = {
 				"Zeigt jeden Preis in Chaos und Divine (PoE1) oder Exalted und Divine (PoE2), mit poe.ninja-Kursen, die alle 30 Minuten aktualisiert werden. Beim Einschalten wird um die Berechtigung gebeten, poe.ninja zu lesen.",
 			pricesMissingAccess:
 				"Äquivalente Preise sind in einem anderen Browser aktiv, aber dieser darf poe.ninja nicht lesen. Schalte den Schalter ein, um es zu erlauben.",
+			modNames: "Suchen nach ihren Modifikatoren benennen",
+			modNamesHint:
+				"Verlauf, Tab-Titel und neue Lesezeichen nutzen die gesuchten Modifikatoren und bekannte Varianten von Uniques. Die Modifikatorliste der Handelsseite wird einmal pro Seite gelesen.",
 			listingTime: "Genaue Angebotszeit",
 			listingTimeHint:
 				"Zeigt Datum und Uhrzeit, zu der jeder Gegenstand angeboten wurde, neben dem „vor 2 Stunden“ der Seite.",
@@ -508,6 +511,16 @@ export const de: Messages = {
 		about: {
 			title: "Über und Datenschutz",
 			body: "Exile Ledger speichert deine Lesezeichen in deinem Browser und synchronisiert sie über dein Browserkonto. Es sendet nichts anderswohin: keine Analysen, kein Tracking, und es liest nie deine Path-of-Exile-Sitzung. Es sieht nur die Handelssuchen, die deine eigene Seite macht.",
+		},
+	},
+	searchNames: {
+		withVariant: (item: string, variant: string) => `${item} (${variant})`,
+		withVariantTab: (item: string, variant: string) => `${item}, ${variant}`,
+		withMods: (base: string | null, mods: string[], more: number) =>
+			`${base ? `${base}: ` : ""}${mods.join(", ")}${more > 0 ? ` +${more} weitere` : ""}`,
+		variants: {
+			energyShield: "Energieschild",
+			crusaderIntelligence: "Kreuzritter-Intelligenz",
 		},
 	},
 	popup: {
