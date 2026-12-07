@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { createTitleKeeper } from "../../src/trade/titleKeeper";
 
 describe("createTitleKeeper", () => {
@@ -19,13 +19,19 @@ describe("createTitleKeeper", () => {
 	});
 });
 
-/** Another extension that pins the tab title: puts a fixed title back whenever it changes. */
-function pinTitle(title: string) {
+/**
+ * Another extension's tab title option: while a title is pinned it puts that
+ * title back whenever ours replaces it; switched off, it writes the site's
+ * default title once.
+ */
+function pinTitle(initial: string) {
+	let pinned: string | null = initial;
 	let writes = 0;
+	const titleEl = document.querySelector("title");
 	const observer = new MutationObserver(() => {
-		if (document.title !== title) {
+		if (pinned !== null && titleEl && titleEl.textContent !== pinned) {
 			writes++;
-			document.title = title;
+			titleEl.textContent = pinned;
 		}
 	});
 	observer.observe(document.head, {
@@ -33,42 +39,76 @@ function pinTitle(title: string) {
 		subtree: true,
 		characterData: true,
 	});
-	document.title = title;
+	if (titleEl) titleEl.textContent = initial;
 	return {
 		writes: () => writes,
+		off(siteTitle: string) {
+			pinned = null;
+			if (titleEl) titleEl.innerHTML = siteTitle;
+		},
 		stop: () => observer.disconnect(),
 	};
 }
 
+// One for our first write, one for each of the three times we put ours back.
+const PIN_WRITES = 4;
 const settle = () => new Promise((r) => setTimeout(r, 20));
+const microtasks = async () => {
+	for (let i = 0; i < 20; i++) await Promise.resolve();
+};
 
 describe("createTitleKeeper against an extension that pins the title", () => {
+	afterEach(() => vi.useRealTimers());
+
 	it("gives up after a few rounds instead of fighting forever", async () => {
 		document.head.innerHTML = "<title>Trade - Path of Exile</title>";
 		const keeper = createTitleKeeper(document);
 		const pin = pinTitle("Pinned");
 		keeper.set({ segment: "Bow (Standard)", live: false });
 		await settle();
-		expect(pin.writes()).toBeLessThanOrEqual(5);
+		expect(pin.writes()).toBe(PIN_WRITES);
 		expect(document.title).toBe("Pinned");
 
 		// The same parts again, as every results pass sends, do not restart it.
-		const before = pin.writes();
 		keeper.set({ segment: "Bow (Standard)", live: false });
 		await settle();
-		expect(pin.writes()).toBe(before);
+		expect(pin.writes()).toBe(PIN_WRITES);
 
 		// A new search tries once more, and gives up again.
 		keeper.set({ segment: "Ring (Standard)", live: false });
 		await settle();
-		expect(pin.writes() - before).toBeLessThanOrEqual(5);
+		expect(pin.writes()).toBe(2 * PIN_WRITES);
 		expect(document.title).toBe("Pinned");
 
 		pin.stop();
 		keeper.stop();
 	});
 
-	it("still follows the site's whisper count across separate tasks", async () => {
+	it("comes back once the pin is switched off, without a new search", async () => {
+		document.head.innerHTML = "<title>Trade - Path of Exile</title>";
+		const keeper = createTitleKeeper(document);
+		const pin = pinTitle("Pinned");
+		keeper.set({ segment: "Bow", live: false });
+		await settle();
+		expect(document.title).toBe("Pinned");
+
+		pin.off("Trade - Path of Exile");
+		await settle();
+		expect(document.title).toBe("Bow - Trade - Path of Exile");
+
+		document.title = "(1) Trade - Path of Exile";
+		await settle();
+		expect(document.title).toBe("(1) Bow - Trade - Path of Exile");
+
+		pin.stop();
+		keeper.stop();
+	});
+});
+
+describe("createTitleKeeper and the site's whisper count", () => {
+	afterEach(() => vi.useRealTimers());
+
+	it("follows it across separate tasks", async () => {
 		document.head.innerHTML = "<title>Trade - Path of Exile</title>";
 		const keeper = createTitleKeeper(document);
 		keeper.set({ segment: "Bow", live: false });
@@ -76,6 +116,19 @@ describe("createTitleKeeper against an extension that pins the title", () => {
 			document.title = `(${n}) Trade - Path of Exile`;
 			await settle();
 			expect(document.title).toBe(`(${n}) Bow - Trade - Path of Exile`);
+		}
+		keeper.stop();
+	});
+
+	it("follows it in a background tab, where time and timers stand still", async () => {
+		vi.useFakeTimers();
+		document.head.innerHTML = "<title>Trade - Path of Exile</title>";
+		const keeper = createTitleKeeper(document);
+		keeper.set({ segment: "Bow", live: true });
+		for (let n = 1; n <= 8; n++) {
+			document.title = `(${n}) Trade - Path of Exile`;
+			await microtasks();
+			expect(document.title).toBe(`(${n}) ⚡ Bow - Trade - Path of Exile`);
 		}
 		keeper.stop();
 	});
