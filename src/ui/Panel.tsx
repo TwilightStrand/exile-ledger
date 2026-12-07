@@ -114,21 +114,34 @@ function useLatest<T>(value: T): { readonly current: T } {
 	return ref;
 }
 
-/** Loads a source and follows its changes. */
-function useSource<T>(source: Source<T>, initial: () => T): T {
-	const [value, setValue] = useState<T>(initial);
+/** The source's value, and whether it is stored data yet rather than `initial`. */
+function useLoadedSource<T>(source: Source<T>, initial: () => T): [T, boolean] {
+	const [state, setState] = useState<{ value: T; loaded: boolean }>(() => ({
+		value: initial(),
+		loaded: false,
+	}));
 	useEffect(() => {
 		let active = true;
-		source.load().then((v) => {
-			if (active) setValue(() => v);
+		// A change can arrive before the first read; the read is older then.
+		let changed = false;
+		source.load().then((value) => {
+			if (active && !changed) setState({ value, loaded: true });
 		});
-		const stop = source.watch((v) => setValue(() => v));
+		const stop = source.watch((value) => {
+			changed = true;
+			setState({ value, loaded: true });
+		});
 		return () => {
 			active = false;
 			stop();
 		};
 	}, [source]);
-	return value;
+	return [state.value, state.loaded];
+}
+
+/** Loads a source and follows its changes. */
+function useSource<T>(source: Source<T>, initial: () => T): T {
+	return useLoadedSource(source, initial)[0];
 }
 
 function useSettings(
@@ -351,7 +364,7 @@ export interface PanelProps {
 	pins?: Source<PinnedItem[]>;
 	/** Scrolls the page to a result; false when it is no longer there. */
 	onJumpToPin?: (id: string) => boolean;
-	/** Written by the background sync; shown as a dot in the header. */
+	/** Written by the background sync; shown as a notice when it stops. */
 	syncStatus?: Source<SyncStatus>;
 	/** Listing and search watchers, checked by the background. */
 	watchers?: Source<Watcher[]>;
@@ -432,11 +445,14 @@ export function Panel({
 	const [ownAccess] = useState(() => createMemorySource(true));
 	const hasTradeAccess = useSource(tradeAccessSource ?? ownAccess, () => true);
 	const [ownSyncStatus] = useState(() => createMemorySource(OFF_STATUS));
-	const sync = useSource(syncStatusSource ?? ownSyncStatus, () => OFF_STATUS);
+	const [sync, syncLoaded] = useLoadedSource(
+		syncStatusSource ?? ownSyncStatus,
+		() => OFF_STATUS,
+	);
 	const [ownHistory] = useState(() => createMemorySource<HistoryEntry[]>([]));
 	const historyStore = historySource ?? ownHistory;
 	const historyEntries = useSource(historyStore, (): HistoryEntry[] => []);
-	const ui = useSource(uiStateSource, () => ({
+	const [ui, uiLoaded] = useLoadedSource(uiStateSource, () => ({
 		...DEFAULT_UI_STATE,
 		panelOpen: initiallyOpen,
 	}));
@@ -479,7 +495,7 @@ export function Panel({
 				: { ...state, leagues: { ...state.leagues, [openGame]: openLeague } },
 		);
 	}, [uiStateSource, openGame, openLeague]);
-	// Keyed on the strings: other UI state changes must not rebuild every link.
+	// Keyed on the strings, so collapsing a folder does not rebuild every link.
 	const leagues = useMemo(
 		() => ({ poe1: ui.leagues.poe1, poe2: ui.leagues.poe2 }),
 		[ui.leagues.poe1, ui.leagues.poe2],
@@ -572,11 +588,15 @@ export function Panel({
 	const canOverwrite = search !== null && search.game === game;
 	// Waiting between retries keeps a dismissal; only a working or switched-off
 	// sync clears it, so the same problem coming back later shows again.
+	// Before both are read from storage, "off" and "nothing dismissed" are
+	// placeholders: acting on them would erase a stored dismissal or flash a
+	// dismissed notice.
+	const syncReady = syncLoaded && uiLoaded;
 	const syncSettled = sync.state === "on" || sync.state === "off";
 	useEffect(() => {
-		if (syncSettled && ui.syncDismissed !== null)
+		if (syncReady && syncSettled && ui.syncDismissed !== null)
 			uiStateSource.update((state) => ({ ...state, syncDismissed: null }));
-	}, [syncSettled, ui.syncDismissed, uiStateSource]);
+	}, [syncReady, syncSettled, ui.syncDismissed, uiStateSource]);
 	const dismissSync = useCallback(
 		(problem: string) =>
 			uiStateSource.update((state) => ({ ...state, syncDismissed: problem })),
@@ -915,12 +935,14 @@ export function Panel({
 						failure={writes.failure}
 						onDismiss={writes.dismiss}
 					/>
-					<SyncNotice
-						status={sync}
-						dismissed={ui.syncDismissed}
-						onDismiss={dismissSync}
-						onOpenSettings={onOpenSettings}
-					/>
+					{syncReady && (
+						<SyncNotice
+							status={sync}
+							dismissed={ui.syncDismissed}
+							onDismiss={dismissSync}
+							onOpenSettings={onOpenSettings}
+						/>
+					)}
 					<CurrentSearch search={search} saved={saved} onSave={saveCurrent} />
 
 					<div

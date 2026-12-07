@@ -1482,6 +1482,48 @@ describe("Panel sync notice", () => {
 		expect(notice(root)?.textContent).toContain("QUOTA_BYTES_PER_ITEM");
 	});
 
+	/** A source whose first read arrives after `ms`, as storage reads do. */
+	function slow<T>(source: Source<T>, ms: number): Source<T> {
+		return {
+			...source,
+			load: () =>
+				new Promise<T>((resolve) =>
+					setTimeout(() => resolve(source.load()), ms),
+				),
+		};
+	}
+	const wait = (ms: number) =>
+		act(() => new Promise<void>((r) => setTimeout(r, ms)));
+
+	it("keeps a stored dismissal when the UI state loads before sync", async () => {
+		const uiState = createMemorySource<UiState>({
+			...DEFAULT_UI_STATE,
+			syncDismissed: "quota:",
+		});
+		const root = await mount({
+			uiState: slow(uiState, 5),
+			syncStatus: slow(createMemorySource(status("quota")), 20),
+		});
+		await wait(40);
+		expect(notice(root)).toBeNull();
+		expect((await uiState.load()).syncDismissed).toBe("quota:");
+	});
+
+	it("does not flash a dismissed notice when sync loads first", async () => {
+		const uiState = createMemorySource<UiState>({
+			...DEFAULT_UI_STATE,
+			syncDismissed: "quota:",
+		});
+		const root = await mount({
+			uiState: slow(uiState, 20),
+			syncStatus: slow(createMemorySource(status("quota")), 5),
+		});
+		await wait(10);
+		expect(notice(root)).toBeNull();
+		await wait(30);
+		expect(notice(root)).toBeNull();
+	});
+
 	it("keeps a dismissal across reopening, until sync works again", async () => {
 		const sync = createMemorySource(status("quota"));
 		const uiState = createMemorySource<UiState>(DEFAULT_UI_STATE);
