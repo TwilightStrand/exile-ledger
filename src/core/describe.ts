@@ -6,6 +6,7 @@ import { type ModParts, modParts, type StatLabels } from "./searchNames";
 
 const CategoryFilter = v.object({
 	type_filters: v.object({
+		disabled: v.optional(v.boolean()),
 		filters: v.object({ category: v.object({ option: v.string() }) }),
 	}),
 });
@@ -25,7 +26,8 @@ function baseOf(query: TradeQuery): {
 	if (item) return { base: item, itemName };
 	if (term) return { base: term, itemName };
 	const category = v.safeParse(CategoryFilter, filters);
-	if (category.success) {
+	// The site keeps a switched-off group's values but does not search on them.
+	if (category.success && !category.output.type_filters.disabled) {
 		const id = category.output.type_filters.filters.category.option;
 		return { base: CATEGORY_LABELS[id] ?? id, itemName };
 	}
