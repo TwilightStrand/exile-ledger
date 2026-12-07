@@ -60,6 +60,7 @@ export const zh: Messages = {
 		resizeValue: (percent: number) => `占窗口的 ${percent}%`,
 		resizeValuePx: (px: number) => `${px} px`,
 		collapse: "收起 Exile Ledger",
+		gameSwitch: "游戏",
 		expand: "展开 Exile Ledger",
 		expandTab: "账本",
 		sections: "面板分区",

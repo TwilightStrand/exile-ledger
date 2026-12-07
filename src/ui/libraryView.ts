@@ -17,6 +17,7 @@ export function libraryView(
 	library: Library,
 	game: Game,
 	page: ParsedTradeUrl | null,
+	leagues: Partial<Record<Game, string | undefined>> = {},
 ): TreeNodeView[] {
 	const toView = (node: FolderNode, depth: number): TreeNodeView => ({
 		kind: "folder",
@@ -36,7 +37,7 @@ export function libraryView(
 					live: b.live,
 					done: b.done ?? false,
 					watchable: b.query !== undefined,
-					href: page ? bookmarkHref(b, page) : "#",
+					href: page ? bookmarkHref(b, page, leagues) : "#",
 				}),
 			),
 		],
@@ -61,6 +62,7 @@ export function historyView(
 	game: Game,
 	page: ParsedTradeUrl | null,
 	t: Messages = en,
+	leagues: Partial<Record<Game, string | undefined>> = {},
 ): HistoryEntryView[] {
 	const savedIds = new Set(library.bookmarks.map((b) => b.searchId));
 	return historyFor(history, game).map((h) => ({
@@ -71,6 +73,6 @@ export function historyView(
 		at: h.at,
 		total: h.total,
 		saved: savedIds.has(h.searchId),
-		href: page ? bookmarkHref({ ...h, live: false }, page) : "#",
+		href: page ? bookmarkHref({ ...h, live: false }, page, leagues) : "#",
 	}));
 }

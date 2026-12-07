@@ -17,10 +17,11 @@ import {
 	type SettingsSource,
 } from "../../src/core/settings";
 import { createMemorySource, type Source } from "../../src/core/source";
+import { OFF_STATUS, type SyncStatus } from "../../src/core/syncEngine";
 import { THEMES } from "../../src/core/themes";
 import { parseSearch } from "../../src/core/tradeApi";
 import { parseTradeUrl } from "../../src/core/tradeUrl";
-import type { UiState } from "../../src/core/uiState";
+import { DEFAULT_UI_STATE, type UiState } from "../../src/core/uiState";
 import type {
 	ListingWatcher,
 	SearchWatcher,
@@ -406,6 +407,7 @@ describe("Panel folders", () => {
 
 	it("remembers collapsed folders in the UI state", async () => {
 		const uiState = createMemorySource<UiState>({
+			...DEFAULT_UI_STATE,
 			collapsed: [],
 			panelOpen: true,
 		});
@@ -458,9 +460,7 @@ describe("Panel ordering and icons", () => {
 				}),
 			);
 		});
-		const names = [...root.querySelectorAll("nav a")].map((a) =>
-			a.textContent?.replace("PoE2", ""),
-		);
+		const names = [...root.querySelectorAll("nav a")].map((a) => a.textContent);
 		expect(names).toEqual(["Second", "First"]);
 		const stored = (await library.load()).bookmarks.sort(
 			(a, b) => a.order - b.order,
@@ -476,7 +476,9 @@ describe("Panel ordering and icons", () => {
 		);
 		await act(async () => button(root, "Ring")?.click());
 		expect((await library.load()).folders[0]?.icon).toBe("ring");
-		expect(root.querySelector("fieldset")).toBeNull();
+		expect(
+			root.querySelector(`fieldset[aria-label="${en.bookmarks.folderIcon}"]`),
+		).toBeNull();
 	});
 });
 
@@ -574,6 +576,7 @@ describe("Panel layout and sharing", () => {
 	it("resizes from the keyboard and remembers the open state", async () => {
 		const settings = createMemorySettings();
 		const uiState = createMemorySource<UiState>({
+			...DEFAULT_UI_STATE,
 			collapsed: [],
 			panelOpen: true,
 		});
@@ -1340,5 +1343,212 @@ describe("Panel watcher writes that fail", () => {
 		);
 		expect(libraryWrites.state.writes).toBe(0);
 		expect(watchers.state.writes).toBe(0);
+	});
+});
+
+describe("Panel game switch", () => {
+	const POE1_PAGE = "https://www.pathofexile.com/trade/search/Covens";
+	const gameRadio = (root: HTMLElement, game: string) =>
+		root.querySelector<HTMLInputElement>(
+			`input[name=exile-ledger-game][value=${game}]`,
+		);
+	function twoGames() {
+		let lib = emptyLibrary();
+		let k = 0;
+		for (const [game, name] of [
+			["poe1", "Tabula Rasa"],
+			["poe2", "Hatungo Garb"],
+		] as const) {
+			lib = saveSearch(
+				lib,
+				{
+					game,
+					league: "Standard",
+					name,
+					query: { query: { term: name } },
+					searchId: `s-${game}`,
+					live: false,
+				},
+				{ now: 1, newId: () => `g${++k}` },
+			).library;
+		}
+		return createMemoryLibrary(lib);
+	}
+
+	it("starts on the page's game and lists the other game when switched", async () => {
+		const root = await mount({ library: twoGames() });
+		expect(gameRadio(root, "poe2")?.checked).toBe(true);
+		expect(treeText(root)).toContain("Hatungo Garb");
+		expect(treeText(root)).not.toContain("Tabula Rasa");
+
+		await act(async () => gameRadio(root, "poe1")?.click());
+		expect(gameRadio(root, "poe1")?.checked).toBe(true);
+		expect(treeText(root)).toContain("Tabula Rasa");
+		expect(treeText(root)).not.toContain("Hatungo Garb");
+	});
+
+	it("follows the page again once it moves to another game", async () => {
+		let url = POE2_PAGE;
+		const root = await mount({
+			library: twoGames(),
+			page: () => parseTradeUrl(new URL(url)),
+		});
+		const rerender = async () => {
+			for (const id of ["history", "bookmarks"])
+				await act(async () =>
+					root
+						.querySelector<HTMLButtonElement>(`#exile-ledger-tab-${id}`)
+						?.click(),
+				);
+		};
+		await act(async () => gameRadio(root, "poe1")?.click());
+		url = POE1_PAGE;
+		await rerender();
+		expect(gameRadio(root, "poe1")?.checked).toBe(true);
+		// Back on PoE2, the pick made on the first PoE2 page is gone.
+		url = POE2_PAGE;
+		await rerender();
+		expect(gameRadio(root, "poe2")?.checked).toBe(true);
+		expect(treeText(root)).toContain("Hatungo Garb");
+	});
+
+	it("shows no game labels on the rows or the search card", async () => {
+		const root = await mount({ library: twoGames(), feed: capturedFeed() });
+		expect(treeText(root)).toContain("Hatungo Garb");
+		expect(treeText(root)).not.toContain("PoE2");
+		expect(searchCard(root)?.textContent).not.toContain("PoE2");
+	});
+
+	it("links the other game's bookmarks to the league last open for it", async () => {
+		const uiState = createMemorySource<UiState>({
+			...DEFAULT_UI_STATE,
+			leagues: { poe1: "Covens" },
+		});
+		const root = await mount({ library: twoGames(), uiState });
+		await act(async () => gameRadio(root, "poe1")?.click());
+		const link = root.querySelector<HTMLAnchorElement>("nav a");
+		expect(new URL(link?.href ?? "").pathname).toBe("/trade/search/Covens");
+		// The open page's league is remembered for its own game.
+		expect((await uiState.load()).leagues.poe2).toBe("Dawn");
+	});
+
+	it("shows the search's game again after saving it", async () => {
+		const library = twoGames();
+		const root = await mount({ library, feed: capturedFeed() });
+		await act(async () => gameRadio(root, "poe1")?.click());
+		await act(async () => button(root, "Save search")?.click());
+		expect(gameRadio(root, "poe2")?.checked).toBe(true);
+	});
+});
+
+describe("Panel sync notice", () => {
+	const status = (
+		state: SyncStatus["state"],
+		error: string | null = null,
+	): SyncStatus => ({ ...OFF_STATUS, state, error });
+	const notice = (root: HTMLElement) =>
+		root.querySelector<HTMLElement>("[role=alert]");
+
+	it("says nothing while sync is off, waiting or working", async () => {
+		for (const state of ["off", "waiting", "on"] as const) {
+			document.body.innerHTML = "";
+			const root = await mount({
+				syncStatus: createMemorySource(status(state)),
+			});
+			expect(notice(root)).toBeNull();
+		}
+	});
+
+	it("shows a stopped sync until dismissed, and a new problem again", async () => {
+		const sync = createMemorySource(status("quota"));
+		let opened = false;
+		const root = await mount({
+			syncStatus: sync,
+			onOpenSettings: () => {
+				opened = true;
+			},
+		});
+		expect(notice(root)?.textContent).toContain(en.sync.quota);
+
+		await act(async () => button(root, "Open settings")?.click());
+		expect(opened).toBe(true);
+
+		await act(async () => button(root, "Dismiss")?.click());
+		expect(notice(root)).toBeNull();
+
+		await act(async () => {
+			await sync.update(() => status("error", "QUOTA_BYTES_PER_ITEM"));
+		});
+		expect(notice(root)?.textContent).toContain("QUOTA_BYTES_PER_ITEM");
+	});
+
+	/** A source whose first read arrives after `ms`, as storage reads do. */
+	function slow<T>(source: Source<T>, ms: number): Source<T> {
+		return {
+			...source,
+			load: () =>
+				new Promise<T>((resolve) =>
+					setTimeout(() => resolve(source.load()), ms),
+				),
+		};
+	}
+	const wait = (ms: number) =>
+		act(() => new Promise<void>((r) => setTimeout(r, ms)));
+
+	it("keeps a stored dismissal when the UI state loads before sync", async () => {
+		const uiState = createMemorySource<UiState>({
+			...DEFAULT_UI_STATE,
+			syncDismissed: "quota:",
+		});
+		const root = await mount({
+			uiState: slow(uiState, 5),
+			syncStatus: slow(createMemorySource(status("quota")), 20),
+		});
+		await wait(40);
+		expect(notice(root)).toBeNull();
+		expect((await uiState.load()).syncDismissed).toBe("quota:");
+	});
+
+	it("does not flash a dismissed notice when sync loads first", async () => {
+		const uiState = createMemorySource<UiState>({
+			...DEFAULT_UI_STATE,
+			syncDismissed: "quota:",
+		});
+		const root = await mount({
+			uiState: slow(uiState, 20),
+			syncStatus: slow(createMemorySource(status("quota")), 5),
+		});
+		await wait(10);
+		expect(notice(root)).toBeNull();
+		await wait(30);
+		expect(notice(root)).toBeNull();
+	});
+
+	it("keeps a dismissal across reopening, until sync works again", async () => {
+		const sync = createMemorySource(status("quota"));
+		const uiState = createMemorySource<UiState>(DEFAULT_UI_STATE);
+		const root = await mount({ syncStatus: sync, uiState });
+		await act(async () => button(root, "Dismiss")?.click());
+		await act(async () => button(root, en.panel.collapse)?.click());
+		await act(async () => button(root, en.panel.expand)?.click());
+		expect(notice(root)).toBeNull();
+
+		// A retry in between keeps it dismissed.
+		await act(async () => {
+			await sync.update(() => status("waiting"));
+		});
+		await act(async () => {
+			await sync.update(() => status("quota"));
+		});
+		expect(notice(root)).toBeNull();
+
+		// Working again, then the same problem: it shows.
+		await act(async () => {
+			await sync.update(() => status("on"));
+		});
+		await act(async () => {
+			await sync.update(() => status("quota"));
+		});
+		expect(notice(root)?.textContent).toContain(en.sync.quota);
 	});
 });

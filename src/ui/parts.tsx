@@ -2,20 +2,65 @@ import type { ComponentChildren, FunctionComponent } from "preact";
 import type { Game } from "../core/tradeUrl";
 import { useMessages } from "./i18n";
 
-const GAME_TAG_CLASSES: Record<Game, string> = {
-	poe1: "border-ledger-poe1/40 text-ledger-poe1",
-	poe2: "border-ledger-poe2/40 text-ledger-poe2",
+const GAMES = ["poe1", "poe2"] as const satisfies readonly Game[];
+
+const GAME_SELECTED: Record<Game, string> = {
+	poe1: "bg-ledger-poe1/15 text-ledger-poe1",
+	poe2: "bg-ledger-poe2/15 text-ledger-poe2",
 };
 
-export function GameTag({ game }: { game: Game }) {
+/** Which game's bookmarks, history and watchers the panel lists. */
+export function GameSwitch({
+	game,
+	onChange,
+	class: className = "",
+}: {
+	game: Game | null;
+	onChange: (game: Game) => void;
+	class?: string;
+}) {
 	const t = useMessages();
 	return (
-		<span
-			class={`shrink-0 rounded-sm border px-1 text-[10px] leading-4 font-semibold tracking-wide ${GAME_TAG_CLASSES[game]}`}
+		<fieldset
+			class={`flex shrink-0 overflow-hidden rounded-sm border border-ledger-border ${className}`}
 		>
-			{t.common.games[game]}
-		</span>
+			<legend class="sr-only">{t.panel.gameSwitch}</legend>
+			{GAMES.map((id) => {
+				const selected = id === game;
+				return (
+					<label
+						key={id}
+						class={`cursor-pointer px-1.5 text-[11px] leading-5 font-semibold tracking-wide transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:-outline-offset-2 has-[:focus-visible]:outline-ledger-gold ${
+							selected
+								? GAME_SELECTED[id]
+								: "text-ledger-muted hover:text-ledger-text"
+						}`}
+					>
+						<input
+							type="radio"
+							class="sr-only"
+							name="exile-ledger-game"
+							value={id}
+							checked={selected}
+							onChange={() => onChange(id)}
+						/>
+						{t.common.games[id]}
+					</label>
+				);
+			})}
+		</fieldset>
 	);
+}
+
+/** The name at the start of a list row; truncated so the row's marks stay visible. */
+export function RowTitle({
+	children,
+	class: className = "",
+}: {
+	children: ComponentChildren;
+	class?: string;
+}) {
+	return <span class={`min-w-0 flex-1 truncate ${className}`}>{children}</span>;
 }
 
 export function Chip({ children }: { children: ComponentChildren }) {

@@ -1,6 +1,7 @@
 import type { Bookmark } from "./model";
 import {
 	buildTradeUrl,
+	type Game,
 	type ParsedTradeUrl,
 	type TradeLocation,
 } from "./tradeUrl";
@@ -20,11 +21,15 @@ export type OpenableSearch = Pick<
 export function bookmarkHref(
 	bookmark: OpenableSearch,
 	page: ParsedTradeUrl,
+	leagues: Partial<Record<Game, string | undefined>> = {},
 ): string {
 	const { origin, location } = page;
-	// The panel only lists the open game's bookmarks; this covers links built elsewhere.
+	// Another game's bookmark opens in the league last open for that game, so
+	// an ended league in the bookmark does not win over a current one.
 	const sameGame = location.game === bookmark.game;
-	const league = sameGame ? location.league : bookmark.league;
+	const league = sameGame
+		? location.league
+		: (leagues[bookmark.game] ?? bookmark.league);
 	const target: TradeLocation = {
 		game: bookmark.game,
 		type: bookmark.tradeType ?? "search",

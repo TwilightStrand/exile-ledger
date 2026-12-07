@@ -17,7 +17,7 @@ import {
 import { createMemorySource } from "../../src/core/source";
 import { parseFetchResponse, parseSearch } from "../../src/core/tradeApi";
 import { parseTradeUrl } from "../../src/core/tradeUrl";
-import type { UiState } from "../../src/core/uiState";
+import { DEFAULT_UI_STATE, type UiState } from "../../src/core/uiState";
 import type { ListingWatcher, Watcher } from "../../src/core/watchers";
 import { createCaptureFeed } from "../../src/trade/captureFeed";
 import { Panel, type PanelProps } from "../../src/ui/Panel";
@@ -25,16 +25,16 @@ import fetchResponse from "../fixtures/trade/poe2-fetch-response.json";
 import searchRequest from "../fixtures/trade/poe2-search-request.json";
 import searchResponse from "../fixtures/trade/poe2-search-response.json";
 
-// Every bookmark row draws one GameTag, so its render count is the number of
-// rows that re-rendered.
-const tagRenders = vi.hoisted(() => ({ count: 0 }));
+// Every bookmark, history and watcher row draws one RowTitle, so its render
+// count is the number of rows that re-rendered.
+const renders = vi.hoisted(() => ({ count: 0 }));
 vi.mock("../../src/ui/parts", async (importOriginal) => {
 	const parts = await importOriginal<typeof import("../../src/ui/parts")>();
 	return {
 		...parts,
-		GameTag: (props: Parameters<typeof parts.GameTag>[0]) => {
-			tagRenders.count++;
-			return parts.GameTag(props);
+		RowTitle: (props: Parameters<typeof parts.RowTitle>[0]) => {
+			renders.count++;
+			return parts.RowTitle(props);
 		},
 	};
 });
@@ -99,7 +99,7 @@ const rowLinks = (root: HTMLElement) => [
 
 beforeEach(() => {
 	document.body.innerHTML = "";
-	tagRenders.count = 0;
+	renders.count = 0;
 });
 
 describe("Panel render work", () => {
@@ -108,32 +108,33 @@ describe("Panel render work", () => {
 		const root = await mount({ feed, library: library(20) });
 		expect(rowLinks(root)).toHaveLength(20);
 		const items = parseFetchResponse(fetchResponse) ?? [];
-		tagRenders.count = 0;
+		renders.count = 0;
 		for (let i = 0; i < 5; i++) {
 			await act(async () => {
 				feed.push({ kind: "results", game: "poe2", queryId: searchId, items });
 			});
 		}
-		expect(tagRenders.count).toBe(0);
+		expect(renders.count).toBe(0);
 	});
 
 	it("leaves bookmark rows alone when something else in the panel changes", async () => {
 		const pins = createMemorySource<PinnedItem[]>([]);
 		const root = await mount({ library: library(20), pins });
 		expect(rowLinks(root)).toHaveLength(20);
-		tagRenders.count = 0;
+		renders.count = 0;
 		await act(async () => {
 			await pins.update(() => [
 				{ id: "p", name: "", baseType: "Ring", price: null, pinnedAt: 1 },
 			]);
 		});
-		expect(tagRenders.count).toBe(0);
+		expect(renders.count).toBe(0);
 	});
 
 	it("keeps collapsed folders' rows out of the DOM and brings them back on expand", async () => {
 		const lib = library(3);
 		const folderId = (await lib.load()).folders[0]?.id ?? "";
 		const uiState = createMemorySource<UiState>({
+			...DEFAULT_UI_STATE,
 			collapsed: [folderId],
 			panelOpen: true,
 		});
@@ -165,7 +166,7 @@ describe("Panel render work", () => {
 		const rows = rowLinks(root).map((a) => a.parentElement);
 		const [first, second] = rows;
 		if (!first || !second) throw new Error("no rows");
-		tagRenders.count = 0;
+		renders.count = 0;
 		await act(async () => {
 			first.dispatchEvent(new DragEvent("dragstart", { bubbles: true }));
 		});
@@ -175,7 +176,7 @@ describe("Panel render work", () => {
 		expect(second.className).toContain("box-shadow");
 		expect(first.className).toContain("opacity-40");
 		// The dragged row and the row under the pointer; not all twenty.
-		expect(tagRenders.count).toBe(2);
+		expect(renders.count).toBe(2);
 	});
 });
 
@@ -228,13 +229,13 @@ describe("Panel render work, round 2", () => {
 		const watchers = createMemorySource<Watcher[]>([LISTING]);
 		const root = await mount({ library: library(20), watchers });
 		expect(rowLinks(root)).toHaveLength(20);
-		tagRenders.count = 0;
+		renders.count = 0;
 		await act(async () => {
 			await watchers.update((ws) =>
 				ws.map((w) => ({ ...w, lastCheckedAt: 900 })),
 			);
 		});
-		expect(tagRenders.count).toBe(0);
+		expect(renders.count).toBe(0);
 	});
 
 	it("skips re-rendering history when the clock reading has not moved on", async () => {
@@ -247,13 +248,13 @@ describe("Panel render work, round 2", () => {
 		});
 		await act(async () => tabButton(root, "history")?.click());
 		expect(panelText(root)).toContain("Hatungo Garb");
-		tagRenders.count = 0;
+		renders.count = 0;
 		await act(async () => {
 			await pins.update(() => [
 				{ id: "p", name: "", baseType: "Ring", price: null, pinnedAt: 1 },
 			]);
 		});
-		expect(tagRenders.count).toBe(0);
+		expect(renders.count).toBe(0);
 	});
 
 	it("moves relative times on while the panel is open, with nothing captured", async () => {
@@ -327,23 +328,23 @@ describe("Panel render work, round 2", () => {
 		const save = [...root.querySelectorAll<HTMLButtonElement>("button")].find(
 			(b) => b.textContent?.trim() === en.currentSearch.save,
 		);
-		tagRenders.count = 0;
+		renders.count = 0;
 		await act(async () => save?.click());
 		expect(root.querySelector("[role=alert]")?.textContent).toContain(
 			en.panel.queryTooLarge,
 		);
-		expect(tagRenders.count).toBe(0);
+		expect(renders.count).toBe(0);
 
 		await act(async () => tabButton(root, "watchers")?.click());
 		expect(panelText(root)).toContain("Viper Wrap");
-		tagRenders.count = 0;
+		renders.count = 0;
 		await act(async () =>
 			[...root.querySelectorAll<HTMLButtonElement>("button")]
 				.find((b) => b.textContent?.trim() === en.panel.dismiss)
 				?.click(),
 		);
 		expect(root.querySelector("[role=alert]")).toBeNull();
-		expect(tagRenders.count).toBe(0);
+		expect(renders.count).toBe(0);
 	});
 
 	it("shows a search captured between the first render and the subscription", async () => {

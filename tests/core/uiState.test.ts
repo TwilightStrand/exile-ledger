@@ -7,11 +7,23 @@ import {
 
 describe("uiState", () => {
 	it("defaults to nothing collapsed", () => {
-		expect(parseUiState(undefined)).toEqual({ collapsed: [], panelOpen: true });
+		expect(parseUiState(undefined)).toEqual(DEFAULT_UI_STATE);
 		expect(parseUiState({ collapsed: [1], panelOpen: false })).toEqual({
-			collapsed: [],
+			...DEFAULT_UI_STATE,
 			panelOpen: false,
 		});
+	});
+
+	it("keeps the remembered leagues, and forgets them all when one is unreadable", () => {
+		expect(
+			parseUiState({ leagues: { poe1: "Covens", poe2: 3 } }).leagues,
+		).toEqual({});
+		expect(parseUiState({ leagues: { poe1: "Covens" } }).leagues).toEqual({
+			poe1: "Covens",
+		});
+		expect(parseUiState({ syncDismissed: "quota:" }).syncDismissed).toBe(
+			"quota:",
+		);
 	});
 
 	it("adds and removes collapsed folders without duplicates", () => {

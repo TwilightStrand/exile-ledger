@@ -5,7 +5,7 @@ import { checkSearch } from "../core/searchChecks";
 import type { CaptureState } from "../trade/captureFeed";
 import { useMessages } from "./i18n";
 import { Bookmark, Check, Search, Warning } from "./icons";
-import { Chip, Eyebrow, GameTag } from "./parts";
+import { Chip, Eyebrow } from "./parts";
 
 export const CurrentSearch = memo(function CurrentSearch({
 	search: event,
@@ -32,7 +32,6 @@ export const CurrentSearch = memo(function CurrentSearch({
 						{titleOfQuery(event.search.query, t)}
 					</h2>
 					<div class="mt-2 flex flex-wrap items-center gap-1.5">
-						<GameTag game={event.game} />
 						<Chip>{event.league}</Chip>
 						<Chip>{t.common.results(event.search.total)}</Chip>
 					</div>

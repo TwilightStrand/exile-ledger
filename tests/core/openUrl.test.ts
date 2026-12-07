@@ -104,4 +104,26 @@ describe("bookmarkHref across games", () => {
 		);
 		expect(url.pathname).toBe("/trade2/search/poe2/Standard");
 	});
+
+	it("opens it in the league last open for its game when one is known", () => {
+		const url = new URL(
+			bookmarkHref(
+				bookmark,
+				page("https://www.pathofexile.com/trade/search/Mercenaries"),
+				{ poe2: "Dawn" },
+			),
+		);
+		expect(url.pathname).toBe("/trade2/search/poe2/Dawn");
+	});
+
+	it("gives a league-less import of the other game a league when one is known", () => {
+		const url = new URL(
+			bookmarkHref(
+				{ ...bookmark, league: "", query: undefined },
+				page("https://www.pathofexile.com/trade/search/Mercenaries"),
+				{ poe2: "Dawn" },
+			),
+		);
+		expect(url.pathname).toBe("/trade2/search/poe2/Dawn/abc");
+	});
 });
