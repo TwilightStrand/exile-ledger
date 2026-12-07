@@ -27,7 +27,7 @@ import {
 	Share,
 	Trash,
 } from "./icons";
-import { EmptyState, GameTag } from "./parts";
+import { EmptyState, RowTitle } from "./parts";
 import {
 	type ArchivedFolderView,
 	type BookmarkView,
@@ -483,11 +483,15 @@ const BookmarkRow = memo(function BookmarkRow({
 				aria-keyshortcuts={actions ? KEY_HINT : undefined}
 				onKeyDown={onKeyDown}
 			>
-				<span
-					class={`min-w-0 flex-1 truncate ${bookmark.done ? "text-ledger-muted line-through decoration-ledger-faint" : ""}`}
+				<RowTitle
+					class={
+						bookmark.done
+							? "text-ledger-muted line-through decoration-ledger-faint"
+							: ""
+					}
 				>
 					{bookmark.title}
-				</span>
+				</RowTitle>
 				{watched && (
 					<span
 						class="shrink-0 text-ledger-gold"
@@ -509,7 +513,6 @@ const BookmarkRow = memo(function BookmarkRow({
 						<span class="sr-only">{t.common.liveSearch}</span>
 					</span>
 				)}
-				<GameTag game={bookmark.game} />
 			</a>
 			{actions && (
 				<div class={HOVER_ACTIONS}>

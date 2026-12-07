@@ -65,6 +65,7 @@ export const en = {
 		resizeValue: (percent: number) => `${percent}% of the window`,
 		resizeValuePx: (px: number) => `${px} px`,
 		collapse: "Collapse Exile Ledger",
+		gameSwitch: "Game",
 		expand: "Expand Exile Ledger",
 		expandTab: "Ledger",
 		sections: "Panel sections",

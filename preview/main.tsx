@@ -22,7 +22,7 @@ import { MOCK_HISTORY, MOCK_LIBRARY, MOCK_NOW } from "./mocks";
 import panelCss from "./preview.css?inline";
 
 // URL parameters pick the starting state, so each state is one link away:
-// ?search=1&data=1&side=right&open=0&tab=history&game=poe1&theme=bone
+// ?search=1&data=1&side=right&open=0&tab=history&game=poe1&theme=bone&sync=quota
 const params = new URLSearchParams(location.search);
 const startCompact = params.get("compact") === "1";
 const startTheme: ThemeId =
@@ -38,6 +38,19 @@ const pageUrl = new URL(
 		: "https://www.pathofexile.com/trade2/search/poe2/Standard",
 );
 const page = () => parseTradeUrl(pageUrl);
+const SYNC_STATES = [
+	"off",
+	"on",
+	"waiting",
+	"quota",
+	"newer",
+	"error",
+] as const satisfies readonly SyncStatus["state"][];
+const startSync: SyncStatus = {
+	...OFF_STATUS,
+	state: SYNC_STATES.find((s) => s === params.get("sync")) ?? "off",
+	error: params.get("sync") === "error" ? "Sync storage is unavailable." : null,
+};
 
 const search = parseSearch(searchRequest, searchResponse);
 const items = parseFetchResponse(fetchResponse) ?? [];
@@ -245,6 +258,7 @@ function Preview() {
 		() => createMemoryLibrary(withData ? MOCK_LIBRARY : emptyLibrary()),
 		[withData],
 	);
+	const syncStatus = useMemo(() => createMemorySource(startSync), []);
 
 	return (
 		<div class="min-h-screen bg-[#000] font-sans text-ledger-text">
@@ -265,6 +279,7 @@ function Preview() {
 					library={library}
 					page={page}
 					history={history}
+					syncStatus={syncStatus}
 					initiallyOpen={params.get("open") !== "0"}
 					initialTab={startTab}
 					now={MOCK_NOW}

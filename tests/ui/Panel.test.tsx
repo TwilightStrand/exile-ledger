@@ -17,6 +17,7 @@ import {
 	type SettingsSource,
 } from "../../src/core/settings";
 import { createMemorySource, type Source } from "../../src/core/source";
+import { OFF_STATUS, type SyncStatus } from "../../src/core/syncEngine";
 import { THEMES } from "../../src/core/themes";
 import { parseSearch } from "../../src/core/tradeApi";
 import { parseTradeUrl } from "../../src/core/tradeUrl";
@@ -476,7 +477,9 @@ describe("Panel ordering and icons", () => {
 		);
 		await act(async () => button(root, "Ring")?.click());
 		expect((await library.load()).folders[0]?.icon).toBe("ring");
-		expect(root.querySelector("fieldset")).toBeNull();
+		expect(
+			root.querySelector(`fieldset[aria-label="${en.bookmarks.folderIcon}"]`),
+		).toBeNull();
 	});
 });
 
@@ -1340,5 +1343,119 @@ describe("Panel watcher writes that fail", () => {
 		);
 		expect(libraryWrites.state.writes).toBe(0);
 		expect(watchers.state.writes).toBe(0);
+	});
+});
+
+describe("Panel game switch", () => {
+	const POE1_PAGE = "https://www.pathofexile.com/trade/search/Covens";
+	const gameRadio = (root: HTMLElement, game: string) =>
+		root.querySelector<HTMLInputElement>(
+			`input[name=exile-ledger-game][value=${game}]`,
+		);
+	function twoGames() {
+		let lib = emptyLibrary();
+		let k = 0;
+		for (const [game, name] of [
+			["poe1", "Tabula Rasa"],
+			["poe2", "Hatungo Garb"],
+		] as const) {
+			lib = saveSearch(
+				lib,
+				{
+					game,
+					league: "Standard",
+					name,
+					query: { query: { term: name } },
+					searchId: `s-${game}`,
+					live: false,
+				},
+				{ now: 1, newId: () => `g${++k}` },
+			).library;
+		}
+		return createMemoryLibrary(lib);
+	}
+
+	it("starts on the page's game and lists the other game when switched", async () => {
+		const root = await mount({ library: twoGames() });
+		expect(gameRadio(root, "poe2")?.checked).toBe(true);
+		expect(treeText(root)).toContain("Hatungo Garb");
+		expect(treeText(root)).not.toContain("Tabula Rasa");
+
+		await act(async () => gameRadio(root, "poe1")?.click());
+		expect(gameRadio(root, "poe1")?.checked).toBe(true);
+		expect(treeText(root)).toContain("Tabula Rasa");
+		expect(treeText(root)).not.toContain("Hatungo Garb");
+	});
+
+	it("follows the page again once it moves to another game", async () => {
+		let url = POE2_PAGE;
+		const root = await mount({
+			library: twoGames(),
+			page: () => parseTradeUrl(new URL(url)),
+		});
+		const rerender = async () => {
+			for (const id of ["history", "bookmarks"])
+				await act(async () =>
+					root
+						.querySelector<HTMLButtonElement>(`#exile-ledger-tab-${id}`)
+						?.click(),
+				);
+		};
+		await act(async () => gameRadio(root, "poe1")?.click());
+		url = POE1_PAGE;
+		await rerender();
+		expect(gameRadio(root, "poe1")?.checked).toBe(true);
+		// Back on PoE2, the pick made on the first PoE2 page is gone.
+		url = POE2_PAGE;
+		await rerender();
+		expect(gameRadio(root, "poe2")?.checked).toBe(true);
+		expect(treeText(root)).toContain("Hatungo Garb");
+	});
+
+	it("shows no game labels on the rows", async () => {
+		const root = await mount({ library: twoGames() });
+		expect(treeText(root)).not.toContain("PoE2");
+	});
+});
+
+describe("Panel sync notice", () => {
+	const status = (
+		state: SyncStatus["state"],
+		error: string | null = null,
+	): SyncStatus => ({ ...OFF_STATUS, state, error });
+	const notice = (root: HTMLElement) =>
+		root.querySelector<HTMLElement>("[role=status]");
+
+	it("says nothing while sync is off, waiting or working", async () => {
+		for (const state of ["off", "waiting", "on"] as const) {
+			document.body.innerHTML = "";
+			const root = await mount({
+				syncStatus: createMemorySource(status(state)),
+			});
+			expect(notice(root)).toBeNull();
+		}
+	});
+
+	it("shows a stopped sync until dismissed, and a new problem again", async () => {
+		const sync = createMemorySource(status("quota"));
+		let opened = false;
+		const root = await mount({
+			syncStatus: sync,
+			onOpenSettings: () => {
+				opened = true;
+			},
+		});
+		expect(notice(root)?.textContent).toContain(en.sync.quota);
+
+		await act(async () => button(root, "Open settings")?.click());
+		expect(opened).toBe(true);
+
+		await act(async () => button(root, "Dismiss")?.click());
+		expect(notice(root)).toBeNull();
+
+		await act(async () => {
+			await sync.update(() => status("error", "QUOTA_BYTES_PER_ITEM"));
+		});
+		expect(notice(root)?.textContent).toContain("QUOTA_BYTES_PER_ITEM");
 	});
 });

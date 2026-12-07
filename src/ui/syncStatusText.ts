@@ -33,13 +33,3 @@ export function syncStatusText(
 			return status.error ?? t.sync.failed;
 	}
 }
-
-// Literal classes so Tailwind's scanner sees them.
-export const SYNC_DOT: Record<SyncStatus["state"], string> = {
-	on: "bg-ledger-live",
-	waiting: "bg-ledger-gold",
-	off: "bg-ledger-faint",
-	quota: "bg-ledger-danger-mark",
-	newer: "bg-ledger-danger-mark",
-	error: "bg-ledger-danger-mark",
-};

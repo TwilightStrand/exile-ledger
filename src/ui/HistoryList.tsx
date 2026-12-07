@@ -2,7 +2,7 @@ import { memo } from "preact/compat";
 import { formatAgo } from "../core/describe";
 import { useMessages } from "./i18n";
 import { Bookmark, Check, Clock } from "./icons";
-import { EmptyState, GameTag } from "./parts";
+import { EmptyState, RowTitle } from "./parts";
 import type { HistoryEntryView } from "./viewModels";
 
 export interface HistoryActions {
@@ -51,10 +51,9 @@ export const HistoryList = memo(function HistoryList({
 							href={entry.href}
 						>
 							<span class="flex items-center gap-2">
-								<span class="min-w-0 flex-1 truncate text-[13px] text-ledger-text">
+								<RowTitle class="text-[13px] text-ledger-text">
 									{entry.title}
-								</span>
-								<GameTag game={entry.game} />
+								</RowTitle>
 							</span>
 							<span class="text-[11px] text-ledger-muted">
 								{entry.league} · {formatAgo(entry.at, now, t.time)}

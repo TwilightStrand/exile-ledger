@@ -8,7 +8,7 @@ import type {
 } from "../core/watchers";
 import { useMessages } from "./i18n";
 import { Eye, Trash } from "./icons";
-import { EmptyState, GameTag } from "./parts";
+import { EmptyState, RowTitle } from "./parts";
 
 const ICON_BUTTON =
 	"grid size-6 shrink-0 place-items-center rounded text-ledger-faint opacity-0 transition-colors group-focus-within:opacity-100 group-hover:opacity-100 hover:bg-ledger-border hover:text-ledger-danger focus-visible:outline-2 focus-visible:outline-ledger-gold";
@@ -68,10 +68,9 @@ function ListingRow({
 		<li class="group flex items-start gap-1 rounded px-2 py-1.5 compact:py-0.5 hover:bg-ledger-raised">
 			<div class="flex min-w-0 flex-1 flex-col">
 				<span class="flex items-center gap-1.5">
-					<span class="min-w-0 flex-1 truncate text-[13px] text-ledger-text">
+					<RowTitle class="text-[13px] text-ledger-text">
 						{watcher.name}
-					</span>
-					<GameTag game={watcher.game} />
+					</RowTitle>
 				</span>
 				<span class="text-[12px]">
 					<span class={STATUS_CLASS[watcher.status]}>
@@ -113,15 +112,14 @@ function SearchRow({
 				onClick={() => actions.onOpenSearch(watcher)}
 			>
 				<span class="flex w-full items-center gap-1.5">
-					<span class="min-w-0 flex-1 truncate text-[13px] text-ledger-text">
+					<RowTitle class="text-[13px] text-ledger-text">
 						{watcher.name}
-					</span>
+					</RowTitle>
 					{fresh > 0 && (
 						<span class="rounded-full bg-ledger-gold/20 px-1.5 text-[11px] text-ledger-gold-bright tabular-nums">
 							{w.newResults(fresh)}
 						</span>
 					)}
-					<GameTag game={watcher.game} />
 				</span>
 				{watcher.total !== null && (
 					<span class="text-[12px] text-ledger-muted">

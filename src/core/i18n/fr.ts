@@ -65,6 +65,7 @@ export const fr: Messages = {
 		resizeValue: (percent: number) => `${percent} % de la fenêtre`,
 		resizeValuePx: (px: number) => `${px} px`,
 		collapse: "Réduire Exile Ledger",
+		gameSwitch: "Jeu",
 		expand: "Développer Exile Ledger",
 		expandTab: "Ledger",
 		sections: "Sections du panneau",

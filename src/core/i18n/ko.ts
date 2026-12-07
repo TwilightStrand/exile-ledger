@@ -60,6 +60,7 @@ export const ko: Messages = {
 		resizeValue: (percent: number) => `창 너비의 ${percent}%`,
 		resizeValuePx: (px: number) => `${px}px`,
 		collapse: "Exile Ledger 접기",
+		gameSwitch: "게임",
 		expand: "Exile Ledger 펼치기",
 		expandTab: "장부",
 		sections: "패널 구역",

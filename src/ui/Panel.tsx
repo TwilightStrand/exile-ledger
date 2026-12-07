@@ -66,7 +66,8 @@ import { useMessages } from "./i18n";
 import { ChevronLeft, ChevronRight, Mark } from "./icons";
 import { archivedView, historyView, libraryView } from "./libraryView";
 import { PinnedList } from "./PinnedList";
-import { SYNC_DOT, syncStatusText } from "./syncStatusText";
+import { GameSwitch } from "./parts";
+import { SyncNotice } from "./SyncNotice";
 import { themeStyle } from "./theme";
 import { countBookmarks } from "./viewModels";
 import { type WatcherActions, WatcherList } from "./WatcherList";
@@ -457,7 +458,17 @@ export function Panel({
 		onReserve?.({ side, width: reserveWidth, resizing });
 	}, [onReserve, side, reserveWidth, resizing]);
 	const currentPage = useStable(page());
-	const game: Game | null = currentPage?.location.game ?? search?.game ?? null;
+	const pageGame: Game | null =
+		currentPage?.location.game ?? search?.game ?? null;
+	// A game picked in the header holds until the page moves to another game;
+	// coming back later starts from the page's game again.
+	const [picked, setPicked] = useState<Game | null>(null);
+	const [pickedOn, setPickedOn] = useState(pageGame);
+	if (pickedOn !== pageGame) {
+		setPickedOn(pageGame);
+		setPicked(null);
+	}
+	const game: Game | null = picked ?? pageGame;
 	const bookmarks = useMemo(
 		() => (game ? libraryView(library, game, currentPage) : []),
 		[library, game, currentPage],
@@ -766,11 +777,15 @@ export function Panel({
 		// clock and latest read the newest render through a ref.
 		[],
 	);
+	const shownWatchers = useMemo(
+		() => (game ? watchers.filter((w) => w.game === game) : watchers),
+		[watchers, game],
+	);
 	const counts: Record<TabId, number> = {
 		bookmarks: countBookmarks(bookmarks),
 		history: history.length,
 		pinned: pinned.length,
-		watchers: watchers.length,
+		watchers: shownWatchers.length,
 	};
 	const watcherActions = useMemo<WatcherActions>(
 		() => ({
@@ -848,16 +863,11 @@ export function Panel({
 						<span class="mx-auto block h-full w-px bg-transparent transition-colors group-hover/handle:bg-ledger-gold/60 group-focus-visible/handle:bg-ledger-gold" />
 					</div>
 					<header class="flex h-12 shrink-0 items-center gap-2.5 border-b border-ledger-line/60 bg-[linear-gradient(180deg,var(--color-ledger-header-from),var(--color-ledger-header-to))] px-3.5">
-						<Mark class="size-5 text-ledger-gold" />
-						<h1 class="font-display text-[17px] tracking-[0.04em] text-ledger-gold-bright">
+						<Mark class="size-5 shrink-0 text-ledger-gold" />
+						<h1 class="min-w-0 truncate font-display text-[17px] tracking-[0.04em] text-ledger-gold-bright">
 							{t.app.name}
 						</h1>
-						<span
-							class={`ml-auto size-2 rounded-full ${SYNC_DOT[sync.state]}`}
-							title={syncStatusText(sync, clockNow, t)}
-						>
-							<span class="sr-only">{syncStatusText(sync, clockNow, t)}</span>
-						</span>
+						<GameSwitch class="ml-auto" game={game} onChange={setPicked} />
 						<button
 							type="button"
 							class="grid size-7 place-items-center rounded text-ledger-muted transition-colors hover:bg-ledger-raised hover:text-ledger-gold focus-visible:outline-2 focus-visible:outline-ledger-gold"
@@ -873,6 +883,11 @@ export function Panel({
 					<WriteFailureNotice
 						failure={writes.failure}
 						onDismiss={writes.dismiss}
+					/>
+					<SyncNotice
+						status={sync}
+						now={clockNow}
+						onOpenSettings={onOpenSettings}
 					/>
 					<CurrentSearch search={search} saved={saved} onSave={saveCurrent} />
 
@@ -942,7 +957,7 @@ export function Panel({
 							)}
 							{tab === "watchers" && (
 								<WatcherList
-									watchers={watchers}
+									watchers={shownWatchers}
 									hasAccess={hasTradeAccess}
 									now={clockNow}
 									actions={watcherActions}

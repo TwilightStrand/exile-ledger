@@ -77,6 +77,7 @@ export const ru: Messages = {
 		resizeValue: (percent: number) => `${percent}% ширины окна`,
 		resizeValuePx: (px: number) => `${px} px`,
 		collapse: "Свернуть Exile Ledger",
+		gameSwitch: "Игра",
 		expand: "Развернуть Exile Ledger",
 		expandTab: "Ledger",
 		sections: "Разделы панели",
