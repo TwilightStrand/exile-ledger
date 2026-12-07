@@ -32,6 +32,14 @@ const CALLS: Record<string, (t: Messages) => string> = {
 		t.currentSearch.searchFractured("Garb"),
 	"currentSearch.searchNotFractured": (t) =>
 		t.currentSearch.searchNotFractured("Garb"),
+	"bookmarks.priceTrend": (t) =>
+		t.bookmarks.priceTrend(
+			"74.1 c",
+			"8 chaos",
+			"0.088 div",
+			"10 chaos",
+			"Dawn",
+		),
 	"history.saveAs": (t) => t.history.saveAs("Garb"),
 	"pins.unpin": (t) => t.pins.unpin("Garb"),
 	"trade.listedAt": (t) => t.trade.listedAt(Date.UTC(2026, 10, 24, 12)),

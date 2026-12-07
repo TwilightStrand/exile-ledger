@@ -155,6 +155,15 @@ export const zh: Messages = {
 			].filter(Boolean);
 			return `删除“${name}”${inside.length ? `及其中的${inside.join("和")}` : ""}？`;
 		},
+		/** A bookmark's price line: the latest cheapest listing and its range so far. */
+		priceTrend: (
+			latest: string,
+			previous: string | null,
+			low: string,
+			high: string,
+			since: string,
+		) =>
+			`最低价 ${latest}${previous ? `（之前 ${previous}）` : ""}；自 ${since} 起最低 ${low}，最高 ${high}`,
 	},
 	history: {
 		emptyTitle: "还没有历史记录",

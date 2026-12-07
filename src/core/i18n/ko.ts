@@ -159,6 +159,15 @@ export const ko: Messages = {
 			].filter(Boolean);
 			return `‘${name}’${inside.length ? ` 및 그 안의 ${inside.join(", ")}` : ""}을(를) 삭제할까요?`;
 		},
+		/** A bookmark's price line: the latest cheapest listing and its range so far. */
+		priceTrend: (
+			latest: string,
+			previous: string | null,
+			low: string,
+			high: string,
+			since: string,
+		) =>
+			`최저가 ${latest}${previous ? ` (이전 ${previous})` : ""}; ${since} 이후 최저 ${low}, 최고 ${high}`,
 	},
 	history: {
 		emptyTitle: "아직 기록이 없습니다",

@@ -24,6 +24,7 @@ import {
 import { searchWatcherHref } from "../core/openUrl";
 import { type PinnedItem, unpin } from "../core/pins";
 import { applyPlace } from "../core/placement";
+import type { PriceHistory } from "../core/priceHistory";
 import { queryFits } from "../core/query";
 import { modText, type StatLabelsByGame } from "../core/searchNames";
 import {
@@ -397,6 +398,8 @@ export interface PanelProps {
 	navigate?: (href: string) => void;
 	/** The site's stat texts, for naming searches by their mods. */
 	statLabels?: Source<StatLabelsByGame>;
+	/** Cheapest listing per bookmark over past visits; recorded by the content script. */
+	priceHistory?: Source<PriceHistory>;
 	/** Searches the page ran; recorded by the content script, read here. */
 	history?: Source<HistoryEntry[]>;
 	/** Clipboard write; injectable because tests and previews have no clipboard. */
@@ -419,6 +422,7 @@ export function Panel({
 	page,
 	history: historySource,
 	statLabels: statLabelsSource,
+	priceHistory: priceHistorySource,
 	syncStatus: syncStatusSource,
 	pins: pinsSource,
 	watchers: watchersSource,
@@ -476,6 +480,11 @@ export function Panel({
 	const [ownHistory] = useState(() => createMemorySource<HistoryEntry[]>([]));
 	const historyStore = historySource ?? ownHistory;
 	const historyEntries = useSource(historyStore, (): HistoryEntry[] => []);
+	const [ownPrices] = useState(() => createMemorySource<PriceHistory>({}));
+	const prices = useSource(
+		priceHistorySource ?? ownPrices,
+		(): PriceHistory => ({}),
+	);
 	const [ownLabels] = useState(() => createMemorySource<StatLabelsByGame>({}));
 	const allLabels = useSource(
 		statLabelsSource ?? ownLabels,
@@ -531,8 +540,9 @@ export function Panel({
 		[ui.leagues.poe1, ui.leagues.poe2],
 	);
 	const bookmarks = useMemo(
-		() => (game ? libraryView(library, game, currentPage, leagues) : []),
-		[library, game, currentPage, leagues],
+		() =>
+			game ? libraryView(library, game, currentPage, leagues, prices) : [],
+		[library, game, currentPage, leagues, prices],
 	);
 	const archived = useMemo(
 		() => (game ? archivedView(library, game) : []),

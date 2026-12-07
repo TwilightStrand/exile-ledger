@@ -1,4 +1,5 @@
 /// <reference types="vite/client" />
+import type { PriceHistory } from "../src/core/priceHistory";
 import type { StatLabelsByGame } from "../src/core/searchNames";
 import "./preview.css";
 import { type ComponentChildren, render } from "preact";
@@ -19,7 +20,7 @@ import { themeStyle } from "../src/ui/theme";
 import fetchResponse from "../tests/fixtures/trade/poe2-fetch-response.json";
 import searchRequest from "../tests/fixtures/trade/poe2-search-request.json";
 import searchResponse from "../tests/fixtures/trade/poe2-search-response.json";
-import { MOCK_HISTORY, MOCK_LIBRARY, MOCK_NOW } from "./mocks";
+import { MOCK_HISTORY, MOCK_LIBRARY, MOCK_NOW, MOCK_PRICES } from "./mocks";
 import panelCss from "./preview.css?inline";
 
 // URL parameters pick the starting state, so each state is one link away:
@@ -74,6 +75,9 @@ const EMPOWER_SEARCH = {
 };
 
 const grantAccess = async () => true;
+
+const PREVIEW_PRICES = createMemorySource<PriceHistory>(MOCK_PRICES);
+const NO_PRICES = createMemorySource<PriceHistory>({});
 
 // A slice of the site's stat list, enough to name the sample search and offer
 // its fractured toggle.
@@ -290,6 +294,7 @@ function Preview() {
 					page={page}
 					history={history}
 					statLabels={PREVIEW_LABELS}
+					priceHistory={withData ? PREVIEW_PRICES : NO_PRICES}
 					syncStatus={syncStatus}
 					initiallyOpen={params.get("open") !== "0"}
 					initialTab={startTab}

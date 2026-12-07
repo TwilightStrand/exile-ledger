@@ -1,5 +1,6 @@
 import type { HistoryEntry } from "../src/core/history";
 import type { Bookmark, Folder, Library } from "../src/core/model";
+import { type PriceHistory, searchKey } from "../src/core/priceHistory";
 
 function folder(
 	id: string,
@@ -103,3 +104,24 @@ export const MOCK_HISTORY: HistoryEntry[] = [
 	entry("h4", "Mageblood Heavy Belt", "poe1", "Mercenaries", 5 * 60, 31),
 	entry("h5", "Headhunter Leather Belt", "poe1", "Standard", 9 * 24 * 60, 7),
 ];
+
+const DAY = 24 * 60 * 60 * 1000;
+
+/** Cheapest listings over past visits, in exalted with 120 ex to a divine. */
+function mockPrices(name: string, values: number[], days: number) {
+	const key = searchKey({ query: { term: name } });
+	return values.map((value, i) => ({
+		at: NOW - (values.length - i) * days * DAY,
+		value,
+		divine: 120,
+		realm: "poe2",
+		league: "Standard",
+		key,
+	}));
+}
+
+export const MOCK_PRICES: PriceHistory = {
+	b2: mockPrices("Body Armour: 200+ life, res", [90, 84, 86, 72, 65, 68], 1),
+	b4: mockPrices("Time-Lost Diamond", [180, 200, 230, 260], 2),
+	b3: mockPrices("Ring: life, attack speed", [14], 1),
+};

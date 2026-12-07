@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Bookmark } from "../../src/core/model";
-import { bookmarkHref } from "../../src/core/openUrl";
+import { bookmarkHref, bookmarkMarket } from "../../src/core/openUrl";
 import { parseTradeUrl } from "../../src/core/tradeUrl";
 
 const query = { query: { type: "Hatungo Garb" } };
@@ -125,5 +125,26 @@ describe("bookmarkHref across games", () => {
 			),
 		);
 		expect(url.pathname).toBe("/trade2/search/poe2/Dawn/abc");
+	});
+});
+
+describe("bookmarkMarket", () => {
+	it("is the page's realm and league for a bookmark with a query", () => {
+		expect(
+			bookmarkMarket(
+				bookmark,
+				page("https://www.pathofexile.com/trade2/search/xbox/Dawn"),
+			),
+		).toEqual({ realm: "xbox", league: "Dawn" });
+	});
+
+	it("keeps the saved league for a search id without a query", () => {
+		const { query: _, ...noQuery } = bookmark;
+		expect(
+			bookmarkMarket(
+				noQuery,
+				page("https://www.pathofexile.com/trade2/search/poe2/Dawn"),
+			),
+		).toEqual({ realm: "poe2", league: "Standard" });
 	});
 });

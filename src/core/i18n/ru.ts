@@ -178,6 +178,15 @@ export const ru: Messages = {
 			].filter(Boolean);
 			return `Удалить «${name}»${inside.length ? ` вместе с содержимым: ${inside.join(" и ")}` : ""}?`;
 		},
+		/** A bookmark's price line: the latest cheapest listing and its range so far. */
+		priceTrend: (
+			latest: string,
+			previous: string | null,
+			low: string,
+			high: string,
+			since: string,
+		) =>
+			`Дешевле всего ${latest}${previous ? `, было ${previous}` : ""}; минимум ${low}, максимум ${high} с ${since}`,
 	},
 	history: {
 		emptyTitle: "Истории пока нет",

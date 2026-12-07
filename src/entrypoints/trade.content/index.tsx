@@ -10,6 +10,7 @@ import { nameHistoryEntry, recordSearch } from "../../core/history";
 import { messagesFor, resolveLocale } from "../../core/i18n";
 import { PRICING_ACCESS_KEY } from "../../core/messages";
 import { type PinnedItem, togglePin } from "../../core/pins";
+import { recordPrice } from "../../core/priceHistory";
 import {
 	hasStatFilters,
 	knowsEveryMod,
@@ -27,6 +28,7 @@ import {
 } from "../../core/watchers";
 import { browserHistory } from "../../storage/historyStore";
 import { browserLibrary } from "../../storage/libraryStore";
+import { browserPriceHistory } from "../../storage/priceHistoryStore";
 import { browserSettings } from "../../storage/settingsStore";
 import { browserSyncStatus } from "../../storage/syncPorts";
 import { browserUiState } from "../../storage/uiStateStore";
@@ -48,6 +50,7 @@ import { installHotkeys, TRADE_ACTIONS } from "../../trade/hotkeys";
 import { jumpToResult, syncPinButtons } from "../../trade/pinButtons";
 import { createRatesClient } from "../../trade/ratesClient";
 import { historyEntryFrom } from "../../trade/recordHistory";
+import { priceRecordFor, priceRecordKey } from "../../trade/recordPrice";
 import { applyReserve, createReserver } from "../../trade/reserve";
 import { annotateResults } from "../../trade/resultHelpers";
 import { createStatLabelLoader } from "../../trade/statLabels";
@@ -235,10 +238,41 @@ export default defineContentScript({
 		};
 		window.addEventListener("popstate", onPopState);
 		ctx.onInvalidated(() => window.removeEventListener("popstate", onPopState));
+		// Once per search and page: the first price-sorted listing of a
+		// bookmarked search, kept for the bookmark's price line.
+		const priced = new Set<string>();
+		const recordCheapest = () => {
+			// Hashing every bookmark's query on each results pass adds up on a
+			// large library, so a search already recorded stops here.
+			const recordKey = priceRecordKey(feed.get());
+			if (recordKey === null || priced.has(recordKey)) return;
+			const record = priceRecordFor(
+				feed.get(),
+				library.bookmarks,
+				parseTradeUrl(new URL(location.href))?.location.live ?? false,
+				(game, league) =>
+					prefs.equivalentPricing ? rates.get(game, league) : null,
+				Date.now(),
+			);
+			// Without a point yet (rates on the way, first listing not fetched)
+			// the next results pass tries again.
+			if (!record) return;
+			priced.add(record.key);
+			const keep = new Set(library.bookmarks.map((b) => b.id));
+			browserPriceHistory
+				.update((history) =>
+					record.bookmarkIds.reduce(
+						(next, id) => recordPrice(next, id, record.point, keep),
+						history,
+					),
+				)
+				.catch(() => {});
+		};
 		const enhance = (rows: HTMLElement[]) => {
 			const capture = feed.get();
 			const search = capture.search;
 			updateTitle();
+			recordCheapest();
 			highlightMods(rows, capture, prefs.highlightMods);
 			annotateResults(rows, capture, prefs, t);
 			syncWatchButtons(rows, watched, toggleWatch, t);
@@ -320,6 +354,7 @@ export default defineContentScript({
 							library={browserLibrary}
 							uiState={browserUiState}
 							history={browserHistory}
+							priceHistory={browserPriceHistory}
 							statLabels={statLabels.source}
 							syncStatus={browserSyncStatus}
 							pins={pins}

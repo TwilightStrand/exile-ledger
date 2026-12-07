@@ -167,6 +167,15 @@ export const de: Messages = {
 			].filter(Boolean);
 			return `„${name}“${inside.length ? ` und ${inside.length > 1 ? "die enthaltenen" : "das enthaltene"} ${inside.join(" und ")}` : ""} löschen?`;
 		},
+		/** A bookmark's price line: the latest cheapest listing and its range so far. */
+		priceTrend: (
+			latest: string,
+			previous: string | null,
+			low: string,
+			high: string,
+			since: string,
+		) =>
+			`Günstigstes Angebot ${latest}${previous ? `, vorher ${previous}` : ""}; Tief ${low}, Hoch ${high} seit ${since}`,
 	},
 	history: {
 		emptyTitle: "Noch kein Verlauf",

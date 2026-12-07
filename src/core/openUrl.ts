@@ -6,38 +6,61 @@ import {
 	type TradeLocation,
 } from "./tradeUrl";
 
-/**
- * Where a bookmark opens from the given page. The stored query goes through
- * `?q=` in the page's league, so bookmarks outlive a league change. Search IDs
- * only work in the league they were made in, so they are used for live
- * searches still in that league and for imports that have no query.
- */
 /** The parts of a bookmark or history entry needed to open it. */
 export type OpenableSearch = Pick<
 	Bookmark,
 	"game" | "league" | "query" | "searchId" | "live" | "tradeType"
 >;
 
+function openTarget(
+	bookmark: OpenableSearch,
+	page: ParsedTradeUrl,
+	leagues: Partial<Record<Game, string | undefined>>,
+): TradeLocation {
+	const { location } = page;
+	// Another game's bookmark opens in the league last open for that game, so
+	// an ended league in the bookmark does not win over a current one.
+	const sameGame = location.game === bookmark.game;
+	return {
+		game: bookmark.game,
+		type: bookmark.tradeType ?? "search",
+		realm: sameGame ? location.realm : bookmark.game === "poe2" ? "poe2" : null,
+		league: sameGame
+			? location.league
+			: (leagues[bookmark.game] ?? bookmark.league),
+		searchId: bookmark.searchId ?? null,
+		live: bookmark.live,
+	};
+}
+
+/** The realm and league a bookmark's search runs in when opened from the page. */
+export function bookmarkMarket(
+	bookmark: OpenableSearch,
+	page: ParsedTradeUrl,
+	leagues: Partial<Record<Game, string | undefined>> = {},
+): { realm: string | null; league: string } {
+	const { realm, league } = openTarget(bookmark, page, leagues);
+	// Mirrors bookmarkHref: only a search id without a query keeps its own league.
+	const ownLeague =
+		!bookmark.query &&
+		!(bookmark.live && bookmark.searchId && league === bookmark.league);
+	return { realm, league: ownLeague ? bookmark.league || league : league };
+}
+
+/**
+ * Where a bookmark opens from the given page. The stored query goes through
+ * `?q=` in the page's league, so bookmarks outlive a league change. Search IDs
+ * only work in the league they were made in, so they are used for live
+ * searches still in that league and for imports that have no query.
+ */
 export function bookmarkHref(
 	bookmark: OpenableSearch,
 	page: ParsedTradeUrl,
 	leagues: Partial<Record<Game, string | undefined>> = {},
 ): string {
-	const { origin, location } = page;
-	// Another game's bookmark opens in the league last open for that game, so
-	// an ended league in the bookmark does not win over a current one.
-	const sameGame = location.game === bookmark.game;
-	const league = sameGame
-		? location.league
-		: (leagues[bookmark.game] ?? bookmark.league);
-	const target: TradeLocation = {
-		game: bookmark.game,
-		type: bookmark.tradeType ?? "search",
-		realm: sameGame ? location.realm : bookmark.game === "poe2" ? "poe2" : null,
-		league,
-		searchId: bookmark.searchId ?? null,
-		live: bookmark.live,
-	};
+	const { origin } = page;
+	const target = openTarget(bookmark, page, leagues);
+	const { league } = target;
 
 	const sameLeague = league === bookmark.league;
 	if (bookmark.live && bookmark.searchId && sameLeague) {
