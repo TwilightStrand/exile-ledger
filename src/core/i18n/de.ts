@@ -466,6 +466,9 @@ export const de: Messages = {
 			backForward: "Zurück und Vor zwischen Suchen",
 			backForwardHint:
 				"Die Zurück-Schaltfläche des Browsers führt zu deiner vorherigen Suche, statt die Seite zu verlassen.",
+			smallLogo: "Kleineres Seitenlogo",
+			smallLogoHint:
+				"Zeigt das Logo der Handelsseite etwa halb so groß, damit das Suchformular weiter oben beginnt.",
 		},
 		watchers: {
 			title: "Beobachter",

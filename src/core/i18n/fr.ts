@@ -468,6 +468,9 @@ export const fr: Messages = {
 			backForward: "Précédent et Suivant entre les recherches",
 			backForwardHint:
 				"Le bouton Précédent du navigateur revient à votre recherche précédente au lieu de quitter le site.",
+			smallLogo: "Logo du site réduit",
+			smallLogoHint:
+				"Affiche le logo du site d'échange à environ la moitié de sa taille, pour que le formulaire de recherche commence plus haut.",
 		},
 		watchers: {
 			title: "Suivis",

@@ -12,6 +12,11 @@ import { type RowScope, resultRows } from "./resultRows";
 import { SELECTORS } from "./selectors";
 
 export const HIGHLIGHT_ATTR = "data-exile-ledger-match";
+const SMALL_LOGO_ATTR = "data-exile-ledger-small-logo";
+// The site caps the logo link at 256px wide and the image keeps its aspect
+// ratio, so the header is as tall as the logo; 118px is a bit under half,
+// which keeps the logo clear of the status bar down to about 860px wide.
+const SMALL_LOGO_WIDTH = "118px";
 const STYLE_ID = "exile-ledger-page-styles";
 const THEME_STYLE_ID = "exile-ledger-page-theme";
 const ACCENT = "--exile-ledger-accent";
@@ -46,12 +51,19 @@ export function installPageStyles(doc: Document): void {
 		`[${TOOLS_ATTR}] { display: flex; gap: 8px; align-items: center; font-size: 11px; margin: 2px 0; }`,
 		`[${TOOLS_ATTR}] button { background: none; border: 1px solid ${tint(45)}; border-radius: 3px; color: var(${ACCENT}); padding: 0 6px; cursor: pointer; font: inherit; }`,
 		`[${TOOLS_ATTR}] a { color: var(${ACCENT}); }`,
+		`html[${SMALL_LOGO_ATTR}] ${SELECTORS.logoLink} { max-width: ${SMALL_LOGO_WIDTH}; }`,
 		`[${PINNED_ROW_ATTR}] { box-shadow: inset 3px 0 0 var(${ACCENT}); }`,
 		`@keyframes exile-ledger-flash { 0%, 40% { background: ${tint(25)}; } }`,
 		`[${FLASH_ATTR}] { animation: exile-ledger-flash 1.5s ease-out; }`,
 		`@media (prefers-reduced-motion: reduce) { [${FLASH_ATTR}] { animation: none; outline: 2px solid var(${ACCENT}); } }`,
 	].join("\n");
 	doc.head.append(style);
+}
+
+/** Shrinks the site's own logo, or gives it back its size. */
+export function setSmallLogo(doc: Document, on: boolean): void {
+	if (on) doc.documentElement.setAttribute(SMALL_LOGO_ATTR, "");
+	else doc.documentElement.removeAttribute(SMALL_LOGO_ATTR);
 }
 
 /**

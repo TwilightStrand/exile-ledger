@@ -685,6 +685,13 @@ export function SettingsPage({
 							onChange={(backForward) => settings.save({ backForward })}
 						/>
 					</Field>
+					<Field label={s.trade.smallLogo} hint={s.trade.smallLogoHint}>
+						<Toggle
+							label={s.trade.smallLogo}
+							checked={prefs.smallLogo}
+							onChange={(smallLogo) => settings.save({ smallLogo })}
+						/>
+					</Field>
 				</Section>
 
 				<Section title={s.watchers.title} description={s.watchers.description}>

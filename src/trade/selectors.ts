@@ -9,6 +9,7 @@ export const SELECTORS = {
 	modLine:
 		".enchantMod, .implicitMod, .fracturedMod, .explicitMod, .craftedMod, .runeMod, .pseudoMod",
 	price: '.price, [data-field="price"]',
+	logoLink: ".wrapper > .logo > a",
 	actions: ".details .btns",
 	details: ".details",
 	buttons: ".btns",

@@ -448,6 +448,9 @@ export const ko: Messages = {
 			backForward: "검색 사이 뒤로 및 앞으로",
 			backForwardHint:
 				"브라우저의 뒤로 버튼이 사이트를 떠나지 않고 이전 검색으로 돌아갑니다.",
+			smallLogo: "사이트 로고 작게",
+			smallLogoHint:
+				"거래 사이트 로고를 절반 정도 크기로 표시해 검색 양식이 페이지 더 위쪽에서 시작합니다.",
 		},
 		watchers: {
 			title: "감시",
