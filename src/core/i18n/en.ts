@@ -254,6 +254,10 @@ export const en = {
 		copyItem: "Copy item",
 		copyItemTitle:
 			"Copies the item as in-game text, for Path of Building or the trade site's paste search",
+		refreshListing: "Refresh",
+		refreshListingTitle: "Reloads this listing from the trade site",
+		filterByStats: "Filter by stats",
+		filterByStatsTitle: "Searches for items with this item's stats",
 		copied: "Copied",
 		copyFailed: "Copy failed",
 		wiki: "Wiki",
@@ -444,7 +448,7 @@ export const en = {
 				"Shows how many prefixes and suffixes each item has, from the mod tiers the site sends.",
 			itemTools: "Copy item and item links",
 			itemToolsHint:
-				"Links the item on the wiki and PoEDB, next to the site's own buttons when you hover the item. PoE1 items also get Craft of Exile for their base, and timeless jewels a link to their seed. Where the site has no copy button, adds one that copies the item as in-game text.",
+				"Links the item on the wiki and PoEDB, next to the site's own buttons when you hover the item. PoE1 items also get Craft of Exile for their base, and timeless jewels a link to their seed. Where the site has no copy button, adds one that copies the item as in-game text. The site's refresh, copy and filter buttons get text labels in the same row.",
 			socketWarning: "Socket warning (PoE1)",
 			socketWarningHint:
 				"Notes items whose item level keeps them below the base's socket count, so a 6-socket base that can never have 6.",

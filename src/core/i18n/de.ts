@@ -255,6 +255,11 @@ export const de: Messages = {
 		copyItem: "Gegenstand kopieren",
 		copyItemTitle:
 			"Kopiert den Gegenstand als Spieltext, für Path of Building oder die Einfügesuche der Handelsseite",
+		refreshListing: "Aktualisieren",
+		refreshListingTitle: "Lädt dieses Angebot neu von der Handelsseite",
+		filterByStats: "Nach Werten filtern",
+		filterByStatsTitle:
+			"Sucht nach Gegenständen mit den Werten dieses Gegenstands",
 		copied: "Kopiert",
 		copyFailed: "Kopieren fehlgeschlagen",
 		wiki: "Wiki",
@@ -445,7 +450,7 @@ export const de: Messages = {
 				"Zeigt, wie viele Präfixe und Suffixe jeder Gegenstand hat, anhand der Modifikatorstufen, die die Seite sendet.",
 			itemTools: "Gegenstand kopieren und Gegenstandslinks",
 			itemToolsHint:
-				"Verlinkt den Gegenstand im Wiki und auf PoEDB, neben den Schaltflächen der Seite, wenn du über den Gegenstand fährst. PoE1-Gegenstände erhalten zusätzlich Craft of Exile für ihre Basis, zeitlose Juwelen einen Link zu ihrem Seed. Wo die Seite keine Kopierschaltfläche hat, kommt eine hinzu, die den Gegenstand als Spieltext kopiert.",
+				"Verlinkt den Gegenstand im Wiki und auf PoEDB, neben den Schaltflächen der Seite, wenn du über den Gegenstand fährst. PoE1-Gegenstände erhalten zusätzlich Craft of Exile für ihre Basis, zeitlose Juwelen einen Link zu ihrem Seed. Wo die Seite keine Kopierschaltfläche hat, kommt eine hinzu, die den Gegenstand als Spieltext kopiert. Die Schaltflächen der Seite zum Aktualisieren, Kopieren und Filtern erhalten Beschriftungen in derselben Zeile.",
 			socketWarning: "Sockelwarnung (PoE1)",
 			socketWarningHint:
 				"Weist auf Gegenstände hin, deren Gegenstandsstufe sie unter der Sockelzahl der Basis hält, etwa eine Basis mit 6 Sockeln, die nie 6 haben kann.",

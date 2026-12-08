@@ -11,6 +11,8 @@ import {
 	AFFIXES_ATTR,
 	LINKS_ATTR,
 	LISTED_ATTR,
+	SITE_BUTTON_ATTR,
+	SITE_BUTTONS,
 	SOCKETS_ATTR,
 	TOOLS_ATTR,
 } from "./resultHelpers";
@@ -64,22 +66,36 @@ export function installPageStyles(doc: Document): void {
 		`[${TOOLS_ATTR}] button { background: none; border: 1px solid ${tint(45)}; border-radius: 3px; color: var(${ACCENT}); padding: 0 6px; cursor: pointer; font: inherit; }`,
 		`[${TOOLS_ATTR}] a { color: var(${ACCENT}); }`,
 		`html[${SMALL_LOGO_ATTR}] ${SELECTORS.logoLink} { max-width: ${SMALL_LOGO_WIDTH}; }`,
-		// On the bottom line of the site's own hover buttons (copy at 8px, filter
-		// at 46px, both 30px, placed against the row), and shown the same way.
-		// Opacity rather than display keeps the links in the tab order, and
-		// focus shows them. Wrapping goes upward, within the item column's 25%.
-		`[${LINKS_ATTR}] { position: absolute; left: 84px; bottom: 8px; max-width: calc(25% - 92px); min-height: 30px; z-index: 1; display: flex; flex-wrap: wrap-reverse; align-items: center; gap: 4px; opacity: 0; transition: opacity 0.15s; }`,
+		// Labelled stand-ins for the site's own hover buttons, then the item
+		// links, in one row on the item column's bottom edge (placed against the
+		// row) and shown on hover like the site's. Opacity rather than display
+		// keeps them in the tab order, and focus shows them. Wrapping goes
+		// upward, within the item column's 25%.
+		`[${LINKS_ATTR}] { position: absolute; left: 8px; bottom: 8px; max-width: calc(25% - 16px); min-height: 30px; z-index: 1; display: flex; flex-wrap: wrap-reverse; align-items: center; gap: 4px; opacity: 0; transition: opacity 0.15s; }`,
 		`${SELECTORS.resultRow}:hover [${LINKS_ATTR}], [${LINKS_ATTR}]:focus-within { opacity: 1; }`,
+		// The site's icon gives way to its stand-in, only where the row is laid
+		// out as above.
+		...SITE_BUTTONS.map(
+			({ kind, className }) =>
+				`@media (min-width: 768px) { #trade .results:not(.compact.two) ${SELECTORS.itemColumn}:has(> [${LINKS_ATTR}] > [${SITE_BUTTON_ATTR}="${kind}"]) > button.${className} { display: none !important; } }`,
+		),
+		// The site hides its copy button for items it cannot copy, and may do
+		// so after the row is drawn.
+		`${SELECTORS.itemColumn}:has(> button.copy.hidden) > [${LINKS_ATTR}] > [${SITE_BUTTON_ATTR}="copy"] { display: none; }`,
+		// The site spins its refresh icon while the listing reloads; the icon
+		// is hidden, so its label shows the same state.
+		`${SELECTORS.itemColumn}:has(> button.refresh.refreshing) > [${LINKS_ATTR}] > [${SITE_BUTTON_ATTR}="refresh"] { cursor: progress; animation: exile-ledger-pulse 1s ease-in-out infinite alternate; }`,
+		"@keyframes exile-ledger-pulse { to { opacity: 0.4; } }",
+		`@media (prefers-reduced-motion: reduce) { [${SITE_BUTTON_ATTR}="refresh"] { animation: none !important; } }`,
 		// Below the site's 768px breakpoint the columns stack and the row's
 		// bottom line is Travel to Hideout; in the two-column compact layout
-		// each row is half the window, leaving no room beside the buttons.
-		// Either way the links go back into the flow, under the item icon.
-		`@media (max-width: 767px) { [${LINKS_ATTR}] { ${IN_FLOW} } }`,
+		// each row is half the window. Either way the links go back into the
+		// flow, under the item icon, and the site keeps its own icons.
+		`@media (max-width: 767px) { [${LINKS_ATTR}] { ${IN_FLOW} } [${SITE_BUTTON_ATTR}] { display: none; } }`,
 		`#trade .results.compact.two [${LINKS_ATTR}] { ${IN_FLOW} }`,
-		// The site moves its filter button into a hidden copy button's place.
-		`@media (min-width: 768px) { ${SELECTORS.itemColumn} > button.copy.hidden ~ [${LINKS_ATTR}] { left: 46px; max-width: calc(25% - 54px); } }`,
-		`[${LINKS_ATTR}] a { font-size: 11px; line-height: 1.6; padding: 0 6px; border: 1px solid ${tint(45)}; border-radius: 3px; background: rgba(0, 0, 0, 0.75); color: var(${ACCENT}); text-decoration: none; white-space: nowrap; }`,
-		`[${LINKS_ATTR}] a:hover, [${LINKS_ATTR}] a:focus-visible { background: ${tint(25)}; }`,
+		`#trade .results.compact.two [${SITE_BUTTON_ATTR}] { display: none; }`,
+		`[${LINKS_ATTR}] > a, [${LINKS_ATTR}] > button { font: inherit; font-size: 11px; line-height: 1.6; padding: 0 6px; border: 1px solid ${tint(45)}; border-radius: 3px; background: rgba(0, 0, 0, 0.75); color: var(${ACCENT}); text-decoration: none; white-space: nowrap; cursor: pointer; }`,
+		`[${LINKS_ATTR}] > a:hover, [${LINKS_ATTR}] > a:focus-visible, [${LINKS_ATTR}] > button:hover, [${LINKS_ATTR}] > button:focus-visible { background: ${tint(25)}; }`,
 		`[${PINNED_ROW_ATTR}] { box-shadow: inset 3px 0 0 var(${ACCENT}); }`,
 		`@keyframes exile-ledger-flash { 0%, 40% { background: ${tint(25)}; } }`,
 		`[${FLASH_ATTR}] { animation: exile-ledger-flash 1.5s ease-out; }`,

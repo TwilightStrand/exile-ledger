@@ -12,6 +12,7 @@ import {
 	annotateResults,
 	LINKS_ATTR,
 	LISTED_ATTR,
+	SITE_BUTTON_ATTR,
 	SOCKETS_ATTR,
 	TOOLS_ATTR,
 } from "../../src/trade/resultHelpers";
@@ -305,6 +306,74 @@ describe("item tools on the live row", () => {
 		annotateResults(document, poe1Capture(), { ...OFF, itemTools: true });
 		const first = document.querySelector(`[${LINKS_ATTR}] a`);
 		expect(first?.getAttribute("title")).toContain(other.baseType);
+	});
+
+	it("labels the site's own buttons, ahead of the links", () => {
+		liveRow();
+		annotateResults(document, poe1Capture(), { ...OFF, itemTools: true });
+		const row = document.querySelector(`[${LINKS_ATTR}]`);
+		expect(
+			[...(row?.children ?? [])].map((el) => [
+				el.getAttribute(SITE_BUTTON_ATTR),
+				el.textContent,
+			]),
+		).toEqual([
+			["refresh", "Refresh"],
+			["copy", "Copy item"],
+			["filter", "Filter by stats"],
+			[null, "Wiki"],
+			[null, "PoEDB"],
+			[null, "Craft of Exile"],
+		]);
+	});
+
+	it("clicks the site's own button", () => {
+		liveRow();
+		annotateResults(document, poe1Capture(), { ...OFF, itemTools: true });
+		const clicked: string[] = [];
+		for (const button of document.querySelectorAll(".left > button"))
+			button.addEventListener("click", () => clicked.push(button.className));
+		for (const kind of ["refresh", "copy", "filter"])
+			document
+				.querySelector<HTMLElement>(`[${SITE_BUTTON_ATTR}="${kind}"]`)
+				?.click();
+		expect(clicked).toEqual(["refresh", "copy", "searchBy"]);
+	});
+
+	it("labels only the site's buttons that are there", () => {
+		liveRow();
+		document.querySelector(".left > button.refresh")?.remove();
+		annotateResults(document, poe1Capture(), { ...OFF, itemTools: true });
+		expect(
+			[...document.querySelectorAll(`[${SITE_BUTTON_ATTR}]`)].map((el) =>
+				el.getAttribute(SITE_BUTTON_ATTR),
+			),
+		).toEqual(["copy", "filter"]);
+	});
+
+	it("does not click a copy button the site has hidden since", () => {
+		liveRow();
+		annotateResults(document, poe1Capture(), { ...OFF, itemTools: true });
+		const site = document.querySelector(".left > button.copy");
+		let clicks = 0;
+		site?.addEventListener("click", () => clicks++);
+		site?.classList.add("hidden");
+		document
+			.querySelector<HTMLElement>(`[${SITE_BUTTON_ATTR}="copy"]`)
+			?.click();
+		expect(clicks).toBe(0);
+	});
+
+	it("labels the site's buttons on a row with no captured item", () => {
+		liveRow();
+		annotateResults(
+			document,
+			{ ...poe1Capture(), results: new Map() },
+			{ ...OFF, itemTools: true },
+		);
+		const row = document.querySelector(`[${LINKS_ATTR}]`);
+		expect(row?.querySelectorAll(`[${SITE_BUTTON_ATTR}]`)).toHaveLength(3);
+		expect(row?.querySelector("a")).toBeNull();
 	});
 
 	it("removes the links when switched off", () => {

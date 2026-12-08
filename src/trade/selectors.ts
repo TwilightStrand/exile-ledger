@@ -18,8 +18,12 @@ export const SELECTORS = {
 	// On the item card; clicking these searchable fields adds a filter, so
 	// marks go beside them, never inside.
 	itemLevel: '[data-field="ilvl"]',
-	// A hidden copy button is the site's own "not for this item".
+	// The site's icon buttons, shown on hover. A hidden copy button is the
+	// site's own "not for this item".
+	siteRefresh: ".left > button.refresh",
 	siteCopy: ".left > button.copy:not(.hidden)",
+	siteCopyAny: ".left > button.copy",
+	siteFilter: ".left > button.searchBy",
 	logoLink: ".wrapper > .logo > a",
 	actions: ".details .btns",
 	details: ".details",
