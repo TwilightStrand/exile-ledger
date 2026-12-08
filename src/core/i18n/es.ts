@@ -483,6 +483,9 @@ export const es: Messages = {
 			backForward: "Atrás y Adelante entre búsquedas",
 			backForwardHint:
 				"El botón Atrás del navegador vuelve a tu búsqueda anterior en lugar de salir del sitio.",
+			smallLogo: "Logo del sitio más pequeño",
+			smallLogoHint:
+				"Muestra el logo del sitio de comercio a aproximadamente la mitad de su tamaño, para que el formulario de búsqueda empiece más arriba.",
 		},
 		watchers: {
 			title: "Vigilantes",

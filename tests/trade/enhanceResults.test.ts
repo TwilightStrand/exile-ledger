@@ -9,6 +9,7 @@ import {
 	highlightMods,
 	installPageStyles,
 	setPageTheme,
+	setSmallLogo,
 } from "../../src/trade/enhanceResults";
 import fetchResponse from "../fixtures/trade/poe2-fetch-response.json";
 import searchRequest from "../fixtures/trade/poe2-search-request.json";
@@ -97,5 +98,26 @@ describe("highlightMods", () => {
 		expect(document.querySelectorAll("#exile-ledger-page-styles")).toHaveLength(
 			1,
 		);
+	});
+
+	it("shrinks the site's logo only while the setting is on", () => {
+		document.body.innerHTML =
+			'<div class="wrapper"><div class="logo"><a href="/trade"><img alt=""></a></div></div>';
+		installPageStyles(document);
+		const link = document.querySelector<HTMLElement>(".logo a");
+		if (!link) throw new Error("fixture");
+		const rule = [...document.styleSheets]
+			.flatMap((sheet) => [...sheet.cssRules])
+			.find(
+				(r): r is CSSStyleRule =>
+					r instanceof CSSStyleRule && r.style.maxWidth === "118px",
+			);
+		if (!rule) throw new Error("no logo rule");
+		setSmallLogo(document, false);
+		expect(document.querySelector(rule.selectorText)).toBeNull();
+		setSmallLogo(document, true);
+		expect(document.querySelector(rule.selectorText)).toBe(link);
+		setSmallLogo(document, false);
+		expect(document.querySelector(rule.selectorText)).toBeNull();
 	});
 });

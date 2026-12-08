@@ -464,6 +464,9 @@ export const en = {
 			backForward: "Back and Forward between searches",
 			backForwardHint:
 				"The browser's Back button returns to your previous search instead of leaving the site.",
+			smallLogo: "Smaller site logo",
+			smallLogoHint:
+				"Shows the trade site's logo at about half size, so the search form starts higher on the page.",
 		},
 		watchers: {
 			title: "Watchers",

@@ -485,6 +485,9 @@ export const pl: Messages = {
 			backForward: "Wstecz i Dalej między wyszukiwaniami",
 			backForwardHint:
 				"Przycisk Wstecz w przeglądarce wraca do poprzedniego wyszukiwania zamiast opuszczać stronę.",
+			smallLogo: "Mniejsze logo strony",
+			smallLogoHint:
+				"Pokazuje logo strony handlu w około połowie rozmiaru, aby formularz wyszukiwania zaczynał się wyżej.",
 		},
 		watchers: {
 			title: "Obserwacje",

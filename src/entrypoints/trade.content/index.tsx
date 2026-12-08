@@ -42,6 +42,7 @@ import {
 	highlightMods,
 	installPageStyles,
 	setPageTheme,
+	setSmallLogo,
 } from "../../trade/enhanceResults";
 import { scheduleEnhance } from "../../trade/enhanceScheduler";
 import { annotatePrices } from "../../trade/equivalentPrices";
@@ -190,6 +191,7 @@ export default defineContentScript({
 				: "off";
 		};
 		setBackForwardFlag();
+		setSmallLogo(document, prefs.smallLogo);
 		ctx.onInvalidated(
 			installTildePrefix(document, (box) =>
 				box === "item" ? prefs.tildePrefix : prefs.tildePrefixFilters,
@@ -297,6 +299,7 @@ export default defineContentScript({
 				t = messagesOf(prefs);
 				loadLabels();
 				setBackForwardFlag();
+				setSmallLogo(document, prefs.smallLogo);
 				setPageTheme(document, prefs.theme);
 				updateTitle();
 				enhancer.all();

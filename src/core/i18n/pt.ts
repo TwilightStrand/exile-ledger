@@ -481,6 +481,9 @@ export const pt: Messages = {
 			backForward: "Voltar e Avançar entre buscas",
 			backForwardHint:
 				"O botão Voltar do navegador retorna à sua busca anterior em vez de sair do site.",
+			smallLogo: "Logo do site menor",
+			smallLogoHint:
+				"Mostra o logo do site de troca com cerca de metade do tamanho, para que o formulário de busca comece mais acima.",
 		},
 		watchers: {
 			title: "Monitores",

@@ -430,6 +430,8 @@ export const zh: Messages = {
 			fuzzyFiltersHint: "对选择属性筛选的输入框同样适用。",
 			backForward: "在搜索之间后退和前进",
 			backForwardHint: "浏览器的后退按钮会回到上一次搜索，而不是离开网站。",
+			smallLogo: "缩小网站标志",
+			smallLogoHint: "将交易网站的标志缩小到约一半，让搜索表单在页面上更靠上。",
 		},
 		watchers: {
 			title: "监视",
