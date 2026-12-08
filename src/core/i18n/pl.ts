@@ -269,6 +269,10 @@ export const pl: Messages = {
 		copyItem: "Kopiuj przedmiot",
 		copyItemTitle:
 			"Kopiuje przedmiot jako tekst z gry, do Path of Building lub wyszukiwania przez wklejenie na stronie handlu",
+		refreshListing: "Odśwież",
+		refreshListingTitle: "Wczytuje tę ofertę ponownie ze strony handlu",
+		filterByStats: "Filtruj po statystykach",
+		filterByStatsTitle: "Szuka przedmiotów ze statystykami tego przedmiotu",
 		copied: "Skopiowano",
 		copyFailed: "Nie udało się skopiować",
 		wiki: "Wiki",
@@ -465,7 +469,7 @@ export const pl: Messages = {
 				"Pokazuje, ile prefiksów i sufiksów ma każdy przedmiot, na podstawie poziomów modyfikatorów przesyłanych przez stronę.",
 			itemTools: "Kopiowanie przedmiotu i linki do przedmiotu",
 			itemToolsHint:
-				"Dodaje linki do przedmiotu na wiki i w PoEDB obok przycisków strony, widoczne po najechaniu na przedmiot. Przedmioty z PoE1 dostają też link do bazy w Craft of Exile, a ponadczasowe klejnoty link do swojego ziarna. Gdy strona nie ma przycisku kopiowania, dodaje przycisk kopiujący przedmiot jako tekst z gry.",
+				"Dodaje linki do przedmiotu na wiki i w PoEDB obok przycisków strony, widoczne po najechaniu na przedmiot. Przedmioty z PoE1 dostają też link do bazy w Craft of Exile, a ponadczasowe klejnoty link do swojego ziarna. Gdy strona nie ma przycisku kopiowania, dodaje przycisk kopiujący przedmiot jako tekst z gry. Przyciski strony do odświeżania, kopiowania i filtrowania dostają podpisy w tym samym wierszu.",
 			socketWarning: "Ostrzeżenie o gniazdach (PoE1)",
 			socketWarningHint:
 				"Oznacza przedmioty, których poziom przedmiotu nie pozwala osiągnąć liczby gniazd bazy, np. bazę z 6 gniazdami, która nigdy nie będzie miała 6.",

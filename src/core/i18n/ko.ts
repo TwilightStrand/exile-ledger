@@ -242,6 +242,10 @@ export const ko: Messages = {
 		copyItem: "아이템 복사",
 		copyItemTitle:
 			"아이템을 게임 내 텍스트로 복사합니다. Path of Building이나 거래 사이트의 붙여넣기 검색에 사용할 수 있습니다",
+		refreshListing: "새로고침",
+		refreshListingTitle: "거래 사이트에서 이 매물을 다시 불러옵니다",
+		filterByStats: "능력치로 필터",
+		filterByStatsTitle: "이 아이템의 능력치로 아이템을 검색합니다",
 		copied: "복사됨",
 		copyFailed: "복사 실패",
 		wiki: "위키",
@@ -428,7 +432,7 @@ export const ko: Messages = {
 				"사이트가 보내는 옵션 티어를 바탕으로 각 아이템의 접두와 접미 개수를 표시합니다.",
 			itemTools: "아이템 복사 및 아이템 링크",
 			itemToolsHint:
-				"아이템에 마우스를 올리면 사이트 자체 버튼 옆에 위키 및 PoEDB 아이템 링크를 표시합니다. PoE1 아이템에는 베이스의 Craft of Exile 링크가, 타임리스 주얼에는 시드 링크가 추가됩니다. 사이트에 복사 버튼이 없으면 아이템을 게임 내 텍스트로 복사하는 버튼을 추가합니다.",
+				"아이템에 마우스를 올리면 사이트 자체 버튼 옆에 위키 및 PoEDB 아이템 링크를 표시합니다. PoE1 아이템에는 베이스의 Craft of Exile 링크가, 타임리스 주얼에는 시드 링크가 추가됩니다. 사이트에 복사 버튼이 없으면 아이템을 게임 내 텍스트로 복사하는 버튼을 추가합니다. 사이트의 새로고침, 복사, 필터 버튼에도 같은 줄에 텍스트 이름이 붙습니다.",
 			socketWarning: "소켓 경고 (PoE1)",
 			socketWarningHint:
 				"아이템 레벨 때문에 베이스의 소켓 수에 도달할 수 없는 아이템을 알려줍니다. 예를 들어 6소켓이 될 수 없는 6소켓 베이스입니다.",

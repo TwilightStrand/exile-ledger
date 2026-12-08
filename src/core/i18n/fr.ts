@@ -254,6 +254,11 @@ export const fr: Messages = {
 		copyItem: "Copier l'objet",
 		copyItemTitle:
 			"Copie l'objet sous forme de texte du jeu, pour Path of Building ou la recherche par collage du site de commerce",
+		refreshListing: "Actualiser",
+		refreshListingTitle: "Recharge cette annonce depuis le site de commerce",
+		filterByStats: "Filtrer par statistiques",
+		filterByStatsTitle:
+			"Recherche des objets avec les statistiques de cet objet",
 		copied: "Copié",
 		copyFailed: "Échec de la copie",
 		wiki: "Wiki",
@@ -447,7 +452,7 @@ export const fr: Messages = {
 				"Affiche combien de préfixes et de suffixes a chaque objet, d'après les paliers de modificateurs envoyés par le site.",
 			itemTools: "Copie d'objet et liens de l'objet",
 			itemToolsHint:
-				"Ajoute des liens vers l'objet sur le wiki et PoEDB, à côté des boutons du site au survol de l'objet. Les objets de PoE1 ont aussi Craft of Exile pour leur base, et les joyaux intemporels un lien vers leur graine. Là où le site n'a pas de bouton de copie, en ajoute un qui copie l'objet sous forme de texte du jeu.",
+				"Ajoute des liens vers l'objet sur le wiki et PoEDB, à côté des boutons du site au survol de l'objet. Les objets de PoE1 ont aussi Craft of Exile pour leur base, et les joyaux intemporels un lien vers leur graine. Là où le site n'a pas de bouton de copie, en ajoute un qui copie l'objet sous forme de texte du jeu. Les boutons du site pour actualiser, copier et filtrer reçoivent des libellés sur la même ligne.",
 			socketWarning: "Avertissement de châsses (PoE1)",
 			socketWarningHint:
 				"Signale les objets dont le niveau d'objet les maintient sous le nombre de châsses de la base, comme une base à 6 châsses qui ne pourra jamais en avoir 6.",

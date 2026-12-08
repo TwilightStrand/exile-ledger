@@ -18,6 +18,77 @@ export const LISTED_ATTR = "data-exile-ledger-listed";
 export const SOCKETS_ATTR = "data-exile-ledger-sockets";
 export const TOOLS_ATTR = "data-exile-ledger-tools";
 export const LINKS_ATTR = "data-exile-ledger-links";
+export const SITE_BUTTON_ATTR = "data-exile-ledger-site-button";
+
+/**
+ * The site's own icon buttons, which get a labelled stand-in in the links
+ * row. `className` is the site's class on the button, which the page styles
+ * hide once a stand-in for it is there. A stand-in is made for any button
+ * the row has; the site may hide or show its copy button later, which the
+ * page styles follow, so a click looks up only a visible one.
+ */
+export const SITE_BUTTONS = [
+	{
+		kind: "refresh",
+		className: "refresh",
+		present: SELECTORS.siteRefresh,
+		selector: SELECTORS.siteRefresh,
+	},
+	{
+		kind: "copy",
+		className: "copy",
+		present: SELECTORS.siteCopyAny,
+		selector: SELECTORS.siteCopy,
+	},
+	{
+		kind: "filter",
+		className: "searchBy",
+		present: SELECTORS.siteFilter,
+		selector: SELECTORS.siteFilter,
+	},
+] as const;
+type SiteButton = (typeof SITE_BUTTONS)[number]["kind"];
+
+function siteButtonLabel(kind: SiteButton, t: Messages) {
+	switch (kind) {
+		case "refresh":
+			return {
+				label: t.trade.refreshListing,
+				title: t.trade.refreshListingTitle,
+			};
+		case "copy":
+			return { label: t.trade.copyItem, title: t.trade.copyItemTitle };
+		case "filter":
+			return {
+				label: t.trade.filterByStats,
+				title: t.trade.filterByStatsTitle,
+			};
+	}
+}
+
+/**
+ * A labelled button that clicks the site's own one, looked up on each click
+ * since the site may re-render the row. Our click is still the user's
+ * gesture, so the site's clipboard copy is allowed.
+ */
+function siteButtonElement(
+	doc: Document,
+	row: Element,
+	kind: SiteButton,
+	t: Messages,
+) {
+	const button = doc.createElement("button");
+	button.type = "button";
+	button.setAttribute(SITE_BUTTON_ATTR, kind);
+	const { label, title } = siteButtonLabel(kind, t);
+	button.textContent = label;
+	button.title = title;
+	const site = SITE_BUTTONS.find((b) => b.kind === kind);
+	button.onclick = () => {
+		if (site) row.querySelector<HTMLElement>(site.selector)?.click();
+	};
+	return button;
+}
 export const AFFIXES_ATTR = "data-exile-ledger-affixes";
 
 type Affixes = NonNullable<ResultItem["affixes"]>;
@@ -105,25 +176,39 @@ function linkElement(doc: Document, { href, label, title }: ItemLink) {
 }
 
 /**
- * The item links beside the site's own hover buttons in the item column.
- * Rebuilt only when they change, like the tools strip.
+ * Labelled stand-ins for the site's own hover buttons, then the item links,
+ * in one row in the item column. Rebuilt only when they change, like the
+ * tools strip; the click handlers are properties, which the observer does
+ * not see.
  */
-function placeLinks(column: Element | null, links: ItemLink[]): boolean {
+function placeLinks(
+	row: Element,
+	column: Element | null,
+	site: SiteButton[],
+	links: ItemLink[],
+	t: Messages,
+): boolean {
 	const existing = column?.querySelector<HTMLElement>(
 		`:scope > [${LINKS_ATTR}]`,
 	);
-	if (!column || links.length === 0) {
+	if (!column || (site.length === 0 && links.length === 0)) {
 		existing?.remove();
 		return false;
 	}
-	const key = JSON.stringify(links);
+	const key = JSON.stringify({
+		site: site.map((kind) => siteButtonLabel(kind, t)),
+		links,
+	});
 	if (existing?.dataset.key === key) return true;
 	existing?.remove();
 	const doc = column.ownerDocument;
 	const el = doc.createElement("div");
 	el.setAttribute(LINKS_ATTR, "");
 	el.dataset.key = key;
-	el.append(...links.map((link) => linkElement(doc, link)));
+	el.append(
+		...site.map((kind) => siteButtonElement(doc, row, kind, t)),
+		...links.map((link) => linkElement(doc, link)),
+	);
 	column.append(el);
 	return true;
 }
@@ -265,7 +350,12 @@ export function annotateResults(
 		const links = tools && game ? linksFor(item, game, t) : [];
 		const column = row.querySelector(SELECTORS.itemColumn);
 		const siteCopies = row.querySelector(SELECTORS.siteCopy) !== null;
-		if (placeLinks(column, links)) added++;
+		const site = options.itemTools
+			? SITE_BUTTONS.filter((b) => row.querySelector(b.present)).map(
+					(b) => b.kind,
+				)
+			: [];
+		if (placeLinks(row, column, site, links, t)) added++;
 		// A unique's mods are fixed, so prefixes and suffixes tell a buyer nothing.
 		const affixes =
 			options.affixCount && item?.rarity !== "Unique"

@@ -269,6 +269,11 @@ export const es: Messages = {
 		copyItem: "Copiar objeto",
 		copyItemTitle:
 			"Copia el objeto como texto del juego, para Path of Building o la búsqueda por pegado del sitio de comercio",
+		refreshListing: "Actualizar",
+		refreshListingTitle:
+			"Vuelve a cargar esta oferta desde el sitio de comercio",
+		filterByStats: "Filtrar por estadísticas",
+		filterByStatsTitle: "Busca objetos con las estadísticas de este objeto",
 		copied: "Copiado",
 		copyFailed: "No se pudo copiar",
 		wiki: "Wiki",
@@ -462,7 +467,7 @@ export const es: Messages = {
 				"Muestra cuántos prefijos y sufijos tiene cada objeto, a partir de los rangos de modificadores que envía el sitio.",
 			itemTools: "Copiar objeto y enlaces del objeto",
 			itemToolsHint:
-				"Enlaza el objeto en la wiki y en PoEDB, junto a los botones del propio sitio al pasar el ratón por el objeto. Los objetos de PoE1 también enlazan su base en Craft of Exile, y las joyas atemporales su semilla. Donde el sitio no tiene botón de copiar, añade uno que copia el objeto como texto del juego.",
+				"Enlaza el objeto en la wiki y en PoEDB, junto a los botones del propio sitio al pasar el ratón por el objeto. Los objetos de PoE1 también enlazan su base en Craft of Exile, y las joyas atemporales su semilla. Donde el sitio no tiene botón de copiar, añade uno que copia el objeto como texto del juego. Los botones del sitio para actualizar, copiar y filtrar reciben etiquetas de texto en la misma fila.",
 			socketWarning: "Aviso de engarces (PoE1)",
 			socketWarningHint:
 				"Avisa de los objetos cuyo nivel de objeto los deja por debajo del número de engarces de la base, por ejemplo una base de 6 engarces que nunca podrá tener 6.",

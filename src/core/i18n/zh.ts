@@ -233,6 +233,10 @@ export const zh: Messages = {
 		copyItem: "复制物品",
 		copyItemTitle:
 			"以游戏内文本格式复制物品，可用于 Path of Building 或交易网站的粘贴搜索",
+		refreshListing: "刷新",
+		refreshListingTitle: "从交易网站重新加载此挂单",
+		filterByStats: "按属性筛选",
+		filterByStatsTitle: "搜索具有此物品属性的物品",
 		copied: "已复制",
 		copyFailed: "复制失败",
 		wiki: "Wiki",
@@ -413,7 +417,7 @@ export const zh: Messages = {
 			affixCountHint: "根据网站发送的词缀阶层，显示每件物品有多少前缀和后缀。",
 			itemTools: "复制物品和物品链接",
 			itemToolsHint:
-				"悬停物品时，在网站自带按钮旁显示该物品的 Wiki 和 PoEDB 链接。PoE1 物品还会附带其基底的 Craft of Exile 链接，永恒珠宝则附带其种子链接。网站没有复制按钮时，会添加一个以游戏内文本格式复制物品的按钮。",
+				"悬停物品时，在网站自带按钮旁显示该物品的 Wiki 和 PoEDB 链接。PoE1 物品还会附带其基底的 Craft of Exile 链接，永恒珠宝则附带其种子链接。网站没有复制按钮时，会添加一个以游戏内文本格式复制物品的按钮。网站自带的刷新、复制和筛选按钮也会在同一行显示文字标签。",
 			socketWarning: "插槽警告 (PoE1)",
 			socketWarningHint:
 				"标注因物品等级而无法达到底子插槽数的物品，例如永远不可能有 6 个插槽的 6 孔底子。",
