@@ -22,7 +22,11 @@ If you turn on notifications and allow them, watcher changes are shown as notifi
 
 ## Other sites
 
-If you turn on equivalent prices and grant access, the extension fetches public currency, divination card and oil prices from poe.ninja. Those requests carry the game and league name and nothing about you. Without that setting, the extension contacts no site other than the official trade site.
+If you turn on equivalent prices and grant access, the extension fetches public currency, divination card and oil prices from poe.ninja. Those requests carry the game and league name and nothing about you.
+
+If you turn on trade buttons on pobb.in and grant access, the extension reads the public Path of Building code of the pobb.in build you have open, to list that build's items. To match their mods to trade filters it fetches the trade site's public stat list from pathofexile.com about once a day and keeps it in local extension storage. A search opens the trade site in a new tab with the filters in its address; nothing else is sent.
+
+Without these settings, the extension contacts no site other than the official trade site.
 
 ## Removing your data
 

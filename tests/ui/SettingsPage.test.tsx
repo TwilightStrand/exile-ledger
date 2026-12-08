@@ -37,6 +37,7 @@ function seededLibrary() {
 
 let grantPricing = true;
 let grantTrade = true;
+let grantBuild = true;
 let grantNotify = true;
 let notifyAccess = true;
 
@@ -44,12 +45,20 @@ async function mount({
 	equivalentPricing = false,
 	hasAccess = false,
 	notifications = false,
+	buildTrade = false,
+	hasBuild = false,
 }: {
 	equivalentPricing?: boolean;
 	hasAccess?: boolean;
 	notifications?: boolean;
+	buildTrade?: boolean;
+	hasBuild?: boolean;
 } = {}) {
-	const settings = createMemorySettings({ equivalentPricing, notifications });
+	const settings = createMemorySettings({
+		equivalentPricing,
+		notifications,
+		buildTrade,
+	});
 	const hasPricingAccess = async () => hasAccess;
 	const library = createMemoryLibrary(seededLibrary());
 	const history = createMemorySource<HistoryEntry[]>([]);
@@ -74,6 +83,8 @@ async function mount({
 				hasPricingAccess={hasPricingAccess}
 				requestTradeAccess={async () => grantTrade}
 				hasTradeAccess={async () => false}
+				requestBuildAccess={async () => grantBuild}
+				hasBuildAccess={async () => hasBuild}
 				requestNotifications={async () => grantNotify}
 				hasNotifications={async () => notifyAccess}
 				watchers={watchers}
@@ -176,6 +187,52 @@ describe("SettingsPage", () => {
 		grantPricing = true;
 		await act(async () => toggle()?.click());
 		expect((await settings.load()).equivalentPricing).toBe(true);
+	});
+
+	it("turns on build-site trade buttons only when access is granted", async () => {
+		const { root, settings } = await mount();
+		const toggle = () =>
+			root.querySelector<HTMLButtonElement>(
+				"[role=switch][aria-label='Trade buttons']",
+			);
+		grantBuild = false;
+		await act(async () => toggle()?.click());
+		expect((await settings.load()).buildTrade).toBe(false);
+		expect(root.querySelector("[role=alert]")?.textContent).toContain(
+			"need access to pobb.in and pathofexile.com",
+		);
+		grantBuild = true;
+		await act(async () => toggle()?.click());
+		expect((await settings.load()).buildTrade).toBe(true);
+		expect(root.querySelector("[role=alert]")).toBeNull();
+	});
+
+	it("shows build-site trade buttons as off when synced from a browser that has access", async () => {
+		const { root } = await mount({ buildTrade: true });
+		expect(
+			root
+				.querySelector("[role=switch][aria-label='Trade buttons']")
+				?.getAttribute("aria-checked"),
+		).toBe("false");
+		expect(root.querySelector("[role=alert]")?.textContent).toContain(
+			"has not been allowed to read pobb.in",
+		);
+	});
+
+	it("saves the starting minimum for build-site searches", async () => {
+		const { root, settings } = await mount({
+			buildTrade: true,
+			hasBuild: true,
+		});
+		const slider = root.querySelector<HTMLInputElement>(
+			"input[aria-label='Starting minimum']",
+		);
+		await act(async () => {
+			if (!slider) return;
+			slider.value = "60";
+			slider.dispatchEvent(new Event("change"));
+		});
+		expect((await settings.load()).buildMinPercent).toBe(60);
 	});
 
 	it("shows prices as off when the setting synced from a browser that has access", async () => {
@@ -583,6 +640,8 @@ describe("language", () => {
 						hasPricingAccess={async () => false}
 						requestTradeAccess={async () => false}
 						hasTradeAccess={async () => false}
+						requestBuildAccess={async () => false}
+						hasBuildAccess={async () => false}
 						requestNotifications={async () => false}
 						hasNotifications={async () => notifyAccess}
 						version="1.2.3"

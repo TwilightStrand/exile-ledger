@@ -1,4 +1,5 @@
 import * as v from "valibot";
+import { MIN_PERCENT } from "./builds/draft";
 import { DEFAULT_HOTKEYS, type Hotkeys, parseHotkeys } from "./hotkeys";
 import { type LanguageSetting, LOCALES } from "./i18n/locales";
 import { DEFAULT_THEME, THEME_IDS, type ThemeId } from "./themes";
@@ -79,6 +80,10 @@ export interface Settings {
 	watchInterval: number;
 	/** Keyboard shortcuts on the trade page; null leaves an action unbound. */
 	hotkeys: Hotkeys;
+	/** Trade search panel on pobb.in; off until the user grants access. */
+	buildTrade: boolean;
+	/** Share of each mod's roll that a build item's search starts its minimum at. */
+	buildMinPercent: number;
 }
 
 // Left matches where Better Trading docks, so people switching over find it in the same place.
@@ -109,6 +114,8 @@ export const DEFAULT_SETTINGS: Settings = {
 	watchInterval: WATCH_INTERVAL.default,
 	notifications: false,
 	language: "auto",
+	buildTrade: false,
+	buildMinPercent: MIN_PERCENT.default,
 };
 
 export function clampWidth(percent: number): number {
@@ -220,6 +227,16 @@ export const SettingsSchema = v.fallback(
 		equivalentPricing: v.fallback(
 			v.boolean(),
 			DEFAULT_SETTINGS.equivalentPricing,
+		),
+		buildTrade: v.fallback(v.boolean(), DEFAULT_SETTINGS.buildTrade),
+		buildMinPercent: v.fallback(
+			v.pipe(
+				v.number(),
+				v.integer(),
+				v.minValue(MIN_PERCENT.min),
+				v.maxValue(MIN_PERCENT.max),
+			),
+			DEFAULT_SETTINGS.buildMinPercent,
 		),
 	}),
 	DEFAULT_SETTINGS,

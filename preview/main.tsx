@@ -5,8 +5,14 @@ import "./preview.css";
 import { type ComponentChildren, render } from "preact";
 import { createPortal } from "preact/compat";
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
+import { decodePobCode, parsePobBuild } from "../src/core/builds/pob";
+import { compactStats } from "../src/core/builds/stats";
 import { createMemoryLibrary, emptyLibrary } from "../src/core/library";
-import { createMemorySettings, type PanelSide } from "../src/core/settings";
+import {
+	createMemorySettings,
+	DEFAULT_SETTINGS,
+	type PanelSide,
+} from "../src/core/settings";
 import { createMemorySource } from "../src/core/source";
 import { OFF_STATUS, type SyncStatus } from "../src/core/syncEngine";
 import { DEFAULT_THEME, THEME_IDS, type ThemeId } from "../src/core/themes";
@@ -14,9 +20,12 @@ import { parseFetchResponse, parseSearch } from "../src/core/tradeApi";
 import { parseTradeUrl } from "../src/core/tradeUrl";
 import type { Watcher } from "../src/core/watchers";
 import { createCaptureFeed } from "../src/trade/captureFeed";
+import { type BuildState, BuildTrade } from "../src/ui/builds/BuildTrade";
 import { Panel, type Reserve, TABS, type TabId } from "../src/ui/Panel";
 import { SettingsPage } from "../src/ui/settings/SettingsPage";
 import { themeStyle } from "../src/ui/theme";
+import pobbCode from "../tests/fixtures/builds/pobb-uAAxQhuzsKah.txt?raw";
+import tradeStats from "../tests/fixtures/builds/stats-poe1.json";
 import fetchResponse from "../tests/fixtures/trade/poe2-fetch-response.json";
 import searchRequest from "../tests/fixtures/trade/poe2-search-request.json";
 import searchResponse from "../tests/fixtures/trade/poe2-search-response.json";
@@ -337,6 +346,8 @@ function SettingsPreview() {
 			hasPricingAccess={grantAccess}
 			requestTradeAccess={async () => true}
 			hasTradeAccess={async () => true}
+			requestBuildAccess={async () => true}
+			hasBuildAccess={async () => true}
 			requestNotifications={async () => true}
 			hasNotifications={async () => true}
 			watchers={createMemorySource<Watcher[]>([])}
@@ -346,9 +357,51 @@ function SettingsPreview() {
 	);
 }
 
+/** The build-site panel on a pobb.in fixture build: ?page=build */
+function BuildPreview() {
+	const settings = useMemo(
+		() => createMemorySettings({ theme: startTheme, buildTrade: true }),
+		[],
+	);
+	const build = useMemo(() => createMemorySource<BuildState | null>(null), []);
+	useEffect(() => {
+		decodePobCode(pobbCode).then((xml) => {
+			build.update(() => ({
+				items: xml ? parsePobBuild(xml) : [],
+				league: "Standard",
+			}));
+		});
+	}, [build]);
+	return (
+		<div class="min-h-screen bg-[#1b1b1b]">
+			<BuildTrade
+				build={build}
+				stats={async () => ({
+					status: "ok",
+					entries: compactStats(tradeStats) ?? [],
+				})}
+				settings={settings}
+				initialSettings={{
+					...DEFAULT_SETTINGS,
+					theme: startTheme,
+					buildTrade: true,
+				}}
+				onOpenUrl={(url) => console.info("open", url)}
+				onOpenSettings={() => {}}
+			/>
+		</div>
+	);
+}
+
 const root = document.getElementById("app");
 if (root)
 	render(
-		params.get("page") === "settings" ? <SettingsPreview /> : <Preview />,
+		params.get("page") === "settings" ? (
+			<SettingsPreview />
+		) : params.get("page") === "build" ? (
+			<BuildPreview />
+		) : (
+			<Preview />
+		),
 		root,
 	);

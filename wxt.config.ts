@@ -2,7 +2,7 @@ import preact from "@preact/preset-vite";
 import tailwindcss from "@tailwindcss/vite";
 import type { Plugin } from "vite";
 import { defineConfig } from "wxt";
-import { TRADE_ORIGINS } from "./src/core/sites";
+import { POBB_SITE, TRADE_ORIGINS } from "./src/core/sites";
 
 const PREACT_INNER_HTML = /\((\w+)\.innerHTML=(\w+)\.__html\)/;
 
@@ -42,9 +42,10 @@ export default defineConfig({
 		name: "Exile Ledger",
 		description:
 			"Bookmarks, history and price tools for the Path of Exile trade site, synced across machines.",
-		// alarms lets watchers run with no trade tab open; it shows no install
+		// alarms lets watchers run with no trade tab open; scripting registers
+		// the pobb.in panel once that site is allowed. Neither shows an install
 		// warning.
-		permissions: ["storage", "alarms"],
+		permissions: ["storage", "alarms", "scripting"],
 		// Asked for when the user turns notifications on in settings.
 		optional_permissions: ["notifications"],
 		optional_host_permissions: [
@@ -54,6 +55,8 @@ export default defineConfig({
 			// Asked for when the first watcher is created: the background calls
 			// the trade API itself.
 			...TRADE_ORIGINS,
+			// Asked for when trade buttons on build sites are turned on.
+			POBB_SITE,
 		],
 		browser_specific_settings: {
 			gecko: {
@@ -91,6 +94,20 @@ export default defineConfig({
 			"PRIVACY.md",
 			"THIRD_PARTY_NOTICES.md",
 		],
+	},
+	hooks: {
+		// The build-site panel is registered at runtime with no manifest
+		// matches, so WXT cannot tell which pages load its stylesheet. Listing
+		// them here does not grant access to those sites.
+		"build:manifestGenerated": (_wxt, manifest) => {
+			for (const entry of manifest.web_accessible_resources ?? []) {
+				if (
+					typeof entry !== "string" &&
+					entry.resources.includes("content-scripts/build.css")
+				)
+					entry.matches = [POBB_SITE];
+			}
+		},
 	},
 	vite: () => ({
 		plugins: [stripPreactInnerHtml(), preact(), tailwindcss()],

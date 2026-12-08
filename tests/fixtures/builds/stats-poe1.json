@@ -1,0 +1,3605 @@
+{
+	"result": [
+		{
+			"id": "pseudo",
+			"label": "Pseudo",
+			"entries": [
+				{
+					"id": "pseudo.pseudo_total_life",
+					"text": "+# total maximum Life",
+					"type": "pseudo"
+				}
+			]
+		},
+		{
+			"id": "explicit",
+			"label": "Explicit",
+			"entries": [
+				{
+					"id": "explicit.stat_3299347043",
+					"text": "+# to maximum Life",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_1050105434",
+					"text": "+# to maximum Mana",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_1671376347",
+					"text": "+#% to Lightning Resistance",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_3372524247",
+					"text": "+#% to Fire Resistance",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_4220027924",
+					"text": "+#% to Cold Resistance",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_3261801346",
+					"text": "+# to Dexterity",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_4080418644",
+					"text": "+# to Strength",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_328541901",
+					"text": "+# to Intelligence",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_3489782002",
+					"text": "+# to maximum Energy Shield",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_2901986750",
+					"text": "+#% to all Elemental Resistances",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_2250533757",
+					"text": "#% increased Movement Speed",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_1509134228",
+					"text": "#% increased Physical Damage",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_3917489142",
+					"text": "+#% to Item Rarity",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_210067635",
+					"text": "#% increased Attack Speed (Local)",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_2923486259",
+					"text": "+#% to Chaos Resistance",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_4052037485",
+					"text": "+# to maximum Energy Shield (Local)",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_803737631",
+					"text": "+# to Accuracy Rating",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_983749596",
+					"text": "#% increased maximum Life",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_681332047",
+					"text": "#% increased Attack Speed",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_1940865751",
+					"text": "Adds # to # Physical Damage (Local)",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_3556824919",
+					"text": "+#% to Global Critical Strike Multiplier",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_2974417149",
+					"text": "#% increased Spell Damage",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_1379411836",
+					"text": "+# to all Attributes",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_2482852589",
+					"text": "#% increased maximum Energy Shield",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_1062208444",
+					"text": "#% increased Armour (Local)",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_3484657501",
+					"text": "+# to Armour (Local)",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_2231156303",
+					"text": "#% increased Lightning Damage",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_587431675",
+					"text": "#% increased Global Critical Strike Chance",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_3962278098",
+					"text": "#% increased Fire Damage",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_387439868",
+					"text": "#% increased Elemental Damage with Attack Skills",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_2375316951",
+					"text": "#% increased Critical Strike Chance",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_3787436548",
+					"text": "Historic",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_3321629045",
+					"text": "#% increased Armour and Energy Shield (Local)",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_3336890334",
+					"text": "Adds # to # Lightning Damage (Local)",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_3291658075",
+					"text": "#% increased Cold Damage",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_691932474",
+					"text": "+# to Accuracy Rating (Local)",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_2748665614",
+					"text": "#% increased maximum Mana",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_709508406",
+					"text": "Adds # to # Fire Damage (Local)",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_809229260",
+					"text": "+# to Armour",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_1037193709",
+					"text": "Adds # to # Cold Damage (Local)",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_2517001139",
+					"text": "#% increased Stun Duration on Enemies",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_1310194496",
+					"text": "#% increased Global Physical Damage",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_3593843976",
+					"text": "#% of Physical Attack Damage Leeched as Life",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_2797971005",
+					"text": "Gain # Life per Enemy Hit with Attacks",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_3759663284",
+					"text": "#% increased Projectile Speed",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_2866361420",
+					"text": "#% increased Armour",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_3086156145",
+					"text": "Adds # Passive Skills",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_1256719186",
+					"text": "#% increased Duration",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_2154246560",
+					"text": "#% increased Damage",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_4251717817",
+					"text": "#% increased Area Damage",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_4237190083",
+					"text": "#% increased Mana Reservation Efficiency of Skills",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_280731498",
+					"text": "#% increased Area of Effect",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_3441501978",
+					"text": "+#% to Fire and Lightning Resistances",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_3639275092",
+					"text": "#% increased Attribute Requirements",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_4253454700",
+					"text": "+#% Chance to Block (Shields)",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_1538773178",
+					"text": "#% chance to Shock",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_2672805335",
+					"text": "#% increased Attack and Cast Speed",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_2915988346",
+					"text": "+#% to Fire and Cold Resistances",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_1535626285",
+					"text": "+# to Strength and Intelligence",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_736967255",
+					"text": "#% increased Chaos Damage",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_884586851",
+					"text": "#% increased Quantity of Items found",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_3988349707",
+					"text": "+#% to Damage over Time Multiplier",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_2300185227",
+					"text": "+# to Dexterity and Intelligence",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_2448920197",
+					"text": "#% increased effect",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_55876295",
+					"text": "#% of Physical Attack Damage Leeched as Life (Local)",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_1923879260",
+					"text": "Attacks have #% chance to cause Bleeding",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_3196823591",
+					"text": "#% increased Charge Recovery",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_3141070085",
+					"text": "#% increased Elemental Damage",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_227523295",
+					"text": "+# to Maximum Power Charges",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_3738001379",
+					"text": "#% chance to gain a Flask Charge when you deal a Critical Strike",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_4237442815",
+					"text": "+#% to Melee Critical Strike Multiplier",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_3885634897",
+					"text": "#% chance to Poison on Hit (Local)",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_836936635",
+					"text": "Regenerate #% of Life per second",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_1515657623",
+					"text": "+# to Maximum Endurance Charges",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_1334060246",
+					"text": "Adds # to # Lightning Damage",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_795138349",
+					"text": "#% chance to Poison on Hit",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_321077055",
+					"text": "Adds # to # Fire Damage",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_3182498570",
+					"text": "#% increased Movement Speed during Effect",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_2387423236",
+					"text": "Adds # to # Cold Damage",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_3676141501",
+					"text": "+#% to maximum Cold Resistance",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_1533563525",
+					"text": "#% of Physical Damage Converted to Fire Damage",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_4095671657",
+					"text": "+#% to maximum Fire Resistance",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_1826802197",
+					"text": "#% chance to gain a Frenzy Charge on Kill",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_4078695",
+					"text": "+# to Maximum Frenzy Charges",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_4101445926",
+					"text": "#% increased Mana Cost Efficiency",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_378817135",
+					"text": "+#% to Fire and Chaos Resistances",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_3531280422",
+					"text": "Adds # to # Chaos Damage",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_800141891",
+					"text": "#% chance to Freeze, Shock and Ignite",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_818778753",
+					"text": "Damage Penetrates #% Lightning Resistance",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_252507949",
+					"text": "+#% to Critical Strike Multiplier with Two Handed Melee Weapons",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_2223678961",
+					"text": "Adds # to # Chaos Damage (Local)",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_1569407745",
+					"text": "+#% to Critical Strike Multiplier with Elemental Skills",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_2483795307",
+					"text": "#% chance to gain a Power Charge on Kill",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_1693613464",
+					"text": "#% increased Armour during Effect",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_3771516363",
+					"text": "#% additional Physical Damage Reduction",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_1389153006",
+					"text": "#% increased Global Defences",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.pseudo_timeless_jewel_cadiro",
+					"text": "Commissioned # coins to commemorate Cadiro",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_2133341901",
+					"text": "#% of Physical Damage Converted to Cold Damage",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_141810208",
+					"text": "#% of Attack Damage Leeched as Life",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_3465022881",
+					"text": "+#% to Lightning and Chaos Resistances",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_1152182658",
+					"text": "1 Added Passive Skill is Martial Prowess",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_1011760251",
+					"text": "+#% to maximum Lightning Resistance",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_3393628375",
+					"text": "+#% to Cold and Chaos Resistances",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_4079888060",
+					"text": "# Added Passive Skills are Jewel Sockets",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_1778298516",
+					"text": "+#% Chance to Block Attack Damage while wielding a Staff",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_125218179",
+					"text": "+# to maximum number of Spectres",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_966747987",
+					"text": "+# to maximum number of Raised Zombies",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_1871765599",
+					"text": "#% chance to Avoid being Shocked",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_962725504",
+					"text": "#% additional Elemental Resistances during Effect",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_2008255263",
+					"text": "#% increased Critical Strike Chance during Effect",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_2067062068",
+					"text": "Projectiles Pierce # additional Targets",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.pseudo_timeless_jewel_victario",
+					"text": "Commissioned # coins to commemorate Victario",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_1004011302",
+					"text": "#% increased Cooldown Recovery Rate",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_960081730",
+					"text": "Adds # to # Physical Damage",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_3143208761",
+					"text": "#% increased Attributes",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_1238227257",
+					"text": "Debuffs on you expire #% faster",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.pseudo_timeless_jewel_caspiro",
+					"text": "Commissioned # coins to commemorate Caspiro",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_569299859",
+					"text": "+#% to all maximum Resistances",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_3342989455",
+					"text": "#% of Physical Damage from Hits taken as Fire Damage",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_116232170",
+					"text": "#% reduced Mana Burn rate",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_2858921304",
+					"text": "#% chance to gain a Flask Charge when you deal a Critical Strike",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_215754572",
+					"text": "+#% Chance to Block Spell Damage during Effect",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_1702195217",
+					"text": "+#% Chance to Block Attack Damage",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_2519106214",
+					"text": "+#% Chance to Block Attack Damage during Effect",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_2419712247",
+					"text": "#% increased Duration of Ailments on Enemies",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_4265534424",
+					"text": "#% reduced Effect of Curses on you during Effect",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_1054322244",
+					"text": "#% chance to gain an Endurance Charge on Kill",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_4159248054",
+					"text": "#% increased Warcry Cooldown Recovery Rate",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_19803471",
+					"text": "+#% Chance to Block Spell Damage",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_2653955271",
+					"text": "Damage Penetrates #% Fire Resistance",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_4283407333",
+					"text": "+# to Level of all Skill Gems",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_3642618258",
+					"text": "#% chance to Avoid being Shocked during Effect",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_4249200326",
+					"text": "Implicit Modifier magnitudes are doubled",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_2843214518",
+					"text": "#% increased Attack Damage",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.effect_1255519432",
+					"text": "Grants Level # Enduring Cry",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_886931978",
+					"text": "#% more Recovery if used while on Low Life",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_3529940209",
+					"text": "#% increased effect",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_239144",
+					"text": "#% increased Cooldown Recovery Rate",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_74338099",
+					"text": "Skills fire an additional Projectile",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_542375676",
+					"text": "Grants Immunity to Poison for # seconds if used while Poisoned",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_2933625540",
+					"text": "Your Elemental Damage can Shock",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_3655769732",
+					"text": "+#% to Quality of all Skill Gems",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_871270154",
+					"text": "Regenerate #% of Life per second during Effect",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_1217730254",
+					"text": "Enemies take #% increased Damage for each type of Ailment you have inflicted on them",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_325204898",
+					"text": "Allocated Small Passive Skills in Radius grant nothing",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_737702863",
+					"text": "Grants all bonuses of Unallocated Small Passive Skills in Radius",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_214835567",
+					"text": "#% increased Critical Strike Chance against Enemies on Consecrated Ground while affected by Zealotry",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_3329402420",
+					"text": "#% increased Movement Speed while affected by Grace",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_664849247",
+					"text": "#% of Physical Damage Converted to Cold Damage while affected by Hatred",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_1016185292",
+					"text": "#% faster start of Energy Shield Recharge while affected by Discipline",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_1077131949",
+					"text": "Damage Penetrates #% Lightning Resistance while affected by Wrath",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_380220671",
+					"text": "#% of Damage taken while affected by Clarity Recouped as Mana",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_2753985507",
+					"text": "+#% to Critical Strike Chance while affected by Hatred",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_3375743050",
+					"text": "#% increased Attack Speed while affected by Precision",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_4080206249",
+					"text": "Gain up to maximum Endurance Charges when you take a Critical Strike",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_362838683",
+					"text": "#% increased Life Recovery from Flasks while affected by Vitality",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_556659145",
+					"text": "#% increased Mana Recovery Rate while affected by Clarity",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_3627458291",
+					"text": "+#% to Critical Strike Multiplier while affected by Anger",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_1817023621",
+					"text": "+#% to Critical Strike Multiplier while affected by Precision",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_2731416566",
+					"text": "#% increased Maximum total Energy Shield Recovery per second from Leech while affected by Zealotry",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_2163419452",
+					"text": "Effects of Consecrated Ground you create while affected by Zealotry Linger for # seconds",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_3692646597",
+					"text": "+#% Chance to Block Attack Damage while affected by Determination",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_121436064",
+					"text": "#% of Lightning Damage is Leeched as Energy Shield while affected by Wrath",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_1919069577",
+					"text": "Gain Arcane Surge for 4 seconds when you create Consecrated Ground while affected by Zealotry",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_2720072724",
+					"text": "Immune to Freeze while affected by Purity of Ice",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_1567542124",
+					"text": "Unaffected by Conductivity while affected by Purity of Lightning",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_2643562209",
+					"text": "Adds # to # Cold Damage while affected by Hatred",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_3643449791",
+					"text": "#% increased Recovery rate of Life and Energy Shield while affected by Malevolence",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_2365917222",
+					"text": "Unaffected by Enfeeble while affected by Grace",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_2048747572",
+					"text": "#% increased Attack Damage while affected by Precision",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_1873457881",
+					"text": "#% additional Physical Damage Reduction while affected by Determination",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_2647344903",
+					"text": "Unaffected by Chilled Ground while affected by Purity of Ice",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_3223142064",
+					"text": "Unaffected by Elemental Weakness while affected by Purity of Elements",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_4259701244",
+					"text": "Gain # Life per Enemy Hit while affected by Vitality",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_4012281889",
+					"text": "Unaffected by Frostbite while affected by Purity of Ice",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_1413864591",
+					"text": "#% increased Cold Damage while affected by Hatred",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_3308185931",
+					"text": "Unaffected by Burning Ground while affected by Purity of Fire",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_1984113628",
+					"text": "#% increased Effect of Chill and Shock on you",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_4071658793",
+					"text": "+#% chance to Suppress Spell Damage while affected by Grace",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_2091518682",
+					"text": "Critical Strikes Penetrate #% of Enemy Elemental Resistances while affected by Zealotry",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_2690790844",
+					"text": "#% increased Life Recovery Rate while affected by Vitality",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_3651611160",
+					"text": "#% increased Taunt Duration",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_1424006185",
+					"text": "You gain Onslaught for # seconds on Kill while affected by Haste",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_3357049845",
+					"text": "#% increased Critical Strike Chance while affected by Wrath",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_3753703249",
+					"text": "Gain #% of Physical Damage as Extra Damage of a random Element",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_598215770",
+					"text": "Your party members within 6 metres maximum Endurance Charges is equal to yours",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_991194404",
+					"text": "Regenerate #% of Energy Shield per Second while affected by Discipline",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_2444534954",
+					"text": "#% increased Cast Speed while affected by Zealotry",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_2255914633",
+					"text": "Gain #% of Physical Damage as Extra Lightning Damage while affected by Wrath",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_3624529132",
+					"text": "#% of Physical Damage Converted to Fire Damage while affected by Anger",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_418293304",
+					"text": "#% increased Lightning Damage while affected by Wrath",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_3111519953",
+					"text": "Damage Penetrates #% Fire Resistance while affected by Anger",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_4104891138",
+					"text": "Unaffected by Bleeding while affected by Malevolence",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_34059570",
+					"text": "Unaffected by Poison while affected by Malevolence",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_3468843137",
+					"text": "Damaging Ailments you inflict deal Damage #% Faster while affected by Malevolence",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_2255585376",
+					"text": "Prevent +#% of Reflected Physical Damage you would take while affected by Determination",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_1165583295",
+					"text": "Regenerate #% of Life per second while affected by Vitality",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_3332055899",
+					"text": "#% increased Cooldown Recovery Rate of Movement Skills used while affected by Haste",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_1222888897",
+					"text": "Damage Penetrates #% Cold Resistance while affected by Hatred",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_2106756686",
+					"text": "#% of Physical Damage Converted to Lightning Damage while affected by Wrath",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_3765507527",
+					"text": "Gain # Energy Shield per Enemy Hit while affected by Discipline",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_344389721",
+					"text": "Magic Utility Flask Effects cannot be removed",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_2244243943",
+					"text": "1 Added Passive Skill is Weight Advantage",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_3986704288",
+					"text": "Magic Utility Flasks cannot be Used",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_80470845",
+					"text": "#% increased Energy Shield Recovery Rate while affected by Discipline",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_2383304564",
+					"text": "#% of Damage taken from Mana before Life while affected by Clarity",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_68410701",
+					"text": "You take #% reduced Extra Damage from Critical Strikes while affected by Determination",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_3772848194",
+					"text": "Your Hits Intimidate Enemies for 4 seconds while you are using Pride",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_2499808413",
+					"text": "Melee Weapon Damage Penetrates #% Elemental Resistances",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_3656959867",
+					"text": "#% of Damage leeched as Life while affected by Vitality",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_3337107517",
+					"text": "#% increased Fire Damage while affected by Anger",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_4245204226",
+					"text": "Gain #% of Physical Damage as Extra Fire Damage while affected by Anger",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_2738190959",
+					"text": "Take no Burning Damage if you've stopped taking Burning Damage Recently",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_969576725",
+					"text": "+#% chance to Evade Attack Hits while affected by Grace",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_2434030180",
+					"text": "Consecrated Ground you create while affected by Zealotry causes enemies to take #% increased Damage",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_2831391506",
+					"text": "Gain #% of Maximum Mana as Extra Maximum Energy Shield while affected by Clarity",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_2312747856",
+					"text": "#% of Fire Damage Leeched as Life while affected by Anger",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_2567659895",
+					"text": "Unaffected by Shocked Ground while affected by Purity of Lightning",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_1173690938",
+					"text": "Unaffected by Flammability while affected by Purity of Fire",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_1138813382",
+					"text": "+#% to Chaos Resistance while affected by Purity of Elements",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_1313498929",
+					"text": "+#% Chance to Block Spell Damage while affected by Discipline",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_3207781478",
+					"text": "Unaffected by Vulnerability while affected by Determination",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_576528026",
+					"text": "#% increased Physical Damage while using Pride",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_281949611",
+					"text": "Immune to Shock while affected by Purity of Lightning",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_3742808908",
+					"text": "+# to Armour while affected by Determination",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_3371719014",
+					"text": "#% chance to deal Double Damage while using Pride",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_1653848515",
+					"text": "Cannot be Blinded while affected by Precision",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_2548097895",
+					"text": "#% chance to Blind Enemies which Hit you while affected by Grace",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_2806391472",
+					"text": "Unaffected by Temporal Chains while affected by Haste",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_1346311588",
+					"text": "You have Phasing while affected by Haste",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_989800292",
+					"text": "Regenerate #% of Life per second per Endurance Charge",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_207635700",
+					"text": "Debuffs on you expire #% faster while affected by Haste",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_56720831",
+					"text": "Adds Secrets of Suffering",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_4173751044",
+					"text": "#% chance to Impale Enemies on Hit with Attacks while using Pride",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_3772841281",
+					"text": "Gain a Flask Charge when you deal a Critical Strike while affected by Precision",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_3168635562",
+					"text": "Warcries have infinite Power",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_371612541",
+					"text": "Immune to Ignite while affected by Purity of Fire",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_3417711605",
+					"text": "Damage Penetrates #% Cold Resistance",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_3515686789",
+					"text": "#% increased Damage per Endurance Charge",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_1011863394",
+					"text": "Impales you inflict last # additional Hits while using Pride",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_2736708072",
+					"text": "+#% to Damage over Time Multiplier while affected by Malevolence",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_2543019543",
+					"text": "Modifiers to Chance to Avoid being Shocked apply to all Elemental Ailments",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_1268010771",
+					"text": "#% increased Effect of Non-Damaging Ailments inflicted by Summoned Skitterbots",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_1901158930",
+					"text": "Bleeding cannot be inflicted on you",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_1723738042",
+					"text": "#% of Cold and Lightning Damage taken as Fire Damage while affected by Purity of Fire",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_1454648374",
+					"text": "+#% to Damage over Time Multiplier for Bleeding from Critical Strikes",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_2545584555",
+					"text": "#% increased Effect of Withered",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_1710207583",
+					"text": "#% of Physical Damage from Hits taken as Cold Damage while affected by Purity of Elements",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_1722775216",
+					"text": "#% of Physical Damage from Hits taken as Fire Damage while affected by Purity of Elements",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_873224517",
+					"text": "#% of Physical Damage from Hits taken as Lightning Damage while affected by Purity of Elements",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_803185500",
+					"text": "#% increased Effect of your Marks",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_1779027621",
+					"text": "#% of Physical Damage from Hits taken as Cold Damage while affected by Purity of Ice",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_254131992",
+					"text": "#% of Physical Damage from Hits taken as Lightning Damage while affected by Purity of Lightning",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_1798459983",
+					"text": "#% of Physical Damage from Hits taken as Fire Damage while affected by Purity of Fire",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_2189467271",
+					"text": "#% of Fire and Lightning Damage taken as Cold Damage while affected by Purity of Ice",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_2250169390",
+					"text": "1 Added Passive Skill is Overlord",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_1661253443",
+					"text": "Non-Vaal Strike Skills target # additional nearby Enemy",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_3234824465",
+					"text": "+#% to all maximum Elemental Resistances while affected by Purity of Elements",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.effect_3184099572",
+					"text": "Grants Summon Greater Harbinger of Brutality",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_2636298851",
+					"text": "#% increased Enchantment Modifier magnitudes",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_3402861859",
+					"text": "Summon Skitterbots also summons a Scorching Skitterbot",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_2170859717",
+					"text": "+#% chance to Suppress Spell Damage while affected by Haste",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_2522672898",
+					"text": "#% of Fire Damage from Hits taken as Cold Damage",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_3761482453",
+					"text": "Passive Skills in Radius also grant #% increased Evasion Rating",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_3382199855",
+					"text": "Passive Skills in Radius also grant +# to maximum Mana",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_2543977012",
+					"text": "+# to Strength and Intelligence",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_3587101704",
+					"text": "Passive Skills in Radius also grant +# to all Attributes",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_1223932609",
+					"text": "Passive Skills in Radius also grant +# to maximum Life",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_1647724040",
+					"text": "Passive Skills in Radius also grant #% increased Armour",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_3489570622",
+					"text": "Regenerate # Life per Second while affected by Vitality",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_1434716233",
+					"text": "Warcries Exert # additional Attack",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_3901726941",
+					"text": "Passive Skills in Radius also grant #% increased Global Critical Strike Chance",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_719810173",
+					"text": "Passive Skills in Radius also grant #% increased Fire Damage",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_2380848911",
+					"text": "You take #% reduced Extra Damage from Critical Strikes per Endurance Charge",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_2878959938",
+					"text": "#% increased Action Speed",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_3556460433",
+					"text": "Passive Skills in Radius also grant #% increased Lightning Damage",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_1313763128",
+					"text": "Passive Skills in Radius also grant #% increased Chaos Damage",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_2999571636",
+					"text": "Passive Skills in Radius also grant #% increased Cold Damage",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_1812306107",
+					"text": "Passive Skills in Radius also grant +#% to Chaos Resistance",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_3252387974",
+					"text": "Passive Skills in Radius also grant #% increased Physical Damage",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_4215928287",
+					"text": "Passive Skills in Radius also grant #% increased Energy Shield",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_2445618239",
+					"text": "+# to Total Mana Cost of Skills while affected by Clarity",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_2889601846",
+					"text": "#% of Lightning Damage is Leeched as Mana while affected by Wrath",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_2635869389",
+					"text": "Unaffected by Ignite",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_1189760108",
+					"text": "#% of Cold Damage from Hits taken as Fire Damage",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_4118694562",
+					"text": "Gain #% of Maximum Life as Extra Armour",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.indexable_support_106",
+					"text": "Socketed Gems are Supported by Level # Chance to Bleed",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_3682839745",
+					"text": "#% chance to gain a Brine Charge instead of an Endurance Charge",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_3848992177",
+					"text": "#% increased Maximum total Energy Shield Recovery per second from Leech while affected by Zealotry",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_2016723660",
+					"text": "+#% to All Resistances",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_1269219558",
+					"text": "#% increased Mana Reservation Efficiency of Skills",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_3640956958",
+					"text": "Projectiles Pierce 2 additional Targets",
+					"type": "explicit"
+				}
+			]
+		},
+		{
+			"id": "implicit",
+			"label": "Implicit",
+			"entries": [
+				{
+					"id": "implicit.stat_2974417149",
+					"text": "#% increased Spell Damage",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_3299347043",
+					"text": "+# to maximum Life",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_587431675",
+					"text": "#% increased Global Critical Strike Chance",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_3917489142",
+					"text": "+#% to Item Rarity",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_4080418644",
+					"text": "+# to Strength",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_1379411836",
+					"text": "+# to all Attributes",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_3141070085",
+					"text": "#% increased Elemental Damage",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_2923486259",
+					"text": "+#% to Chaos Resistance",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_3489782002",
+					"text": "+# to maximum Energy Shield",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_2915988346",
+					"text": "+#% to Fire and Cold Resistances",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_2901986750",
+					"text": "+#% to all Elemental Resistances",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_3556824919",
+					"text": "+#% to Global Critical Strike Multiplier",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_2300185227",
+					"text": "+# to Dexterity and Intelligence",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_1671376347",
+					"text": "+#% to Lightning Resistance",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_1702195217",
+					"text": "+#% Chance to Block Attack Damage",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_4220027924",
+					"text": "+#% to Cold Resistance",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_3441501978",
+					"text": "+#% to Fire and Lightning Resistances",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_3372524247",
+					"text": "+#% to Fire Resistance",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_2250533757",
+					"text": "#% increased Movement Speed",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_328541901",
+					"text": "+# to Intelligence",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_3261801346",
+					"text": "+# to Dexterity",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_2517001139",
+					"text": "#% increased Stun Duration on Enemies",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_1535626285",
+					"text": "+# to Strength and Intelligence",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_1050105434",
+					"text": "+# to maximum Mana",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_1310194496",
+					"text": "#% increased Global Physical Damage",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_691932474",
+					"text": "+# to Accuracy Rating (Local)",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_387439868",
+					"text": "#% increased Elemental Damage with Attack Skills",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_2375316951",
+					"text": "#% increased Critical Strike Chance",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_983749596",
+					"text": "#% increased maximum Life",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_280731498",
+					"text": "#% increased Area of Effect",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_19803471",
+					"text": "+#% Chance to Block Spell Damage",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_2154246560",
+					"text": "#% increased Damage",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_55876295",
+					"text": "#% of Physical Attack Damage Leeched as Life (Local)",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_681332047",
+					"text": "#% increased Attack Speed",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_836936635",
+					"text": "Regenerate #% of Life per second",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_3417711605",
+					"text": "Damage Penetrates #% Cold Resistance",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_736967255",
+					"text": "#% increased Chaos Damage",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_3291658075",
+					"text": "#% increased Cold Damage",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_2231156303",
+					"text": "#% increased Lightning Damage",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_3962278098",
+					"text": "#% increased Fire Damage",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_4095671657",
+					"text": "+#% to maximum Fire Resistance",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_2797971005",
+					"text": "Gain # Life per Enemy Hit with Attacks",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_2653955271",
+					"text": "Damage Penetrates #% Fire Resistance",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_3676141501",
+					"text": "+#% to maximum Cold Resistance",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_818778753",
+					"text": "Damage Penetrates #% Lightning Resistance",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_3759663284",
+					"text": "#% increased Projectile Speed",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_2748665614",
+					"text": "#% increased maximum Mana",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_2482852589",
+					"text": "#% increased maximum Energy Shield",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_210067635",
+					"text": "#% increased Attack Speed (Local)",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_3771516363",
+					"text": "#% additional Physical Damage Reduction",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_4078695",
+					"text": "+# to Maximum Frenzy Charges",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_569299859",
+					"text": "+#% to all maximum Resistances",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_503138266",
+					"text": "#% increased Elemental Damage with Melee Weapons",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_1389153006",
+					"text": "#% increased Global Defences",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_2843214518",
+					"text": "#% increased Attack Damage",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_2866361420",
+					"text": "#% increased Armour",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_1871765599",
+					"text": "#% chance to Avoid being Shocked",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_2672805335",
+					"text": "#% increased Attack and Cast Speed",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_1515657623",
+					"text": "+# to Maximum Endurance Charges",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_4237190083",
+					"text": "#% increased Mana Reservation Efficiency of Skills",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_1509134228",
+					"text": "#% increased Physical Damage",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_2878959938",
+					"text": "#% increased Action Speed",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_709508406",
+					"text": "Adds # to # Fire Damage (Local)",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_2387423236",
+					"text": "Adds # to # Cold Damage",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_966747987",
+					"text": "+# to maximum number of Raised Zombies",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_227523295",
+					"text": "+# to Maximum Power Charges",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_2067062068",
+					"text": "Projectiles Pierce # additional Targets",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_1011760251",
+					"text": "+#% to maximum Lightning Resistance",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_1940865751",
+					"text": "Adds # to # Physical Damage (Local)",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_1037193709",
+					"text": "Adds # to # Cold Damage (Local)",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_3336890334",
+					"text": "Adds # to # Lightning Damage (Local)",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_3988349707",
+					"text": "+#% to Damage over Time Multiplier",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_3143208761",
+					"text": "#% increased Attributes",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_4101445926",
+					"text": "#% increased Mana Cost Efficiency",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_4251717817",
+					"text": "#% increased Area Damage",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_884586851",
+					"text": "#% increased Quantity of Items found",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_1826802197",
+					"text": "#% chance to gain a Frenzy Charge on Kill",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_3342989455",
+					"text": "#% of Physical Damage from Hits taken as Fire Damage",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_1661253443",
+					"text": "Non-Vaal Strike Skills target # additional nearby Enemy",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_989800292",
+					"text": "Regenerate #% of Life per second per Endurance Charge",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_800141891",
+					"text": "#% chance to Freeze, Shock and Ignite",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_1004011302",
+					"text": "#% increased Cooldown Recovery Rate",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_1062208444",
+					"text": "#% increased Armour (Local)",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_2223678961",
+					"text": "Adds # to # Chaos Damage (Local)",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_3753703249",
+					"text": "Gain #% of Physical Damage as Extra Damage of a random Element",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_1901158930",
+					"text": "Bleeding cannot be inflicted on you",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_2133341901",
+					"text": "#% of Physical Damage Converted to Cold Damage",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_1923879260",
+					"text": "Attacks have #% chance to cause Bleeding",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_2483795307",
+					"text": "#% chance to gain a Power Charge on Kill",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_3515686789",
+					"text": "#% increased Damage per Endurance Charge",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_4052037485",
+					"text": "+# to maximum Energy Shield (Local)",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_1334060246",
+					"text": "Adds # to # Lightning Damage",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_74338099",
+					"text": "Skills fire an additional Projectile",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_3484657501",
+					"text": "+# to Armour (Local)",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_4138979329",
+					"text": "+# to Maximum Power Charges and Maximum Endurance Charges",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_4253454700",
+					"text": "+#% Chance to Block (Shields)",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_795138349",
+					"text": "#% chance to Poison on Hit",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_1533563525",
+					"text": "#% of Physical Damage Converted to Fire Damage",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_1538773178",
+					"text": "#% chance to Shock",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_1017730114",
+					"text": "#% of Lightning Damage from Hits taken as Cold Damage",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_1054322244",
+					"text": "#% chance to gain an Endurance Charge on Kill",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_1234687045",
+					"text": "#% increased Maximum Energy Shield from Equipped Gloves and Boots",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_1189760108",
+					"text": "#% of Cold Damage from Hits taken as Fire Damage",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_3375859421",
+					"text": "#% of Lightning Damage from Hits taken as Fire Damage",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_1313503107",
+					"text": "#% of Cold Damage from Hits taken as Lightning Damage",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_2522672898",
+					"text": "#% of Fire Damage from Hits taken as Cold Damage",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_1504091975",
+					"text": "#% of Fire Damage from Hits taken as Lightning Damage",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_803185500",
+					"text": "#% increased Effect of your Marks",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_1434716233",
+					"text": "Warcries Exert # additional Attack",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_803737631",
+					"text": "+# to Accuracy Rating",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_2419712247",
+					"text": "#% increased Duration of Ailments on Enemies",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_66303477",
+					"text": "+# to Minimum Endurance, Frenzy and Power Charges",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_3593843976",
+					"text": "#% of Physical Attack Damage Leeched as Life",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_2902845638",
+					"text": "Projectiles Pierce # additional Targets",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_3531280422",
+					"text": "Adds # to # Chaos Damage",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_1217730254",
+					"text": "Enemies take #% increased Damage for each type of Ailment you have inflicted on them",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_3682839745",
+					"text": "#% chance to gain a Brine Charge instead of an Endurance Charge",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_321077055",
+					"text": "Adds # to # Fire Damage",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_141810208",
+					"text": "#% of Attack Damage Leeched as Life",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_1828023575",
+					"text": "#% of Attack Damage Leeched as Life",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_4237442815",
+					"text": "+#% to Melee Critical Strike Multiplier",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_4080206249",
+					"text": "Gain up to maximum Endurance Charges when you take a Critical Strike",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_4159248054",
+					"text": "#% increased Warcry Cooldown Recovery Rate",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_125218179",
+					"text": "+# to maximum number of Spectres",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_3885634897",
+					"text": "#% chance to Poison on Hit (Local)",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_991194404",
+					"text": "Regenerate #% of Energy Shield per Second while affected by Discipline",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_1873457881",
+					"text": "#% additional Physical Damage Reduction while affected by Determination",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_969576725",
+					"text": "+#% chance to Evade Attack Hits while affected by Grace",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_2759003954",
+					"text": "Minions have +#% to Damage over Time Multiplier",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_1238227257",
+					"text": "Debuffs on you expire #% faster",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_2545584555",
+					"text": "#% increased Effect of Withered",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_3655769732",
+					"text": "+#% to Quality of all Skill Gems",
+					"type": "implicit"
+				},
+				{
+					"id": "implicit.stat_1269219558",
+					"text": "#% increased Mana Reservation Efficiency of Skills",
+					"type": "implicit"
+				}
+			]
+		},
+		{
+			"id": "fractured",
+			"label": "Fractured",
+			"entries": [
+				{
+					"id": "fractured.stat_3299347043",
+					"text": "+# to maximum Life",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_4220027924",
+					"text": "+#% to Cold Resistance",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_1671376347",
+					"text": "+#% to Lightning Resistance",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_3372524247",
+					"text": "+#% to Fire Resistance",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_1050105434",
+					"text": "+# to maximum Mana",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_328541901",
+					"text": "+# to Intelligence",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_3261801346",
+					"text": "+# to Dexterity",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_2923486259",
+					"text": "+#% to Chaos Resistance",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_3556824919",
+					"text": "+#% to Global Critical Strike Multiplier",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_4080418644",
+					"text": "+# to Strength",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_3917489142",
+					"text": "+#% to Item Rarity",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_4052037485",
+					"text": "+# to maximum Energy Shield (Local)",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_210067635",
+					"text": "#% increased Attack Speed (Local)",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_3489782002",
+					"text": "+# to maximum Energy Shield",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_1509134228",
+					"text": "#% increased Physical Damage",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_2250533757",
+					"text": "#% increased Movement Speed",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_2901986750",
+					"text": "+#% to all Elemental Resistances",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_2375316951",
+					"text": "#% increased Critical Strike Chance",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_803737631",
+					"text": "+# to Accuracy Rating",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_3484657501",
+					"text": "+# to Armour (Local)",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_3336890334",
+					"text": "Adds # to # Lightning Damage (Local)",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_691932474",
+					"text": "+# to Accuracy Rating (Local)",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_681332047",
+					"text": "#% increased Attack Speed",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_709508406",
+					"text": "Adds # to # Fire Damage (Local)",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_1037193709",
+					"text": "Adds # to # Cold Damage (Local)",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_2974417149",
+					"text": "#% increased Spell Damage",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_387439868",
+					"text": "#% increased Elemental Damage with Attack Skills",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_1940865751",
+					"text": "Adds # to # Physical Damage (Local)",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_2231156303",
+					"text": "#% increased Lightning Damage",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_587431675",
+					"text": "#% increased Global Critical Strike Chance",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_3988349707",
+					"text": "+#% to Damage over Time Multiplier",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_3962278098",
+					"text": "#% increased Fire Damage",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_3291658075",
+					"text": "#% increased Cold Damage",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_3759663284",
+					"text": "#% increased Projectile Speed",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_1062208444",
+					"text": "#% increased Armour (Local)",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_3321629045",
+					"text": "#% increased Armour and Energy Shield (Local)",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_1379411836",
+					"text": "+# to all Attributes",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_983749596",
+					"text": "#% increased maximum Life",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_2482852589",
+					"text": "#% increased maximum Energy Shield",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_2300185227",
+					"text": "+# to Dexterity and Intelligence",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_809229260",
+					"text": "+# to Armour",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_4251717817",
+					"text": "#% increased Area Damage",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_3593843976",
+					"text": "#% of Physical Attack Damage Leeched as Life",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_2223678961",
+					"text": "Adds # to # Chaos Damage (Local)",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_2517001139",
+					"text": "#% increased Stun Duration on Enemies",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_3771516363",
+					"text": "#% additional Physical Damage Reduction",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_4237190083",
+					"text": "#% increased Mana Reservation Efficiency of Skills",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_2748665614",
+					"text": "#% increased maximum Mana",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_2154246560",
+					"text": "#% increased Damage",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_3885634897",
+					"text": "#% chance to Poison on Hit (Local)",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_2797971005",
+					"text": "Gain # Life per Enemy Hit with Attacks",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_2672805335",
+					"text": "#% increased Attack and Cast Speed",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_1310194496",
+					"text": "#% increased Global Physical Damage",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_1923879260",
+					"text": "Attacks have #% chance to cause Bleeding",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_3639275092",
+					"text": "#% increased Attribute Requirements",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_1535626285",
+					"text": "+# to Strength and Intelligence",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_2866361420",
+					"text": "#% increased Armour",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_2915988346",
+					"text": "+#% to Fire and Cold Resistances",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_252507949",
+					"text": "+#% to Critical Strike Multiplier with Two Handed Melee Weapons",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_3441501978",
+					"text": "+#% to Fire and Lightning Resistances",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_378817135",
+					"text": "+#% to Fire and Chaos Resistances",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_3676141501",
+					"text": "+#% to maximum Cold Resistance",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_4095671657",
+					"text": "+#% to maximum Fire Resistance",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_795138349",
+					"text": "#% chance to Poison on Hit",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_1538773178",
+					"text": "#% chance to Shock",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_55876295",
+					"text": "#% of Physical Attack Damage Leeched as Life (Local)",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_4237442815",
+					"text": "+#% to Melee Critical Strike Multiplier",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_736967255",
+					"text": "#% increased Chaos Damage",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_280731498",
+					"text": "#% increased Area of Effect",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_4101445926",
+					"text": "#% increased Mana Cost Efficiency",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_321077055",
+					"text": "Adds # to # Fire Damage",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_1334060246",
+					"text": "Adds # to # Lightning Damage",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_1569407745",
+					"text": "+#% to Critical Strike Multiplier with Elemental Skills",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_1826802197",
+					"text": "#% chance to gain a Frenzy Charge on Kill",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_1011760251",
+					"text": "+#% to maximum Lightning Resistance",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_2387423236",
+					"text": "Adds # to # Cold Damage",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_1871765599",
+					"text": "#% chance to Avoid being Shocked",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_3465022881",
+					"text": "+#% to Lightning and Chaos Resistances",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_2133341901",
+					"text": "#% of Physical Damage Converted to Cold Damage",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_1389153006",
+					"text": "#% increased Global Defences",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_1533563525",
+					"text": "#% of Physical Damage Converted to Fire Damage",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_2483795307",
+					"text": "#% chance to gain a Power Charge on Kill",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_1778298516",
+					"text": "+#% Chance to Block Attack Damage while wielding a Staff",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_966747987",
+					"text": "+# to maximum number of Raised Zombies",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_1004011302",
+					"text": "#% increased Cooldown Recovery Rate",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_3738001379",
+					"text": "#% chance to gain a Flask Charge when you deal a Critical Strike",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_569299859",
+					"text": "+#% to all maximum Resistances",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_4253454700",
+					"text": "+#% Chance to Block (Shields)",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_2067062068",
+					"text": "Projectiles Pierce # additional Targets",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_1256719186",
+					"text": "#% increased Duration",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_3196823591",
+					"text": "#% increased Charge Recovery",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_1054322244",
+					"text": "#% chance to gain an Endurance Charge on Kill",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_884586851",
+					"text": "#% increased Quantity of Items found",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_542375676",
+					"text": "Grants Immunity to Poison for # seconds if used while Poisoned",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_2448920197",
+					"text": "#% increased effect",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_3393628375",
+					"text": "+#% to Cold and Chaos Resistances",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_4078695",
+					"text": "+# to Maximum Frenzy Charges",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_886931978",
+					"text": "#% more Recovery if used while on Low Life",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_4283407333",
+					"text": "+# to Level of all Skill Gems",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_3182498570",
+					"text": "#% increased Movement Speed during Effect",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_3143208761",
+					"text": "#% increased Attributes",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_125218179",
+					"text": "+# to maximum number of Spectres",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_3342989455",
+					"text": "#% of Physical Damage from Hits taken as Fire Damage",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_2008255263",
+					"text": "#% increased Critical Strike Chance during Effect",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_2380848911",
+					"text": "You take #% reduced Extra Damage from Critical Strikes per Endurance Charge",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_1693613464",
+					"text": "#% increased Armour during Effect",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_962725504",
+					"text": "#% additional Elemental Resistances during Effect",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_3515686789",
+					"text": "#% increased Damage per Endurance Charge",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_4265534424",
+					"text": "#% reduced Effect of Curses on you during Effect",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_3642618258",
+					"text": "#% chance to Avoid being Shocked during Effect",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_19803471",
+					"text": "+#% Chance to Block Spell Damage",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_227523295",
+					"text": "+# to Maximum Power Charges",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_1152182658",
+					"text": "1 Added Passive Skill is Martial Prowess",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_1702195217",
+					"text": "+#% Chance to Block Attack Damage",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_1984113628",
+					"text": "#% increased Effect of Chill and Shock on you",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_803185500",
+					"text": "#% increased Effect of your Marks",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_3417711605",
+					"text": "Damage Penetrates #% Cold Resistance",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_2653955271",
+					"text": "Damage Penetrates #% Fire Resistance",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_836936635",
+					"text": "Regenerate #% of Life per second",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_818778753",
+					"text": "Damage Penetrates #% Lightning Resistance",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_3141070085",
+					"text": "#% increased Elemental Damage",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_2250169390",
+					"text": "1 Added Passive Skill is Overlord",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_1515657623",
+					"text": "+# to Maximum Endurance Charges",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_2843214518",
+					"text": "#% increased Attack Damage",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_2016723660",
+					"text": "+#% to All Resistances",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_2244243943",
+					"text": "1 Added Passive Skill is Weight Advantage",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_1238227257",
+					"text": "Debuffs on you expire #% faster",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_4079888060",
+					"text": "# Added Passive Skills are Jewel Sockets",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_1661253443",
+					"text": "Non-Vaal Strike Skills target # additional nearby Enemy",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_800141891",
+					"text": "#% chance to Freeze, Shock and Ignite",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_2419712247",
+					"text": "#% increased Duration of Ailments on Enemies",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_4159248054",
+					"text": "#% increased Warcry Cooldown Recovery Rate",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_1269219558",
+					"text": "#% increased Mana Reservation Efficiency of Skills",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_3753703249",
+					"text": "Gain #% of Physical Damage as Extra Damage of a random Element",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_74338099",
+					"text": "Skills fire an additional Projectile",
+					"type": "fractured"
+				},
+				{
+					"id": "fractured.stat_960081730",
+					"text": "Adds # to # Physical Damage",
+					"type": "fractured"
+				}
+			]
+		},
+		{
+			"id": "enchant",
+			"label": "Enchant",
+			"entries": [
+				{
+					"id": "enchant.stat_3086156145",
+					"text": "Adds # Passive Skills",
+					"type": "enchant"
+				},
+				{
+					"id": "enchant.stat_4079888060",
+					"text": "# Added Passive Skills are Jewel Sockets",
+					"type": "enchant"
+				},
+				{
+					"id": "enchant.stat_4123533923",
+					"text": "Gains no Charges during Effect",
+					"type": "enchant"
+				},
+				{
+					"id": "enchant.stat_2448920197",
+					"text": "#% increased effect",
+					"type": "enchant"
+				},
+				{
+					"id": "enchant.stat_3639275092",
+					"text": "#% increased Attribute Requirements",
+					"type": "enchant"
+				},
+				{
+					"id": "enchant.stat_1256719186",
+					"text": "#% increased Duration",
+					"type": "enchant"
+				},
+				{
+					"id": "enchant.stat_1515657623",
+					"text": "+# to Maximum Endurance Charges",
+					"type": "enchant"
+				},
+				{
+					"id": "enchant.stat_4078695",
+					"text": "+# to Maximum Frenzy Charges",
+					"type": "enchant"
+				},
+				{
+					"id": "enchant.stat_227523295",
+					"text": "+# to Maximum Power Charges",
+					"type": "enchant"
+				},
+				{
+					"id": "enchant.stat_2250533757",
+					"text": "#% increased Movement Speed",
+					"type": "enchant"
+				},
+				{
+					"id": "enchant.stat_3988349707",
+					"text": "+#% to Damage over Time Multiplier",
+					"type": "enchant"
+				},
+				{
+					"id": "enchant.stat_983749596",
+					"text": "#% increased maximum Life",
+					"type": "enchant"
+				},
+				{
+					"id": "enchant.stat_776287420",
+					"text": "+# to Level of all Herald Skill Gems",
+					"type": "enchant"
+				},
+				{
+					"id": "enchant.stat_2954116742|64882",
+					"text": "Allocates Disciple of the Unyielding",
+					"type": "enchant"
+				},
+				{
+					"id": "enchant.stat_1389153006",
+					"text": "#% increased Global Defences",
+					"type": "enchant"
+				},
+				{
+					"id": "enchant.stat_3336890334",
+					"text": "Adds # to # Lightning Damage (Local)",
+					"type": "enchant"
+				},
+				{
+					"id": "enchant.stat_2067062068",
+					"text": "Projectiles Pierce # additional Targets",
+					"type": "enchant"
+				},
+				{
+					"id": "enchant.stat_4118694562",
+					"text": "Gain #% of Maximum Life as Extra Armour",
+					"type": "enchant"
+				},
+				{
+					"id": "enchant.stat_1004011302",
+					"text": "#% increased Cooldown Recovery Rate",
+					"type": "enchant"
+				},
+				{
+					"id": "enchant.stat_3417711605",
+					"text": "Damage Penetrates #% Cold Resistance",
+					"type": "enchant"
+				},
+				{
+					"id": "enchant.stat_709508406",
+					"text": "Adds # to # Fire Damage (Local)",
+					"type": "enchant"
+				},
+				{
+					"id": "enchant.stat_2974417149",
+					"text": "#% increased Spell Damage",
+					"type": "enchant"
+				},
+				{
+					"id": "enchant.stat_125218179",
+					"text": "+# to maximum number of Spectres",
+					"type": "enchant"
+				},
+				{
+					"id": "enchant.stat_1011760251",
+					"text": "+#% to maximum Lightning Resistance",
+					"type": "enchant"
+				},
+				{
+					"id": "enchant.stat_3759663284",
+					"text": "#% increased Projectile Speed",
+					"type": "enchant"
+				},
+				{
+					"id": "enchant.stat_3556824919",
+					"text": "+#% to Global Critical Strike Multiplier",
+					"type": "enchant"
+				},
+				{
+					"id": "enchant.stat_2748665614",
+					"text": "#% increased maximum Mana",
+					"type": "enchant"
+				},
+				{
+					"id": "enchant.stat_1509134228",
+					"text": "#% increased Physical Damage",
+					"type": "enchant"
+				},
+				{
+					"id": "enchant.stat_4095671657",
+					"text": "+#% to maximum Fire Resistance",
+					"type": "enchant"
+				},
+				{
+					"id": "enchant.stat_2653955271",
+					"text": "Damage Penetrates #% Fire Resistance",
+					"type": "enchant"
+				},
+				{
+					"id": "enchant.stat_818778753",
+					"text": "Damage Penetrates #% Lightning Resistance",
+					"type": "enchant"
+				},
+				{
+					"id": "enchant.stat_3196823591",
+					"text": "#% increased Charge Recovery",
+					"type": "enchant"
+				},
+				{
+					"id": "enchant.stat_2635869389",
+					"text": "Unaffected by Ignite",
+					"type": "enchant"
+				},
+				{
+					"id": "enchant.stat_280731498",
+					"text": "#% increased Area of Effect",
+					"type": "enchant"
+				},
+				{
+					"id": "enchant.stat_2954116742|58218",
+					"text": "Allocates Purity of Flesh",
+					"type": "enchant"
+				},
+				{
+					"id": "enchant.stat_4283407333",
+					"text": "+# to Level of all Skill Gems",
+					"type": "enchant"
+				},
+				{
+					"id": "enchant.stat_1310194496",
+					"text": "#% increased Global Physical Damage",
+					"type": "enchant"
+				},
+				{
+					"id": "enchant.stat_3655769732",
+					"text": "+#% to Quality of all Skill Gems",
+					"type": "enchant"
+				},
+				{
+					"id": "enchant.stat_1434716233",
+					"text": "Warcries Exert # additional Attack",
+					"type": "enchant"
+				},
+				{
+					"id": "enchant.stat_3962278098",
+					"text": "#% increased Fire Damage",
+					"type": "enchant"
+				},
+				{
+					"id": "enchant.stat_3143208761",
+					"text": "#% increased Attributes",
+					"type": "enchant"
+				},
+				{
+					"id": "enchant.stat_74338099",
+					"text": "Skills fire an additional Projectile",
+					"type": "enchant"
+				},
+				{
+					"id": "enchant.stat_942531362",
+					"text": "Hits ignore Enemy Physical Damage Reduction",
+					"type": "enchant"
+				},
+				{
+					"id": "enchant.stat_66303477",
+					"text": "+# to Minimum Endurance, Frenzy and Power Charges",
+					"type": "enchant"
+				},
+				{
+					"id": "enchant.stat_3676141501",
+					"text": "+#% to maximum Cold Resistance",
+					"type": "enchant"
+				},
+				{
+					"id": "enchant.stat_1538773178",
+					"text": "#% chance to Shock",
+					"type": "enchant"
+				},
+				{
+					"id": "enchant.stat_2759003954",
+					"text": "Minions have +#% to Damage over Time Multiplier",
+					"type": "enchant"
+				},
+				{
+					"id": "enchant.stat_1037193709",
+					"text": "Adds # to # Cold Damage (Local)",
+					"type": "enchant"
+				},
+				{
+					"id": "enchant.stat_3554587210",
+					"text": "#% of Cold and Lightning Damage from Hits taken as Fire Damage",
+					"type": "enchant"
+				},
+				{
+					"id": "enchant.stat_4159248054",
+					"text": "#% increased Warcry Cooldown Recovery Rate",
+					"type": "enchant"
+				},
+				{
+					"id": "enchant.stat_210067635",
+					"text": "#% increased Attack Speed (Local)",
+					"type": "enchant"
+				},
+				{
+					"id": "enchant.stat_803185500",
+					"text": "#% increased Effect of your Marks",
+					"type": "enchant"
+				},
+				{
+					"id": "enchant.stat_2545584555",
+					"text": "#% increased Effect of Withered",
+					"type": "enchant"
+				},
+				{
+					"id": "enchant.stat_2878959938",
+					"text": "#% increased Action Speed",
+					"type": "enchant"
+				},
+				{
+					"id": "enchant.stat_2223678961",
+					"text": "Adds # to # Chaos Damage (Local)",
+					"type": "enchant"
+				},
+				{
+					"id": "enchant.stat_141810208",
+					"text": "#% of Attack Damage Leeched as Life",
+					"type": "enchant"
+				},
+				{
+					"id": "enchant.stat_836936635",
+					"text": "Regenerate #% of Life per second",
+					"type": "enchant"
+				},
+				{
+					"id": "enchant.stat_3291658075",
+					"text": "#% increased Cold Damage",
+					"type": "enchant"
+				},
+				{
+					"id": "enchant.stat_2375316951",
+					"text": "#% increased Critical Strike Chance",
+					"type": "enchant"
+				},
+				{
+					"id": "enchant.stat_2231156303",
+					"text": "#% increased Lightning Damage",
+					"type": "enchant"
+				},
+				{
+					"id": "enchant.stat_736967255",
+					"text": "#% increased Chaos Damage",
+					"type": "enchant"
+				},
+				{
+					"id": "enchant.stat_1871765599",
+					"text": "#% chance to Avoid being Shocked",
+					"type": "enchant"
+				},
+				{
+					"id": "enchant.stat_795138349",
+					"text": "#% chance to Poison on Hit",
+					"type": "enchant"
+				},
+				{
+					"id": "enchant.stat_1923879260",
+					"text": "Attacks have #% chance to cause Bleeding",
+					"type": "enchant"
+				},
+				{
+					"id": "enchant.stat_1826802197",
+					"text": "#% chance to gain a Frenzy Charge on Kill",
+					"type": "enchant"
+				},
+				{
+					"id": "enchant.stat_3885634897",
+					"text": "#% chance to Poison on Hit (Local)",
+					"type": "enchant"
+				},
+				{
+					"id": "enchant.stat_2517001139",
+					"text": "#% increased Stun Duration on Enemies",
+					"type": "enchant"
+				},
+				{
+					"id": "enchant.stat_1054322244",
+					"text": "#% chance to gain an Endurance Charge on Kill",
+					"type": "enchant"
+				},
+				{
+					"id": "enchant.stat_2483795307",
+					"text": "#% chance to gain a Power Charge on Kill",
+					"type": "enchant"
+				},
+				{
+					"id": "enchant.stat_55876295",
+					"text": "#% of Physical Attack Damage Leeched as Life (Local)",
+					"type": "enchant"
+				}
+			]
+		},
+		{
+			"id": "crafted",
+			"label": "Crafted",
+			"entries": [
+				{
+					"id": "crafted.stat_3299347043",
+					"text": "+# to maximum Life",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_387439868",
+					"text": "#% increased Elemental Damage with Attack Skills",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_3372524247",
+					"text": "+#% to Fire Resistance",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_1671376347",
+					"text": "+#% to Lightning Resistance",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_4220027924",
+					"text": "+#% to Cold Resistance",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_2250533757",
+					"text": "#% increased Movement Speed",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_1050105434",
+					"text": "+# to maximum Mana",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_2915988346",
+					"text": "+#% to Fire and Cold Resistances",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_210067635",
+					"text": "#% increased Attack Speed (Local)",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_1509134228",
+					"text": "#% increased Physical Damage",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_3441501978",
+					"text": "+#% to Fire and Lightning Resistances",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_4052037485",
+					"text": "+# to maximum Energy Shield (Local)",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_2974417149",
+					"text": "#% increased Spell Damage",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_3489782002",
+					"text": "+# to maximum Energy Shield",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_2154246560",
+					"text": "#% increased Damage",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_1062208444",
+					"text": "#% increased Armour (Local)",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_378817135",
+					"text": "+#% to Fire and Chaos Resistances",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_280731498",
+					"text": "#% increased Area of Effect",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_3465022881",
+					"text": "+#% to Lightning and Chaos Resistances",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_3261801346",
+					"text": "+# to Dexterity",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_1940865751",
+					"text": "Adds # to # Physical Damage (Local)",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_3393628375",
+					"text": "+#% to Cold and Chaos Resistances",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_2901986750",
+					"text": "+#% to all Elemental Resistances",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_328541901",
+					"text": "+# to Intelligence",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_2375316951",
+					"text": "#% increased Critical Strike Chance",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_681332047",
+					"text": "#% increased Attack Speed",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_4080418644",
+					"text": "+# to Strength",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_587431675",
+					"text": "#% increased Global Critical Strike Chance",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_2482852589",
+					"text": "#% increased maximum Energy Shield",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_3321629045",
+					"text": "#% increased Armour and Energy Shield (Local)",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_2748665614",
+					"text": "#% increased maximum Mana",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_983749596",
+					"text": "#% increased maximum Life",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_3556824919",
+					"text": "+#% to Global Critical Strike Multiplier",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_1535626285",
+					"text": "+# to Strength and Intelligence",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_3962278098",
+					"text": "#% increased Fire Damage",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_3484657501",
+					"text": "+# to Armour (Local)",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_4251717817",
+					"text": "#% increased Area Damage",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_1379411836",
+					"text": "+# to all Attributes",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_2387423236",
+					"text": "Adds # to # Cold Damage",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_2300185227",
+					"text": "+# to Dexterity and Intelligence",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_871270154",
+					"text": "Regenerate #% of Life per second during Effect",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_2231156303",
+					"text": "#% increased Lightning Damage",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_736967255",
+					"text": "#% increased Chaos Damage",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_1334060246",
+					"text": "Adds # to # Lightning Damage",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_3291658075",
+					"text": "#% increased Cold Damage",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_3342989455",
+					"text": "#% of Physical Damage from Hits taken as Fire Damage",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_1037193709",
+					"text": "Adds # to # Cold Damage (Local)",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_3336890334",
+					"text": "Adds # to # Lightning Damage (Local)",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_2067062068",
+					"text": "Projectiles Pierce # additional Targets",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_321077055",
+					"text": "Adds # to # Fire Damage",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_2008255263",
+					"text": "#% increased Critical Strike Chance during Effect",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_809229260",
+					"text": "+# to Armour",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_709508406",
+					"text": "Adds # to # Fire Damage (Local)",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_3143208761",
+					"text": "#% increased Attributes",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_966747987",
+					"text": "+# to maximum number of Raised Zombies",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_3759663284",
+					"text": "#% increased Projectile Speed",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_2133341901",
+					"text": "#% of Physical Damage Converted to Cold Damage",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_3593843976",
+					"text": "#% of Physical Attack Damage Leeched as Life",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_1310194496",
+					"text": "#% increased Global Physical Damage",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_691932474",
+					"text": "+# to Accuracy Rating (Local)",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_3885634897",
+					"text": "#% chance to Poison on Hit (Local)",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_803737631",
+					"text": "+# to Accuracy Rating",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_2672805335",
+					"text": "#% increased Attack and Cast Speed",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_1004011302",
+					"text": "#% increased Cooldown Recovery Rate",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_3182498570",
+					"text": "#% increased Movement Speed during Effect",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_1533563525",
+					"text": "#% of Physical Damage Converted to Fire Damage",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_1538773178",
+					"text": "#% chance to Shock",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_3917489142",
+					"text": "+#% to Item Rarity",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_3771516363",
+					"text": "#% additional Physical Damage Reduction",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_2866361420",
+					"text": "#% increased Armour",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_3515686789",
+					"text": "#% increased Damage per Endurance Charge",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_4101445926",
+					"text": "#% increased Mana Cost Efficiency",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_836936635",
+					"text": "Regenerate #% of Life per second",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_4253454700",
+					"text": "+#% Chance to Block (Shields)",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_55876295",
+					"text": "#% of Physical Attack Damage Leeched as Life (Local)",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_1984113628",
+					"text": "#% increased Effect of Chill and Shock on you",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_1702195217",
+					"text": "+#% Chance to Block Attack Damage",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_1871765599",
+					"text": "#% chance to Avoid being Shocked",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_2797971005",
+					"text": "Gain # Life per Enemy Hit with Attacks",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_19803471",
+					"text": "+#% Chance to Block Spell Damage",
+					"type": "crafted"
+				},
+				{
+					"id": "crafted.stat_2517001139",
+					"text": "#% increased Stun Duration on Enemies",
+					"type": "crafted"
+				}
+			]
+		}
+	]
+}

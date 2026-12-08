@@ -1,6 +1,7 @@
 import "../../styles/tailwind.css";
 import { render } from "preact";
 import { browser } from "wxt/browser";
+import { BUILD_ORIGINS } from "../../background/buildSites";
 import {
 	type LanguageSetting,
 	messagesFor,
@@ -38,6 +39,11 @@ const requestTradeAccess = () =>
 const hasTradeAccess = () =>
 	browser.permissions.contains({ origins: TRADE_ORIGINS });
 
+const requestBuildAccess = () =>
+	browser.permissions.request({ origins: BUILD_ORIGINS });
+const hasBuildAccess = () =>
+	browser.permissions.contains({ origins: BUILD_ORIGINS });
+
 const requestNotifications = () =>
 	browser.permissions.request({ permissions: ["notifications"] });
 const hasNotifications = () =>
@@ -69,6 +75,8 @@ if (root) {
 				hasPricingAccess={hasPricingAccess}
 				requestTradeAccess={requestTradeAccess}
 				hasTradeAccess={hasTradeAccess}
+				requestBuildAccess={requestBuildAccess}
+				hasBuildAccess={hasBuildAccess}
 				requestNotifications={requestNotifications}
 				hasNotifications={hasNotifications}
 				watchers={browserWatchers}
