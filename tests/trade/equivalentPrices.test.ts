@@ -59,6 +59,42 @@ describe("annotatePrices", () => {
 	});
 });
 
+describe("annotatePrices on the live row", () => {
+	it("goes after the asking price, outside its sort control, above the gold fee", () => {
+		const [item] = capture().results.values();
+		document.body.innerHTML = readFileSync(
+			join(process.cwd(), "tests/fixtures/trade-dom/poe1-result-row.html"),
+			"utf8",
+		).replace(/data-id="[^"]+"/, `data-id="${item?.id}"`);
+		annotatePrices(document, capture(), rates, true);
+		const note = document.querySelector(`[${PRICE_ATTR}]`);
+		expect(note?.previousElementSibling?.getAttribute("data-field")).toBe(
+			"price",
+		);
+		expect(note?.nextElementSibling?.getAttribute("data-field")).toBe("fee");
+		expect(note?.textContent).toBe("≈ 0.0062 div");
+	});
+});
+
+describe("annotatePrices after an update", () => {
+	it("moves a note an older version put after the gold fee", () => {
+		const [item] = capture().results.values();
+		document.body.innerHTML = readFileSync(
+			join(process.cwd(), "tests/fixtures/trade-dom/poe1-result-row.html"),
+			"utf8",
+		).replace(/data-id="[^"]+"/, `data-id="${item?.id}"`);
+		const old = document.createElement("span");
+		old.setAttribute(PRICE_ATTR, "");
+		document.querySelector(".price")?.append(old);
+		annotatePrices(document, capture(), rates, true);
+		const note = document.querySelector(`[${PRICE_ATTR}]`);
+		expect(note?.previousElementSibling?.getAttribute("data-field")).toBe(
+			"price",
+		);
+		expect(document.querySelectorAll(`[${PRICE_ATTR}]`)).toHaveLength(1);
+	});
+});
+
 describe("divination card stacks", () => {
 	it("adds the stack's worth under a card listing's price", () => {
 		const base = parseOverview(poe1Rates, "poe1", "Standard", 0);

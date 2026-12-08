@@ -33,6 +33,13 @@
 			}
 		}
 	},
+	"overrides": [
+		{
+			"includes": ["tests/fixtures/trade-dom/**"],
+			"linter": { "enabled": false },
+			"formatter": { "enabled": false }
+		}
+	],
 	"css": {
 		"parser": {
 			"tailwindDirectives": true

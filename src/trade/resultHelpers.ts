@@ -17,6 +17,37 @@ import { SELECTORS } from "./selectors";
 export const LISTED_ATTR = "data-exile-ledger-listed";
 export const SOCKETS_ATTR = "data-exile-ledger-sockets";
 export const TOOLS_ATTR = "data-exile-ledger-tools";
+export const LINKS_ATTR = "data-exile-ledger-links";
+export const AFFIXES_ATTR = "data-exile-ledger-affixes";
+
+type Affixes = NonNullable<ResultItem["affixes"]>;
+
+/** The affix count at the end of the item card's Item Level line. */
+function placeAffixes(
+	row: Element,
+	line: Element | null,
+	affixes: Affixes | null,
+	t: Messages,
+): boolean {
+	// Looked up across the row: the site reuses rows for other listings, and
+	// the old count may sit on a line that is no longer the Item Level.
+	const found = row.querySelector<HTMLElement>(`[${AFFIXES_ATTR}]`);
+	const existing = found?.parentElement === line ? found : null;
+	if (found && !existing) found.remove();
+	if (!line || !affixes) {
+		existing?.remove();
+		return false;
+	}
+	const text = ` · ${t.trade.affixes(affixes.prefixes, affixes.suffixes)}`;
+	const title = t.trade.affixesTitle(affixes.prefixes, affixes.suffixes);
+	const el = existing ?? line.ownerDocument.createElement("span");
+	el.setAttribute(AFFIXES_ATTR, "");
+	// Unchanged text is left alone so the results observer does not wake again.
+	if (el.textContent !== text) el.textContent = text;
+	if (el.title !== title) el.title = title;
+	if (!existing) line.append(el);
+	return true;
+}
 
 export interface ResultHelperOptions {
 	listingTime: boolean;
@@ -63,26 +94,58 @@ function linksFor(item: ResultItem, game: Game, t: Messages): ItemLink[] {
 	);
 }
 
+function linkElement(doc: Document, { href, label, title }: ItemLink) {
+	const link = doc.createElement("a");
+	link.href = href;
+	link.target = "_blank";
+	link.rel = "noopener noreferrer";
+	link.textContent = label;
+	link.title = title;
+	return link;
+}
+
 /**
- * Affix count, Copy item and the item links in one line. Rebuilt only when
- * what it shows changes, so re-running on every results mutation does not
- * loop the observer; the copy handler is a property, which the observer does
- * not see.
+ * The item links beside the site's own hover buttons in the item column.
+ * Rebuilt only when they change, like the tools strip.
+ */
+function placeLinks(column: Element | null, links: ItemLink[]): boolean {
+	const existing = column?.querySelector<HTMLElement>(
+		`:scope > [${LINKS_ATTR}]`,
+	);
+	if (!column || links.length === 0) {
+		existing?.remove();
+		return false;
+	}
+	const key = JSON.stringify(links);
+	if (existing?.dataset.key === key) return true;
+	existing?.remove();
+	const doc = column.ownerDocument;
+	const el = doc.createElement("div");
+	el.setAttribute(LINKS_ATTR, "");
+	el.dataset.key = key;
+	el.append(...links.map((link) => linkElement(doc, link)));
+	column.append(el);
+	return true;
+}
+
+/**
+ * Affix count and, where the site has no button of its own, Copy item, in
+ * one line by the price. Item links join it only on a row without an item
+ * column. Rebuilt only when what it shows changes, so re-running on every
+ * results mutation does not loop the observer; the copy handler is a
+ * property, which the observer does not see.
  */
 function placeTools(
 	host: Element,
 	before: Element | null,
 	item: ResultItem | undefined,
-	game: Game | null,
-	options: ResultHelperOptions,
+	affixes: Affixes | null,
+	links: ItemLink[],
+	canCopy: boolean,
 	t: Messages,
 	copy: CopyText,
 ): boolean {
 	const existing = host.querySelector<HTMLElement>(`:scope > [${TOOLS_ATTR}]`);
-	const affixes = options.affixCount ? (item?.affixes ?? null) : null;
-	const links =
-		options.itemTools && item && game ? linksFor(item, game, t) : [];
-	const canCopy = options.itemTools && item !== undefined;
 	if (!item || (!affixes && links.length === 0 && !canCopy)) {
 		existing?.remove();
 		return false;
@@ -115,15 +178,7 @@ function placeTools(
 			button.title = t.trade.copyItemTitle;
 			el.append(button);
 		}
-		for (const { href, label, title } of links) {
-			const link = doc.createElement("a");
-			link.href = href;
-			link.target = "_blank";
-			link.rel = "noopener noreferrer";
-			link.textContent = label;
-			link.title = title;
-			el.append(link);
-		}
+		el.append(...links.map((link) => linkElement(doc, link)));
 		host.insertBefore(el, before);
 	}
 	const button = el.querySelector("button");
@@ -182,8 +237,9 @@ function place(
 }
 
 /**
- * The exact listing time and, for PoE1, a note when the item level keeps an
- * item below its base's socket count. Both come from the captured API data.
+ * The exact listing time, for PoE1 a note when the item level keeps an item
+ * below its base's socket count, the affix count, Copy item and the item
+ * links. All come from the captured API data.
  */
 export function annotateResults(
 	scope: RowScope,
@@ -205,7 +261,32 @@ export function annotateResults(
 		const sockets = item && options.socketWarning ? socketNote(item, t) : null;
 		if (place(host, before, LISTED_ATTR, listed)) added++;
 		if (place(host, before, SOCKETS_ATTR, sockets)) added++;
-		if (placeTools(host, before, item, game, options, t, copy)) added++;
+		const tools = options.itemTools && item !== undefined;
+		const links = tools && game ? linksFor(item, game, t) : [];
+		const column = row.querySelector(SELECTORS.itemColumn);
+		const siteCopies = row.querySelector(SELECTORS.siteCopy) !== null;
+		if (placeLinks(column, links)) added++;
+		// A unique's mods are fixed, so prefixes and suffixes tell a buyer nothing.
+		const affixes =
+			options.affixCount && item?.rarity !== "Unique"
+				? (item?.affixes ?? null)
+				: null;
+		const levelLine =
+			row.querySelector(SELECTORS.itemLevel)?.parentElement ?? null;
+		if (placeAffixes(row, levelLine, affixes, t)) added++;
+		if (
+			placeTools(
+				host,
+				before,
+				item,
+				levelLine ? null : affixes,
+				column ? [] : links,
+				tools && !siteCopies,
+				t,
+				copy,
+			)
+		)
+			added++;
 	}
 	return added;
 }

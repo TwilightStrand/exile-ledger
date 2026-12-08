@@ -444,7 +444,7 @@ export const en = {
 				"Shows how many prefixes and suffixes each item has, from the mod tiers the site sends.",
 			itemTools: "Copy item and item links",
 			itemToolsHint:
-				"Adds a button that copies the item as in-game text, and links to the item on the wiki and PoEDB. PoE1 items also get Craft of Exile for their base, and timeless jewels a link to their seed.",
+				"Links the item on the wiki and PoEDB, next to the site's own buttons when you hover the item. PoE1 items also get Craft of Exile for their base, and timeless jewels a link to their seed. Where the site has no copy button, adds one that copies the item as in-game text.",
 			socketWarning: "Socket warning (PoE1)",
 			socketWarningHint:
 				"Notes items whose item level keeps them below the base's socket count, so a 6-socket base that can never have 6.",

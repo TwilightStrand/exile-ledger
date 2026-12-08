@@ -460,7 +460,7 @@ export const pt: Messages = {
 				"Mostra quantos prefixos e sufixos cada item tem, a partir dos níveis de modificadores que o site envia.",
 			itemTools: "Copiar item e links do item",
 			itemToolsHint:
-				"Adiciona um botão que copia o item como texto do jogo e links para o item na wiki e no PoEDB. Itens de PoE1 também ganham o Craft of Exile para a base, e joias atemporais um link para a semente.",
+				"Adiciona links para o item na wiki e no PoEDB, ao lado dos botões do próprio site ao passar o mouse sobre o item. Itens de PoE1 também ganham o Craft of Exile para a base, e joias atemporais um link para a semente. Onde o site não tem botão de copiar, adiciona um que copia o item como texto do jogo.",
 			socketWarning: "Aviso de encaixes (PoE1)",
 			socketWarningHint:
 				"Avisa sobre itens cujo nível do item os deixa abaixo da quantidade de encaixes da base, como uma base de 6 encaixes que nunca poderá ter 6.",
