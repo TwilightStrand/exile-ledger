@@ -5,3 +5,5 @@ node_modules
 web-ext.config.ts
 *.log
 .DS_Store
+# Saved trade pages: the site's assets and other players' listings.
+preview/captures/
