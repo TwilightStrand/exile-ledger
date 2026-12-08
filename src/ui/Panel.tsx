@@ -67,7 +67,7 @@ import { BookmarkTree, type TreeActions } from "./BookmarkTree";
 import { CurrentSearch, type FractureLink } from "./CurrentSearch";
 import { type HistoryActions, HistoryList } from "./HistoryList";
 import { useMessages } from "./i18n";
-import { ChevronLeft, ChevronRight, Mark } from "./icons";
+import { ChevronLeft, ChevronRight, Gear, Mark } from "./icons";
 import { archivedView, historyView, libraryView } from "./libraryView";
 import { PinnedList } from "./PinnedList";
 import { GameSwitch } from "./parts";
@@ -1001,15 +1001,24 @@ export function Panel({
 					>
 						<span class="mx-auto block h-full w-px bg-transparent transition-colors group-hover/handle:bg-ledger-gold/60 group-focus-visible/handle:bg-ledger-gold" />
 					</div>
-					<header class="flex h-12 shrink-0 items-center gap-2.5 border-b border-ledger-line/60 bg-[linear-gradient(180deg,var(--color-ledger-header-from),var(--color-ledger-header-to))] px-3.5">
-						<Mark class="size-5 shrink-0 text-ledger-gold" />
+					<header class="flex h-12 shrink-0 items-center gap-1.5 border-b border-ledger-line/60 bg-[linear-gradient(180deg,var(--color-ledger-header-from),var(--color-ledger-header-to))] px-3.5">
+						<Mark class="mr-1 size-5 shrink-0 text-ledger-gold" />
 						<h1 class="min-w-0 truncate font-display text-[17px] tracking-[0.04em] text-ledger-gold-bright">
 							{t.app.name}
 						</h1>
 						<GameSwitch class="ml-auto" game={game} onChange={setPicked} />
 						<button
 							type="button"
-							class="grid size-7 place-items-center rounded text-ledger-muted transition-colors hover:bg-ledger-raised hover:text-ledger-gold focus-visible:outline-2 focus-visible:outline-ledger-gold"
+							class="grid size-7 shrink-0 place-items-center rounded text-ledger-muted transition-colors hover:bg-ledger-raised hover:text-ledger-gold focus-visible:outline-2 focus-visible:outline-ledger-gold"
+							aria-label={t.popup.openSettings}
+							title={t.popup.openSettings}
+							onClick={onOpenSettings}
+						>
+							<Gear class="size-4" />
+						</button>
+						<button
+							type="button"
+							class="grid size-7 shrink-0 place-items-center rounded text-ledger-muted transition-colors hover:bg-ledger-raised hover:text-ledger-gold focus-visible:outline-2 focus-visible:outline-ledger-gold"
 							aria-expanded={true}
 							aria-controls="exile-ledger-panel"
 							aria-label={t.panel.collapse}
