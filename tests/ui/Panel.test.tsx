@@ -132,6 +132,21 @@ describe("Panel first paint", () => {
 	});
 });
 
+describe("Panel header", () => {
+	it("opens the settings page from the header", async () => {
+		let opened = false;
+		const root = await mount({
+			onOpenSettings: () => {
+				opened = true;
+			},
+		});
+		const header = root.querySelector<HTMLElement>("header");
+		if (!header) throw new Error("no header");
+		await act(async () => button(header, "Open settings")?.click());
+		expect(opened).toBe(true);
+	});
+});
+
 describe("Panel density", () => {
 	it("marks the panel compact so rows shrink, and follows the setting", async () => {
 		const settings = createMemorySettings({ compact: true });
@@ -821,7 +836,9 @@ describe("watchers tab", () => {
 			},
 		});
 		await act(async () => tab(root)?.click());
-		await act(async () => button(root, "Open settings")?.click());
+		const panel = root.querySelector<HTMLElement>("[role=tabpanel]");
+		if (!panel) throw new Error("no tab panel");
+		await act(async () => button(panel, "Open settings")?.click());
 		expect(opened).toBe(true);
 	});
 
@@ -1472,7 +1489,9 @@ describe("Panel sync notice", () => {
 		});
 		expect(notice(root)?.textContent).toContain(en.sync.quota);
 
-		await act(async () => button(root, "Open settings")?.click());
+		const syncNotice = notice(root);
+		if (!syncNotice) throw new Error("no notice");
+		await act(async () => button(syncNotice, "Open settings")?.click());
 		expect(opened).toBe(true);
 
 		await act(async () => button(root, "Dismiss")?.click());

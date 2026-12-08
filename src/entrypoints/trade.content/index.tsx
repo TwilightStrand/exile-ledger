@@ -364,9 +364,13 @@ export default defineContentScript({
 							watchers={browserWatchers}
 							tradeAccess={browserTradeAccess}
 							onOpenSettings={() => {
-								browser.runtime
-									.sendMessage({ type: "exile-ledger:open-settings" })
-									.catch(() => {});
+								// After the extension reloads, an open tab's runtime throws
+								// right away instead of rejecting; nothing can be opened then.
+								try {
+									browser.runtime
+										.sendMessage({ type: "exile-ledger:open-settings" })
+										.catch(() => {});
+								} catch {}
 							}}
 							onJumpToPin={(id) => jumpToResult(document, id)}
 							onReserve={reserver.apply}
