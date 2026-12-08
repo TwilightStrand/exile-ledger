@@ -1,8 +1,16 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
-import { parseFetchResponse, parseSearch } from "../../src/core/tradeApi";
+import {
+	parseFetchResponse,
+	parseSearch,
+	type ResultItem,
+} from "../../src/core/tradeApi";
 import type { CaptureState } from "../../src/trade/captureFeed";
 import {
+	AFFIXES_ATTR,
 	annotateResults,
+	LINKS_ATTR,
 	LISTED_ATTR,
 	SOCKETS_ATTR,
 	TOOLS_ATTR,
@@ -186,5 +194,123 @@ describe("item tools", () => {
 		expect(document.querySelector(`[${TOOLS_ATTR}]`)).toBe(first);
 		annotateResults(document, poe1Capture(), OFF);
 		expect(document.querySelector(`[${TOOLS_ATTR}]`)).toBe(null);
+	});
+});
+
+/** The live row's markup, carrying the first fixture item's id. */
+function liveRow() {
+	document.body.innerHTML = readFileSync(
+		join(process.cwd(), "tests/fixtures/trade-dom/poe1-result-row.html"),
+		"utf8",
+	).replace(/data-id="[^"]+"/, `data-id="${items[0]?.id}"`);
+}
+
+describe("item tools on the live row", () => {
+	it("puts the links in the item column, beside the site's buttons", () => {
+		liveRow();
+		annotateResults(document, poe1Capture(), { ...OFF, itemTools: true });
+		const links = document.querySelector(`.left > [${LINKS_ATTR}]`);
+		expect(
+			[...(links?.querySelectorAll("a") ?? [])].map((a) => a.textContent),
+		).toEqual(["Wiki", "PoEDB", "Craft of Exile"]);
+	});
+
+	it("leaves copying to the site's own button", () => {
+		liveRow();
+		annotateResults(document, poe1Capture(), { ...OFF, itemTools: true });
+		expect(document.querySelector(`[${TOOLS_ATTR}]`)).toBeNull();
+	});
+
+	it("puts the affix count on the Item Level line, outside the searchable field", () => {
+		liveRow();
+		const options = { ...OFF, itemTools: true, affixCount: true };
+		annotateResults(document, poe1Capture(), options);
+		const count = document.querySelector(`[${AFFIXES_ATTR}]`);
+		expect(count?.parentElement?.textContent).toBe("Item Level: 87 · 2P · 3S");
+		expect(count?.previousElementSibling?.getAttribute("data-field")).toBe(
+			"ilvl",
+		);
+		expect(document.querySelector(`[${TOOLS_ATTR}]`)).toBeNull();
+		annotateResults(document, poe1Capture(), OFF);
+		expect(document.querySelector(`[${AFFIXES_ATTR}]`)).toBeNull();
+	});
+
+	it("copies itself where the site's copy button is hidden or missing", () => {
+		const options = { ...OFF, itemTools: true };
+		liveRow();
+		document.querySelector(".left > button.copy")?.classList.add("hidden");
+		annotateResults(document, poe1Capture(), options);
+		expect(document.querySelector(`[${TOOLS_ATTR}] button`)).not.toBeNull();
+		liveRow();
+		document.querySelector(".left > button.copy")?.remove();
+		annotateResults(document, poe1Capture(), options);
+		expect(document.querySelector(`[${TOOLS_ATTR}] button`)).not.toBeNull();
+		expect(document.querySelector(`.left > [${LINKS_ATTR}]`)).not.toBeNull();
+		expect(document.querySelector(`[${TOOLS_ATTR}] a`)).toBeNull();
+	});
+
+	it("leaves the row alone when run again", () => {
+		liveRow();
+		const options = { ...OFF, itemTools: true, affixCount: true };
+		annotateResults(document, poe1Capture(), options);
+		const changes: MutationRecord[] = [];
+		const observer = new MutationObserver((records) =>
+			changes.push(...records),
+		);
+		observer.observe(document.body, {
+			childList: true,
+			subtree: true,
+			characterData: true,
+		});
+		annotateResults(document, poe1Capture(), options);
+		changes.push(...observer.takeRecords());
+		observer.disconnect();
+		expect(changes).toEqual([]);
+	});
+
+	it("shows no affix count on a unique", () => {
+		liveRow();
+		const [first] = items;
+		if (!first) throw new Error("fixture");
+		const unique: ResultItem = { ...first, rarity: "Unique" };
+		annotateResults(
+			document,
+			{ ...poe1Capture(), results: new Map([[unique.id, unique]]) },
+			{ ...OFF, affixCount: true },
+		);
+		expect(document.querySelector(`[${AFFIXES_ATTR}]`)).toBeNull();
+		expect(document.querySelector(`[${TOOLS_ATTR}]`)).toBeNull();
+	});
+
+	it("drops the affix count when a reused row loses its Item Level line", () => {
+		liveRow();
+		const options = { ...OFF, affixCount: true };
+		annotateResults(document, poe1Capture(), options);
+		const level = document.querySelector('[data-field="ilvl"]');
+		level?.removeAttribute("data-field");
+		annotateResults(document, poe1Capture(), options);
+		expect(document.querySelectorAll(`[${AFFIXES_ATTR}]`)).toHaveLength(0);
+		expect(document.querySelector(`[${TOOLS_ATTR}]`)?.textContent).toBe(
+			"2P · 3S",
+		);
+	});
+
+	it("rebuilds the links for another item in the same row", () => {
+		liveRow();
+		annotateResults(document, poe1Capture(), { ...OFF, itemTools: true });
+		const row = document.querySelector<HTMLElement>(".row");
+		const other = items.find((i) => i.id !== items[0]?.id);
+		if (!row || !other) throw new Error("fixture");
+		row.dataset.id = other.id;
+		annotateResults(document, poe1Capture(), { ...OFF, itemTools: true });
+		const first = document.querySelector(`[${LINKS_ATTR}] a`);
+		expect(first?.getAttribute("title")).toContain(other.baseType);
+	});
+
+	it("removes the links when switched off", () => {
+		liveRow();
+		annotateResults(document, poe1Capture(), { ...OFF, itemTools: true });
+		annotateResults(document, poe1Capture(), OFF);
+		expect(document.querySelector(`[${LINKS_ATTR}]`)).toBeNull();
 	});
 });

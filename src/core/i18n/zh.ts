@@ -413,7 +413,7 @@ export const zh: Messages = {
 			affixCountHint: "根据网站发送的词缀阶层，显示每件物品有多少前缀和后缀。",
 			itemTools: "复制物品和物品链接",
 			itemToolsHint:
-				"添加一个以游戏内文本格式复制物品的按钮，以及指向该物品 Wiki 和 PoEDB 页面的链接。PoE1 物品还会附带其基底的 Craft of Exile 链接，永恒珠宝则附带其种子链接。",
+				"悬停物品时，在网站自带按钮旁显示该物品的 Wiki 和 PoEDB 链接。PoE1 物品还会附带其基底的 Craft of Exile 链接，永恒珠宝则附带其种子链接。网站没有复制按钮时，会添加一个以游戏内文本格式复制物品的按钮。",
 			socketWarning: "插槽警告 (PoE1)",
 			socketWarningHint:
 				"标注因物品等级而无法达到底子插槽数的物品，例如永远不可能有 6 个插槽的 6 孔底子。",

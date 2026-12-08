@@ -465,7 +465,7 @@ export const pl: Messages = {
 				"Pokazuje, ile prefiksów i sufiksów ma każdy przedmiot, na podstawie poziomów modyfikatorów przesyłanych przez stronę.",
 			itemTools: "Kopiowanie przedmiotu i linki do przedmiotu",
 			itemToolsHint:
-				"Dodaje przycisk kopiujący przedmiot jako tekst z gry oraz linki do przedmiotu na wiki i w PoEDB. Przedmioty z PoE1 dostają też link do bazy w Craft of Exile, a ponadczasowe klejnoty link do swojego ziarna.",
+				"Dodaje linki do przedmiotu na wiki i w PoEDB obok przycisków strony, widoczne po najechaniu na przedmiot. Przedmioty z PoE1 dostają też link do bazy w Craft of Exile, a ponadczasowe klejnoty link do swojego ziarna. Gdy strona nie ma przycisku kopiowania, dodaje przycisk kopiujący przedmiot jako tekst z gry.",
 			socketWarning: "Ostrzeżenie o gniazdach (PoE1)",
 			socketWarningHint:
 				"Oznacza przedmioty, których poziom przedmiotu nie pozwala osiągnąć liczby gniazd bazy, np. bazę z 6 gniazdami, która nigdy nie będzie miała 6.",

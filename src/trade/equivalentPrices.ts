@@ -33,7 +33,8 @@ export function annotatePrices(
 		const item = row.dataset.id
 			? capture.results.get(row.dataset.id)
 			: undefined;
-		const priceEl = row.querySelector(SELECTORS.price);
+		const asking = row.querySelector(SELECTORS.askingPrice);
+		const priceEl = asking ?? row.querySelector(SELECTORS.price);
 		const existing = row.querySelector(`[${PRICE_ATTR}]`);
 		const parts = item?.price
 			? equivalents(item.price.amount, item.price.currency, rates)
@@ -58,7 +59,10 @@ export function annotatePrices(
 		el.setAttribute(PRICE_ATTR, "");
 		// Unchanged text is left alone so the results observer does not wake again.
 		if (el.textContent !== text) el.textContent = text;
-		if (!existing) priceEl.append(el);
+		// Older versions put the note after the gold fee; moving it once
+		// settles it, so the observer is not woken again.
+		if (asking && el.previousElementSibling !== asking) asking.after(el);
+		else if (!asking && !existing) priceEl.append(el);
 		annotated++;
 	}
 	return annotated;

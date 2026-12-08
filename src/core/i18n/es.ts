@@ -462,7 +462,7 @@ export const es: Messages = {
 				"Muestra cuántos prefijos y sufijos tiene cada objeto, a partir de los rangos de modificadores que envía el sitio.",
 			itemTools: "Copiar objeto y enlaces del objeto",
 			itemToolsHint:
-				"Añade un botón que copia el objeto como texto del juego, y enlaces al objeto en la wiki y en PoEDB. Los objetos de PoE1 también enlazan su base en Craft of Exile, y las joyas atemporales su semilla.",
+				"Enlaza el objeto en la wiki y en PoEDB, junto a los botones del propio sitio al pasar el ratón por el objeto. Los objetos de PoE1 también enlazan su base en Craft of Exile, y las joyas atemporales su semilla. Donde el sitio no tiene botón de copiar, añade uno que copia el objeto como texto del juego.",
 			socketWarning: "Aviso de engarces (PoE1)",
 			socketWarningHint:
 				"Avisa de los objetos cuyo nivel de objeto los deja por debajo del número de engarces de la base, por ejemplo una base de 6 engarces que nunca podrá tener 6.",

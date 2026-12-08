@@ -447,7 +447,7 @@ export const fr: Messages = {
 				"Affiche combien de préfixes et de suffixes a chaque objet, d'après les paliers de modificateurs envoyés par le site.",
 			itemTools: "Copie d'objet et liens de l'objet",
 			itemToolsHint:
-				"Ajoute un bouton qui copie l'objet sous forme de texte du jeu, et des liens vers l'objet sur le wiki et PoEDB. Les objets de PoE1 ont aussi Craft of Exile pour leur base, et les joyaux intemporels un lien vers leur graine.",
+				"Ajoute des liens vers l'objet sur le wiki et PoEDB, à côté des boutons du site au survol de l'objet. Les objets de PoE1 ont aussi Craft of Exile pour leur base, et les joyaux intemporels un lien vers leur graine. Là où le site n'a pas de bouton de copie, en ajoute un qui copie l'objet sous forme de texte du jeu.",
 			socketWarning: "Avertissement de châsses (PoE1)",
 			socketWarningHint:
 				"Signale les objets dont le niveau d'objet les maintient sous le nombre de châsses de la base, comme une base à 6 châsses qui ne pourra jamais en avoir 6.",
