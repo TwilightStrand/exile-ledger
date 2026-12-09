@@ -7,8 +7,13 @@
 export const SELECTORS = {
 	resultRow: ".resultset > div.row[data-id]",
 	resultList: ".resultset",
+	// `.item-mod` is the live PoE1 card (tests/fixtures/trade-dom); the older
+	// classes are what Better Trading targets and what the PoE2 fixture models,
+	// as no live PoE2 row has been captured yet.
 	modLine:
-		".enchantMod, .implicitMod, .fracturedMod, .explicitMod, .craftedMod, .runeMod, .pseudoMod",
+		".item-mod, .enchantMod, .implicitMod, .fracturedMod, .explicitMod, .craftedMod, .runeMod, .pseudoMod",
+	// Names the line's stat, so a line is matched by id, not by wording.
+	modStat: '[data-field^="stat."]',
 	// One mod line on the item card; its stat span carries data-field="stat.<id>".
 	itemMod: ".item-mod",
 	// The asking price on its own; `.price` also holds the gold fee below it.

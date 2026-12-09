@@ -1,9 +1,13 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { beforeEach, describe, expect, it } from "vitest";
+import type { StatFilter } from "../../src/core/query";
 import { THEMES } from "../../src/core/themes";
 import { parseFetchResponse, parseSearch } from "../../src/core/tradeApi";
-import { createCaptureFeed } from "../../src/trade/captureFeed";
+import {
+	type CaptureState,
+	createCaptureFeed,
+} from "../../src/trade/captureFeed";
 import {
 	HIGHLIGHT_ATTR,
 	highlightMods,
@@ -11,6 +15,7 @@ import {
 	setPageTheme,
 	setSmallLogo,
 } from "../../src/trade/enhanceResults";
+import anointed from "../fixtures/trade/poe1-fetch-anointed.json";
 import fetchResponse from "../fixtures/trade/poe2-fetch-response.json";
 import searchRequest from "../fixtures/trade/poe2-search-request.json";
 import searchResponse from "../fixtures/trade/poe2-search-response.json";
@@ -119,5 +124,90 @@ describe("highlightMods", () => {
 		expect(document.querySelector(rule.selectorText)).toBe(link);
 		setSmallLogo(document, false);
 		expect(document.querySelector(rule.selectorText)).toBeNull();
+	});
+});
+
+describe("highlightMods on the live PoE1 item card", () => {
+	const searchFor = (filters: StatFilter[], type = "and"): CaptureState => ({
+		search: {
+			kind: "search",
+			game: "poe1",
+			realm: null,
+			league: "Covens",
+			search: {
+				searchId: "abc",
+				query: { query: { stats: [{ type, filters }] } },
+				total: 1,
+				resultIds: [],
+			},
+		},
+		results: new Map(
+			(parseFetchResponse(anointed) ?? []).map((item) => [item.id, item]),
+		),
+	});
+	const markedFields = () =>
+		[...document.querySelectorAll(`[${HIGHLIGHT_ATTR}]`)].map((el) =>
+			el.querySelector("[data-field]")?.getAttribute("data-field"),
+		);
+
+	beforeEach(() => {
+		document.body.innerHTML = readFileSync(
+			join(process.cwd(), "tests/fixtures/trade-dom/poe1-anointed-row.html"),
+			"utf8",
+		);
+	});
+
+	it("marks only the filtered line, with the range and tier beside its text", () => {
+		highlightMods(
+			document,
+			searchFor([{ id: "explicit.stat_3489782002" }]),
+			true,
+		);
+		expect(markedFields()).toEqual(["stat.explicit.stat_3489782002"]);
+	});
+
+	it("marks an anoint, which the site filters as one stat with the notable as its option", () => {
+		highlightMods(
+			document,
+			searchFor([{ id: "enchant.stat_2954116742", value: { option: 27163 } }]),
+			true,
+		);
+		expect(markedFields()).toEqual(["stat.enchant.stat_2954116742|27163"]);
+	});
+
+	it("leaves an anoint alone when the filter names another notable", () => {
+		const other = { id: "enchant.stat_2954116742", value: { option: 99999 } };
+		highlightMods(
+			document,
+			searchFor([other, { id: "explicit.stat_3489782002" }], "count"),
+			true,
+		);
+		expect(markedFields()).toEqual(["stat.explicit.stat_3489782002"]);
+	});
+
+	it("marks nothing for a stat the search excludes", () => {
+		highlightMods(
+			document,
+			searchFor(
+				[
+					{ id: "enchant.stat_2954116742", value: { option: 27163 } },
+					{ id: "explicit.stat_3489782002" },
+				],
+				"not",
+			),
+			true,
+		);
+		expect(markedFields()).toEqual([]);
+	});
+
+	it("leaves a row it has no captured data for alone", () => {
+		document.querySelector<HTMLElement>(".row")?.setAttribute("data-id", "x");
+		expect(
+			highlightMods(
+				document,
+				searchFor([{ id: "explicit.stat_3489782002" }]),
+				true,
+			),
+		).toBe(0);
 	});
 });

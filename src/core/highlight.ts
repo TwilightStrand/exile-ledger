@@ -1,13 +1,23 @@
 import type { TradeQuery } from "./query";
 import type { ResultItem } from "./tradeApi";
 
-/** Stat ids the search filters on, skipping disabled filters and groups. */
+/**
+ * Stat ids the search asks an item to have, skipping disabled filters and
+ * groups. A "not" group asks for the opposite, so none of its stats count.
+ * A filter with an option, such as an anoint's notable, is also kept as
+ * "<id>|<option>", the way the trade API and the item card name an anoint;
+ * the plain id stays for option stats named without it, and never matches
+ * a line that carries an option.
+ */
 export function wantedStatIds(query: TradeQuery): Set<string> {
 	const ids = new Set<string>();
 	for (const group of query.query.stats ?? []) {
-		if (group.disabled) continue;
+		if (group.disabled || group.type === "not") continue;
 		for (const filter of group.filters) {
-			if (!filter.disabled) ids.add(filter.id);
+			if (filter.disabled) continue;
+			ids.add(filter.id);
+			const option = filter.value?.option;
+			if (option !== undefined) ids.add(`${filter.id}|${option}`);
 		}
 	}
 	return ids;
