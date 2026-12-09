@@ -229,6 +229,9 @@ export const ko: Messages = {
 		priceEquivalents: (parts: string[]) => `≈ ${parts.join(" · ")}`,
 		stackValue: (stackSize: number, parts: string[]) =>
 			`${stackSize}장 묶음, poe.ninja 카드 시세로 약 ${parts.join(" · ")}`,
+		anointOils: (oils: readonly string[], cost: string[]) =>
+			`오일: ${oils.join(", ")}${cost.length > 0 ? ` ≈ ${cost.join(" · ")}` : ""}`,
+		anointOilsTitle: "이 도유를 만드는 오일과 poe.ninja 시세로 합친 가격",
 		currencyShort: {
 			chaos: "c",
 			divine: "div",
@@ -436,6 +439,9 @@ export const ko: Messages = {
 			socketWarning: "소켓 경고 (PoE1)",
 			socketWarningHint:
 				"아이템 레벨 때문에 베이스의 소켓 수에 도달할 수 없는 아이템을 알려줍니다. 예를 들어 6소켓이 될 수 없는 6소켓 베이스입니다.",
+			anointOils: "도유 오일 (PoE1)",
+			anointOilsHint:
+				"도유된 아이템의 도유 아래에 그것을 만드는 오일 세 개를 보여줍니다. 환산 가격이 켜져 있으면 poe.ninja 시세로 합친 가격도 보여줍니다.",
 			pricesDenied:
 				"환산 가격에는 poe.ninja 접근 권한이 필요합니다. 변경된 것은 없습니다.",
 		},

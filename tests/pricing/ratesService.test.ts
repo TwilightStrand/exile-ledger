@@ -3,6 +3,9 @@ import { browser } from "wxt/browser";
 import { fakeBrowser } from "wxt/testing/fake-browser";
 import { RATES_TTL_MS } from "../../src/core/pricing";
 import { getRates, RATES_KEEP_MS } from "../../src/pricing/ratesService";
+import cards from "../fixtures/poe-ninja/poe1-cards-standard.json";
+import poe1 from "../fixtures/poe-ninja/poe1-currency-standard.json";
+import oils from "../fixtures/poe-ninja/poe1-oils-covens.json";
 import poe2 from "../fixtures/poe-ninja/poe2-currency-standard.json";
 
 describe("getRates", () => {
@@ -43,6 +46,42 @@ describe("getRates", () => {
 		fetchMock.mockRejectedValueOnce(new Error("offline"));
 		const stale = await getRates("poe2", "Standard", 1000 + RATES_TTL_MS * 3);
 		expect(stale?.fetchedAt).toBe(1000);
+	});
+});
+
+describe("getRates for PoE1", () => {
+	const byType: Record<string, unknown> = {
+		Currency: poe1,
+		DivinationCard: cards,
+		Oil: oils,
+	};
+	const answer = (failing: string | null) => async (input: string) => {
+		const type = new URL(input).searchParams.get("type") ?? "";
+		if (type === failing) return new Response("", { status: 503 });
+		return new Response(JSON.stringify(byType[type]));
+	};
+
+	beforeEach(() => {
+		fakeBrowser.reset();
+		vi.spyOn(browser.permissions, "contains").mockImplementation(
+			async () => true,
+		);
+	});
+	afterEach(() => vi.unstubAllGlobals());
+
+	it("adds card and oil prices by name", async () => {
+		vi.stubGlobal("fetch", answer(null));
+		const rates = await getRates("poe1", "Standard", 1000);
+		expect(rates?.cards["Broken Truce"]).toBe(4);
+		expect(rates?.oils["Golden Oil"]).toBe(210.8);
+	});
+
+	it("keeps currency and card prices when the oil lookup fails", async () => {
+		vi.stubGlobal("fetch", answer("Oil"));
+		const rates = await getRates("poe1", "Standard", 1000);
+		expect(rates?.values.divine).toBeGreaterThan(0);
+		expect(rates?.cards["Broken Truce"]).toBe(4);
+		expect(rates?.oils).toEqual({});
 	});
 });
 

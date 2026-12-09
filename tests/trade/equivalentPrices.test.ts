@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { beforeEach, describe, expect, it } from "vitest";
-import { parseCardOverview, parseOverview } from "../../src/core/pricing";
+import { parseNamedOverview, parseOverview } from "../../src/core/pricing";
 import { parseFetchResponse, parseSearch } from "../../src/core/tradeApi";
 import { createCaptureFeed } from "../../src/trade/captureFeed";
 import { annotatePrices, PRICE_ATTR } from "../../src/trade/equivalentPrices";
@@ -115,7 +115,7 @@ describe("divination card stacks", () => {
 		annotatePrices(
 			document,
 			{ search: null, results: new Map([[item.id, item]]) },
-			{ ...base, cards: parseCardOverview(cards) },
+			{ ...base, cards: parseNamedOverview(cards) },
 			true,
 		);
 		expect(notes()).toEqual([

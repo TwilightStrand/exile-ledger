@@ -240,6 +240,11 @@ export const en = {
 		/** A divination card stack's worth at poe.ninja's card price. */
 		stackValue: (stackSize: number, parts: string[]) =>
 			`Stack of ${stackSize} worth ≈ ${parts.join(" · ")}`,
+		/** The oils that make an anoint, then their cost when poe.ninja has every price. */
+		anointOils: (oils: readonly string[], cost: string[]) =>
+			`Oils: ${oils.join(", ")}${cost.length > 0 ? ` ≈ ${cost.join(" · ")}` : ""}`,
+		anointOilsTitle:
+			"The oils that make this anoint, and what they cost together at poe.ninja prices",
 		currencyShort: {
 			chaos: "c",
 			divine: "div",
@@ -452,6 +457,9 @@ export const en = {
 			socketWarning: "Socket warning (PoE1)",
 			socketWarningHint:
 				"Notes items whose item level keeps them below the base's socket count, so a 6-socket base that can never have 6.",
+			anointOils: "Anoint oils (PoE1)",
+			anointOilsHint:
+				"Shows the three oils that make an item's anoint, under the anoint line. With equivalent prices on, also what they cost together at poe.ninja prices.",
 			pricesDenied:
 				"Equivalent prices need access to poe.ninja. Nothing was changed.",
 		},

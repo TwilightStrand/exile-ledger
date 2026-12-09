@@ -242,6 +242,10 @@ export const de: Messages = {
 		priceEquivalents: (parts: string[]) => `≈ ${parts.join(" · ")}`,
 		stackValue: (stackSize: number, parts: string[]) =>
 			`Stapel mit ${stackSize} Stück im Wert von ≈ ${parts.join(" · ")}`,
+		anointOils: (oils: readonly string[], cost: string[]) =>
+			`Öle: ${oils.join(", ")}${cost.length > 0 ? ` ≈ ${cost.join(" · ")}` : ""}`,
+		anointOilsTitle:
+			"Die Öle für diese Salbung und ihr Gesamtpreis zu poe.ninja-Preisen",
 		currencyShort: {
 			chaos: "c",
 			divine: "div",
@@ -454,6 +458,9 @@ export const de: Messages = {
 			socketWarning: "Sockelwarnung (PoE1)",
 			socketWarningHint:
 				"Weist auf Gegenstände hin, deren Gegenstandsstufe sie unter der Sockelzahl der Basis hält, etwa eine Basis mit 6 Sockeln, die nie 6 haben kann.",
+			anointOils: "Salbungsöle (PoE1)",
+			anointOilsHint:
+				"Zeigt unter der Salbung eines Gegenstands die drei Öle, die sie ergeben. Mit äquivalenten Preisen auch, was sie zusammen zu poe.ninja-Preisen kosten.",
 			pricesDenied:
 				"Äquivalente Preise brauchen Zugriff auf poe.ninja. Nichts wurde geändert.",
 		},

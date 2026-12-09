@@ -25,7 +25,7 @@ A panel docked beside the trade site, plus a few touches on the result list itse
 | **Leagues**       | Bookmarks reopen in the current league; a folder can be moved to a new league in one go                                                                  |
 | **History**       | Every search per game, kept on each machine, one click to rerun or save                                                                                  |
 | **Results**       | Searched mods highlighted, listing time, prefix and suffix count, copy item, links to the wiki, PoEDB, Craft of Exile and the timeless jewel seed viewer |
-| **Prices**        | Optional poe.ninja equivalents, divination card stack values                                                                                             |
+| **Prices**        | Optional poe.ninja equivalents, divination card stack values, anoint oil costs                                                                           |
 | **Watchers**      | Background checks on listings (sold, back, repriced) and saved searches (new results)                                                                    |
 | **Search checks** | Warnings for searches that cannot match, such as an uncorrupted level 4 Empower                                                                          |
 | **Trade site**    | Tab titles, Back and Forward between searches, `~` fuzzy prefix, keyboard shortcuts                                                                      |

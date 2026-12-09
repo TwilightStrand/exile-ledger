@@ -50,6 +50,8 @@ const CALLS: Record<string, (t: Messages) => string> = {
 	"trade.craftOfExileTitle": (t) => t.trade.craftOfExileTitle("Astral Plate"),
 	"trade.socketShortfall": (t) => t.trade.socketShortfall(35, 5),
 	"trade.stackValue": (t) => t.trade.stackValue(5, ["10 c", "0.01 div"]),
+	"trade.anointOils": (t) =>
+		t.trade.anointOils(["Amber", "Amber", "Silver"], ["76.4 c", "0.09 div"]),
 	"trade.priceEquivalents": (t) =>
 		t.trade.priceEquivalents(["74.1 c", "0.088 div"]),
 	"trade.titleSegment": (t) => t.trade.titleSegment("Body Armour", "Standard"),

@@ -254,6 +254,10 @@ export const pt: Messages = {
 		priceEquivalents: (parts: string[]) => `≈ ${parts.join(" · ")}`,
 		stackValue: (stackSize: number, parts: string[]) =>
 			`Pilha de ${stackSize} vale ≈ ${parts.join(" · ")}`,
+		anointOils: (oils: readonly string[], cost: string[]) =>
+			`Óleos: ${oils.join(", ")}${cost.length > 0 ? ` ≈ ${cost.join(" · ")}` : ""}`,
+		anointOilsTitle:
+			"Os óleos desta unção e quanto custam juntos aos preços do poe.ninja",
 		currencyShort: {
 			chaos: "c",
 			divine: "div",
@@ -468,6 +472,9 @@ export const pt: Messages = {
 			socketWarning: "Aviso de encaixes (PoE1)",
 			socketWarningHint:
 				"Avisa sobre itens cujo nível do item os deixa abaixo da quantidade de encaixes da base, como uma base de 6 encaixes que nunca poderá ter 6.",
+			anointOils: "Óleos de unção (PoE1)",
+			anointOilsHint:
+				"Abaixo da unção de um item, mostra os três óleos que a produzem. Com preços equivalentes, também quanto custam juntos aos preços do poe.ninja.",
 			pricesDenied:
 				"Os preços equivalentes precisam de acesso ao poe.ninja. Nada foi alterado.",
 		},

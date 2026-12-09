@@ -254,6 +254,10 @@ export const ru: Messages = {
 		priceEquivalents: (parts: string[]) => `≈ ${parts.join(" · ")}`,
 		stackValue: (stackSize: number, parts: string[]) =>
 			`Стопка из ${stackSize} стоит ≈ ${parts.join(" · ")}`,
+		anointOils: (oils: readonly string[], cost: string[]) =>
+			`Масла: ${oils.join(", ")}${cost.length > 0 ? ` ≈ ${cost.join(" · ")}` : ""}`,
+		anointOilsTitle:
+			"Масла для этого помазания и их общая цена по ценам poe.ninja",
 		currencyShort: {
 			chaos: "c",
 			divine: "div",
@@ -469,6 +473,9 @@ export const ru: Messages = {
 			socketWarning: "Предупреждение о гнёздах (PoE1)",
 			socketWarningHint:
 				"Отмечает предметы, у которых уровень предмета не позволяет достичь числа гнёзд базы, например базу с 6 гнёздами, у которой их никогда не будет 6.",
+			anointOils: "Масла помазания (PoE1)",
+			anointOilsHint:
+				"Под помазанием предмета показывает три масла, которые его дают. С эквивалентными ценами также их общую цену по ценам poe.ninja.",
 			pricesDenied:
 				"Для эквивалентных цен нужен доступ к poe.ninja. Ничего не изменено.",
 		},

@@ -3,7 +3,7 @@ import { browser } from "wxt/browser";
 import {
 	isFresh,
 	overviewUrl,
-	parseCardOverview,
+	parseNamedOverview,
 	parseOverview,
 	type Rates,
 	RatesSchema,
@@ -56,15 +56,16 @@ async function removeStale(keep: string, now: number): Promise<void> {
 	if (stale.length > 0) await browser.storage.local.remove(stale);
 }
 
-/** PoE1 only; a failed card lookup leaves currency prices working. */
-async function cardValues(
+/** PoE1 only; a failed card or oil lookup leaves currency prices working. */
+async function namedValues(
 	game: Game,
 	league: string,
+	type: "DivinationCard" | "Oil",
 ): Promise<Record<string, number>> {
 	if (game !== "poe1") return {};
 	try {
-		const response = await fetch(overviewUrl(game, league, "DivinationCard"));
-		return response.ok ? parseCardOverview(await response.json()) : {};
+		const response = await fetch(overviewUrl(game, league, type));
+		return response.ok ? parseNamedOverview(await response.json()) : {};
 	} catch {
 		return {};
 	}
@@ -91,16 +92,16 @@ export async function getRates(
 		const response = await fetch(overviewUrl(game, league));
 		if (!response.ok) return fallback;
 		const parsed = parseOverview(await response.json(), game, league, now);
-		const rates = parsed && {
-			...parsed,
-			cards: await cardValues(game, league),
-		};
-		if (rates) {
-			await browser.storage.local.set({ [key]: rates });
-			// Housekeeping only: a failure here must not cost the fresh rates.
-			await removeStale(key, now).catch(() => {});
-		}
-		return rates ?? fallback;
+		if (!parsed) return fallback;
+		const [cards, oils] = await Promise.all([
+			namedValues(game, league, "DivinationCard"),
+			namedValues(game, league, "Oil"),
+		]);
+		const rates = { ...parsed, cards, oils };
+		await browser.storage.local.set({ [key]: rates });
+		// Housekeeping only: a failure here must not cost the fresh rates.
+		await removeStale(key, now).catch(() => {});
+		return rates;
 	} catch {
 		return fallback;
 	}

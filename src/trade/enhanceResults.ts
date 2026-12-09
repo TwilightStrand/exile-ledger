@@ -4,6 +4,7 @@ import {
 	wantedStatIds,
 } from "../core/highlight";
 import { THEMES, type ThemeId } from "../core/themes";
+import { ANOINT_ATTR } from "./anointOils";
 import type { CaptureState } from "./captureFeed";
 import { PRICE_ATTR } from "./equivalentPrices";
 import { FLASH_ATTR, PINNED_ROW_ATTR } from "./pinButtons";
@@ -38,6 +39,7 @@ const MARKED = [
 	TOOLS_ATTR,
 	LINKS_ATTR,
 	AFFIXES_ATTR,
+	ANOINT_ATTR,
 ]
 	.map((attr) => `[${attr}]`)
 	.join(", ");
@@ -62,6 +64,7 @@ export function installPageStyles(doc: Document): void {
 		`[${LISTED_ATTR}] { font-size: 11px; opacity: 0.75; }`,
 		`[${SOCKETS_ATTR}] { font-size: 11px; color: var(${ACCENT}); }`,
 		`[${AFFIXES_ATTR}] { color: var(${ACCENT}); }`,
+		`[${ANOINT_ATTR}] { font-size: 11px; color: var(${ACCENT}); text-align: center; }`,
 		`[${TOOLS_ATTR}] { display: flex; gap: 8px; align-items: center; font-size: 11px; margin: 2px 0; }`,
 		`[${TOOLS_ATTR}] button { background: none; border: 1px solid ${tint(45)}; border-radius: 3px; color: var(${ACCENT}); padding: 0 6px; cursor: pointer; font: inherit; }`,
 		`[${TOOLS_ATTR}] a { color: var(${ACCENT}); }`,
