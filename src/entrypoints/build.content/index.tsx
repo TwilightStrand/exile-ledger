@@ -84,15 +84,16 @@ export default defineContentScript({
 				const xml = response.ok
 					? await decodePobCode(await response.text())
 					: null;
-				// Not marked as read, so the next look at the page tries again.
-				if (!xml) loaded = null;
+				// Left unread, so the next change of address tries again; a
+				// build opened since keeps its own mark.
+				if (!xml && loaded === id) loaded = null;
 				const items = xml ? parsePobBuild(xml) : [];
 				const league = await lastTradeLeague();
 				// The user may have moved on while the code loaded.
 				if (pobbBuildId(location.pathname) === id)
 					build.update(() => ({ items, league }));
 			} catch {
-				loaded = null;
+				if (loaded === id) loaded = null;
 				if (pobbBuildId(location.pathname) === id) build.update(() => null);
 			}
 		};
