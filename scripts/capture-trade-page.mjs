@@ -57,6 +57,7 @@ const OURS = [
 	"tools",
 	"links",
 	"affixes",
+	"anoint",
 	"sockets",
 	"watch",
 	"pin",

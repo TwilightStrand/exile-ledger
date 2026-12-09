@@ -61,6 +61,8 @@ export interface Settings {
 	itemTools: boolean;
 	/** PoE1 note when item level caps sockets below the base's maximum. */
 	socketWarning: boolean;
+	/** PoE1: the oils that make an item's anoint, under the anoint. */
+	anointOils: boolean;
 	/** Browser Back and Forward move between searches. */
 	backForward: boolean;
 	/** The trade site's logo at about half size, so the search form sits higher. */
@@ -98,6 +100,7 @@ export const DEFAULT_SETTINGS: Settings = {
 	affixCount: true,
 	itemTools: true,
 	socketWarning: false,
+	anointOils: true,
 	backForward: true,
 	smallLogo: false,
 	theme: DEFAULT_THEME,
@@ -194,6 +197,7 @@ export const SettingsSchema = v.fallback(
 		affixCount: v.fallback(v.boolean(), DEFAULT_SETTINGS.affixCount),
 		itemTools: v.fallback(v.boolean(), DEFAULT_SETTINGS.itemTools),
 		socketWarning: v.fallback(v.boolean(), DEFAULT_SETTINGS.socketWarning),
+		anointOils: v.fallback(v.boolean(), DEFAULT_SETTINGS.anointOils),
 		backForward: v.fallback(v.boolean(), DEFAULT_SETTINGS.backForward),
 		smallLogo: v.fallback(v.boolean(), DEFAULT_SETTINGS.smallLogo),
 		theme: v.fallback(v.picklist(THEME_IDS), DEFAULT_SETTINGS.theme),

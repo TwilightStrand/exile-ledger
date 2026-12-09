@@ -3,14 +3,16 @@ import {
 	equivalents,
 	formatEquivalent,
 	isFresh,
+	oilsValue,
 	overviewUrl,
-	parseCardOverview,
+	parseNamedOverview,
 	parseOverview,
 	RATES_TTL_MS,
 	stackValue,
 } from "../../src/core/pricing";
 import cards from "../fixtures/poe-ninja/poe1-cards-standard.json";
 import poe1 from "../fixtures/poe-ninja/poe1-currency-standard.json";
+import oils from "../fixtures/poe-ninja/poe1-oils-covens.json";
 import poe2 from "../fixtures/poe-ninja/poe2-currency-standard.json";
 
 describe("parseOverview and equivalents", () => {
@@ -59,19 +61,19 @@ describe("parseOverview and equivalents", () => {
 
 describe("divination card stacks", () => {
 	it("maps poe.ninja card ids to the names the trade API uses", () => {
-		expect(parseCardOverview(cards)).toEqual({
+		expect(parseNamedOverview(cards)).toEqual({
 			"Abandoned Wealth": 2,
 			"Broken Truce": 4,
 			"Blind Venture": 4,
 			"Cursed Words": 100,
 		});
-		expect(parseCardOverview({ nope: true })).toEqual({});
+		expect(parseNamedOverview({ nope: true })).toEqual({});
 	});
 
 	it("values a stack at per-card price times stack size", () => {
 		const base = parseOverview(poe1, "poe1", "Standard", 0);
 		if (!base) throw new Error("fixture");
-		const rates = { ...base, cards: parseCardOverview(cards) };
+		const rates = { ...base, cards: parseNamedOverview(cards) };
 		const value = stackValue({ name: "Broken Truce", stackSize: 5 }, rates);
 		expect(value.map((e) => formatEquivalent(e))).toEqual([
 			"20 c",
@@ -85,6 +87,28 @@ describe("divination card stacks", () => {
 	it("asks poe.ninja for cards with the same endpoint", () => {
 		expect(overviewUrl("poe1", "Mercenaries", "DivinationCard")).toBe(
 			"https://poe.ninja/poe1/api/economy/exchange/current/overview?league=Mercenaries&type=DivinationCard",
+		);
+	});
+});
+
+describe("anoint oils", () => {
+	const base = parseOverview(poe1, "poe1", "Standard", 0);
+	if (!base) throw new Error("fixture");
+	const rates = { ...base, oils: parseNamedOverview(oils) };
+
+	it("adds up the three oils", () => {
+		const cost = oilsValue(["Opalescent", "Golden", "Golden"], rates);
+		expect(cost.map((e) => formatEquivalent(e))).toEqual(["442 c", "0.52 div"]);
+	});
+
+	it("gives nothing when an oil has no price", () => {
+		expect(oilsValue(["Clear", "Amber", "Silver"], rates)).toEqual([]);
+		expect(oilsValue([], rates)).toEqual([]);
+	});
+
+	it("asks poe.ninja for oils with the same endpoint", () => {
+		expect(overviewUrl("poe1", "Covens", "Oil")).toBe(
+			"https://poe.ninja/poe1/api/economy/exchange/current/overview?league=Covens&type=Oil",
 		);
 	});
 });

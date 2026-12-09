@@ -241,6 +241,10 @@ export const fr: Messages = {
 		priceEquivalents: (parts: string[]) => `≈ ${parts.join(" · ")}`,
 		stackValue: (stackSize: number, parts: string[]) =>
 			`Pile de ${stackSize} d'une valeur de ≈ ${parts.join(" · ")}`,
+		anointOils: (oils: readonly string[], cost: string[]) =>
+			`Huiles: ${oils.join(", ")}${cost.length > 0 ? ` ≈ ${cost.join(" · ")}` : ""}`,
+		anointOilsTitle:
+			"Les huiles de cette onction et leur coût total aux prix de poe.ninja",
 		currencyShort: {
 			chaos: "c",
 			divine: "div",
@@ -456,6 +460,9 @@ export const fr: Messages = {
 			socketWarning: "Avertissement de châsses (PoE1)",
 			socketWarningHint:
 				"Signale les objets dont le niveau d'objet les maintient sous le nombre de châsses de la base, comme une base à 6 châsses qui ne pourra jamais en avoir 6.",
+			anointOils: "Huiles d'onction (PoE1)",
+			anointOilsHint:
+				"Sous l'onction d'un objet, affiche les trois huiles qui la donnent. Avec les prix équivalents, aussi leur coût total aux prix de poe.ninja.",
 			pricesDenied:
 				"Les prix équivalents ont besoin d'un accès à poe.ninja. Rien n'a été modifié.",
 		},

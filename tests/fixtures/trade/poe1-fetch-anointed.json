@@ -1,0 +1,183 @@
+{
+	"result": [
+		{
+			"id": "40704cad3c941a293e23eae273d502ff9f9714936fdaad50bc51a90a4f110b5e",
+			"listing": {
+				"method": "psapi",
+				"indexed": "2026-12-09T12:56:16Z",
+				"price": {
+					"type": "~b/o",
+					"amount": 30,
+					"currency": "chaos"
+				},
+				"fee": 11820,
+				"account": {
+					"name": "Seller1#0001",
+					"online": null,
+					"lastCharacterName": "Character",
+					"language": "en_US",
+					"realm": "pc"
+				},
+				"whisper": "@Character Hi, I would like to buy your Whispers of Infinity Seaglass Amulet listed for 30 chaos in Covens"
+			},
+			"item": {
+				"verified": true,
+				"w": 1,
+				"h": 1,
+				"icon": "https://web.poecdn.com/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQW11bGV0cy9XaGlzcGVyc29mSW5maW5pdHkiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MX1d/4fc9361433/WhispersofInfinity.png",
+				"league": "Covens",
+				"id": "40704cad3c941a293e23eae273d502ff9f9714936fdaad50bc51a90a4f110b5e",
+				"name": "Whispers of Infinity",
+				"typeLine": "Seaglass Amulet",
+				"baseType": "Seaglass Amulet",
+				"rarity": "Unique",
+				"ilvl": 87,
+				"identified": true,
+				"note": "~b/o 30 chaos",
+				"corrupted": true,
+				"notableProperties": [
+					{
+						"name": "Arcane Will",
+						"values": [
+							["30% increased maximum Mana", 0],
+							["Regenerate 5 Mana per second", 0],
+							["+10 to Intelligence", 0]
+						],
+						"displayMode": 0,
+						"type": 28,
+						"suffix": "27163"
+					}
+				],
+				"requirements": [
+					{
+						"name": "Level",
+						"values": [["74", 0]],
+						"displayMode": 0,
+						"type": 62
+					}
+				],
+				"enchantMods": [
+					{
+						"description": "Allocates [mana_and_mana_regen_notable2255|Arcane Will]",
+						"domain": "enchant",
+						"hash": "stat.enchant.stat_2954116742|27163",
+						"mods": [
+							{
+								"magnitudes": [
+									{
+										"min": 1,
+										"max": 1
+									}
+								]
+							}
+						]
+					}
+				],
+				"implicitMods": [
+					{
+						"description": "28% faster start of Energy Shield Recharge",
+						"domain": "implicit",
+						"hash": "stat.implicit.stat_1782086450",
+						"mods": [
+							{
+								"level": 93,
+								"magnitudes": [
+									{
+										"min": "20",
+										"max": "30"
+									}
+								]
+							}
+						]
+					}
+				],
+				"explicitMods": [
+					{
+						"description": "7 to 25 Added Attack Chaos Damage per 100 Maximum Mana",
+						"domain": "explicit",
+						"hash": "stat.explicit.stat_30342650",
+						"mods": [
+							{
+								"level": 93,
+								"magnitudes": [
+									{
+										"min": "5",
+										"max": "10"
+									},
+									{
+										"min": "20",
+										"max": "25"
+									}
+								]
+							}
+						]
+					},
+					{
+						"description": "+67 to maximum Energy Shield",
+						"domain": "explicit",
+						"hash": "stat.explicit.stat_3489782002",
+						"mods": [
+							{
+								"level": 93,
+								"magnitudes": [
+									{
+										"min": "50",
+										"max": "100"
+									}
+								]
+							}
+						]
+					},
+					{
+						"description": "58% reduced maximum Mana",
+						"domain": "explicit",
+						"hash": "stat.explicit.stat_2748665614",
+						"mods": [
+							{
+								"level": 93,
+								"magnitudes": [
+									{
+										"min": "-60",
+										"max": "-40"
+									}
+								]
+							}
+						]
+					},
+					{
+						"description": "Skills Cost Energy Shield instead of Mana or Life",
+						"domain": "explicit",
+						"hash": "stat.explicit.stat_89922905",
+						"mods": [
+							{
+								"level": 93,
+								"magnitudes": [
+									{
+										"min": "100",
+										"max": "100"
+									}
+								]
+							}
+						]
+					}
+				],
+				"flavourText": ["In the Atlas, you do not go mad. You are rewritten."],
+				"frameType": 3,
+				"frameTypeId": "Unique",
+				"extended": {
+					"hashes": {
+						"explicit": [
+							["explicit.stat_30342650", [0]],
+							["explicit.stat_3489782002", [1]],
+							["explicit.stat_2748665614", [2]],
+							["explicit.stat_89922905", [3]]
+						],
+						"implicit": [["implicit.stat_1782086450", [0]]],
+						"enchant": [["enchant.stat_2954116742|27163", [0]]]
+					},
+					"text": "SXRlbSBDbGFzczogQW11bGV0cw0KUmFyaXR5OiBVbmlxdWUNCldoaXNwZXJzIG9mIEluZmluaXR5DQpTZWFnbGFzcyBBbXVsZXQNCi0tLS0tLS0tDQpSZXF1aXJlbWVudHM6DQpMZXZlbDogNzQNCi0tLS0tLS0tDQpJdGVtIExldmVsOiA4Nw0KLS0tLS0tLS0NCkFsbG9jYXRlcyBBcmNhbmUgV2lsbCAoZW5jaGFudCkNCi0tLS0tLS0tDQoyOCUgZmFzdGVyIHN0YXJ0IG9mIEVuZXJneSBTaGllbGQgUmVjaGFyZ2UNCi0tLS0tLS0tDQo3IHRvIDI1IEFkZGVkIEF0dGFjayBDaGFvcyBEYW1hZ2UgcGVyIDEwMCBNYXhpbXVtIE1hbmENCis2NyB0byBtYXhpbXVtIEVuZXJneSBTaGllbGQNCjU4JSByZWR1Y2VkIG1heGltdW0gTWFuYQ0KU2tpbGxzIENvc3QgRW5lcmd5IFNoaWVsZCBpbnN0ZWFkIG9mIE1hbmEgb3IgTGlmZQ0KLS0tLS0tLS0NCkluIHRoZSBBdGxhcywgeW91IGRvIG5vdCBnbyBtYWQuIFlvdSBhcmUgcmV3cml0dGVuLg0KLS0tLS0tLS0NCkNvcnJ1cHRlZA0KLS0tLS0tLS0NCk5vdGU6IH5iL28gMzAgY2hhb3MNCg=="
+				}
+			}
+		}
+	]
+}

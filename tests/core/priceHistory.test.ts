@@ -22,6 +22,7 @@ const rates: Rates = {
 	primary: "chaos",
 	values: { chaos: 1, divine: 200, exalted: 10 },
 	cards: {},
+	oils: {},
 	fetchedAt: 0,
 };
 

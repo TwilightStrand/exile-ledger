@@ -631,6 +631,13 @@ export function SettingsPage({
 							onChange={(socketWarning) => settings.save({ socketWarning })}
 						/>
 					</Field>
+					<Field label={s.results.anointOils} hint={s.results.anointOilsHint}>
+						<Toggle
+							label={s.results.anointOils}
+							checked={prefs.anointOils}
+							onChange={(anointOils) => settings.save({ anointOils })}
+						/>
+					</Field>
 					<Field label={s.results.prices} hint={s.results.pricesHint}>
 						<Toggle
 							label={s.results.prices}

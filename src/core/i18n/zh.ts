@@ -220,6 +220,9 @@ export const zh: Messages = {
 		priceEquivalents: (parts: string[]) => `≈ ${parts.join(" · ")}`,
 		stackValue: (stackSize: number, parts: string[]) =>
 			`${stackSize} 张一叠，按 poe.ninja 卡牌价格约值 ${parts.join(" · ")}`,
+		anointOils: (oils: readonly string[], cost: string[]) =>
+			`油: ${oils.join(", ")}${cost.length > 0 ? ` ≈ ${cost.join(" · ")}` : ""}`,
+		anointOilsTitle: "构成此涂油的油及其按 poe.ninja 价格的总价",
 		currencyShort: {
 			chaos: "c",
 			divine: "div",
@@ -421,6 +424,9 @@ export const zh: Messages = {
 			socketWarning: "插槽警告 (PoE1)",
 			socketWarningHint:
 				"标注因物品等级而无法达到底子插槽数的物品，例如永远不可能有 6 个插槽的 6 孔底子。",
+			anointOils: "涂油所需的油 (PoE1)",
+			anointOilsHint:
+				"在物品的涂油下方显示构成它的三种油。开启等值价格时，还显示它们按 poe.ninja 价格的总价。",
 			pricesDenied: "等值价格需要访问 poe.ninja。未作任何更改。",
 		},
 		trade: {

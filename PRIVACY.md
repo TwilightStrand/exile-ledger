@@ -22,7 +22,7 @@ If you turn on notifications and allow them, watcher changes are shown as notifi
 
 ## Other sites
 
-If you turn on equivalent prices and grant access, the extension fetches public currency and divination card prices from poe.ninja. Those requests carry the game and league name and nothing about you. Without that setting, the extension contacts no site other than the official trade site.
+If you turn on equivalent prices and grant access, the extension fetches public currency, divination card and oil prices from poe.ninja. Those requests carry the game and league name and nothing about you. Without that setting, the extension contacts no site other than the official trade site.
 
 ## Removing your data
 

@@ -9,6 +9,8 @@ export const SELECTORS = {
 	resultList: ".resultset",
 	modLine:
 		".enchantMod, .implicitMod, .fracturedMod, .explicitMod, .craftedMod, .runeMod, .pseudoMod",
+	// One mod line on the item card; its stat span carries data-field="stat.<id>".
+	itemMod: ".item-mod",
 	// The asking price on its own; `.price` also holds the gold fee below it.
 	// It is the site's clickable sort control, so marks go after it.
 	askingPrice: '.details [data-field="price"]',

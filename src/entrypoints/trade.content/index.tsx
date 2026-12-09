@@ -36,6 +36,7 @@ import {
 	browserTradeAccess,
 	browserWatchers,
 } from "../../storage/watcherStore";
+import { annotateAnoints } from "../../trade/anointOils";
 import { type CaptureEvent, listenForCaptures } from "../../trade/capture";
 import { createCaptureFeed } from "../../trade/captureFeed";
 import {
@@ -273,21 +274,18 @@ export default defineContentScript({
 		const enhance = (rows: HTMLElement[]) => {
 			const capture = feed.get();
 			const search = capture.search;
+			const priceRates =
+				search && prefs.equivalentPricing
+					? rates.get(search.game, search.league)
+					: null;
 			updateTitle();
 			recordCheapest();
 			highlightMods(rows, capture, prefs.highlightMods);
 			annotateResults(rows, capture, prefs, t);
 			syncWatchButtons(rows, watched, toggleWatch, t);
 			syncPinButtons(rows, pinned, togglePinned, t);
-			annotatePrices(
-				rows,
-				capture,
-				search && prefs.equivalentPricing
-					? rates.get(search.game, search.league)
-					: null,
-				prefs.equivalentPricing,
-				t,
-			);
+			annotatePrices(rows, capture, priceRates, prefs.equivalentPricing, t);
+			annotateAnoints(rows, capture, priceRates, prefs.anointOils, t);
 		};
 		const enhancer = scheduleEnhance(document, enhance);
 		ctx.onInvalidated(() => enhancer.stop());

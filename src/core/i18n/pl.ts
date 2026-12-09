@@ -256,6 +256,10 @@ export const pl: Messages = {
 		priceEquivalents: (parts: string[]) => `≈ ${parts.join(" · ")}`,
 		stackValue: (stackSize: number, parts: string[]) =>
 			`Stos ${stackSize} wart ≈ ${parts.join(" · ")}`,
+		anointOils: (oils: readonly string[], cost: string[]) =>
+			`Oleje: ${oils.join(", ")}${cost.length > 0 ? ` ≈ ${cost.join(" · ")}` : ""}`,
+		anointOilsTitle:
+			"Oleje dające to namaszczenie i ich łączny koszt po cenach poe.ninja",
 		currencyShort: {
 			chaos: "c",
 			divine: "div",
@@ -473,6 +477,9 @@ export const pl: Messages = {
 			socketWarning: "Ostrzeżenie o gniazdach (PoE1)",
 			socketWarningHint:
 				"Oznacza przedmioty, których poziom przedmiotu nie pozwala osiągnąć liczby gniazd bazy, np. bazę z 6 gniazdami, która nigdy nie będzie miała 6.",
+			anointOils: "Oleje do namaszczeń (PoE1)",
+			anointOilsHint:
+				"Pod namaszczeniem przedmiotu pokazuje trzy oleje, które je dają. Z cenami w przeliczeniu także ich łączny koszt po cenach poe.ninja.",
 			pricesDenied:
 				"Ceny w przeliczeniu wymagają dostępu do poe.ninja. Nic nie zmieniono.",
 		},

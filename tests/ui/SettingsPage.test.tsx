@@ -409,6 +409,7 @@ describe("result helper switches", () => {
 			| "tildePrefixFilters"
 			| "affixCount"
 			| "itemTools"
+			| "anointOils"
 		),
 		boolean,
 	][] = [
@@ -417,6 +418,7 @@ describe("result helper switches", () => {
 		["Fuzzy stat filter search", "tildePrefixFilters", true],
 		["Prefix and suffix count", "affixCount", true],
 		["Copy item and item links", "itemTools", true],
+		["Anoint oils (PoE1)", "anointOils", true],
 	];
 	it.each(cases)(
 		"%s starts as the default and saves",

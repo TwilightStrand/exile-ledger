@@ -1,0 +1,101 @@
+{
+	"core": {
+		"items": [
+			{
+				"id": "chaos",
+				"name": "Chaos Orb",
+				"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lSZXJvbGxSYXJlIiwic2NhbGUiOjF9XQ/46a2347805/CurrencyRerollRare.png",
+				"category": "Currency",
+				"detailsId": "chaos-orb"
+			},
+			{
+				"id": "divine",
+				"name": "Divine Orb",
+				"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvQ3VycmVuY3lNb2RWYWx1ZXMiLCJzY2FsZSI6MX1d/ec48896769/CurrencyModValues.png",
+				"category": "Currency",
+				"detailsId": "divine-orb"
+			}
+		],
+		"rates": {
+			"divine": 0.001169
+		},
+		"primary": "chaos",
+		"secondary": "divine"
+	},
+	"lines": [
+		{
+			"id": "amber-oil",
+			"primaryValue": 0.1207,
+			"volumePrimaryValue": 11.83,
+			"maxVolumeCurrency": "chaos",
+			"maxVolumeRate": 8.28,
+			"sparkline": {
+				"totalChange": -27.79,
+				"data": [-7.35, -4.53, -16.84, 5.94, -7.42, -23.9, -27.79]
+			}
+		},
+		{
+			"id": "opalescent-oil",
+			"primaryValue": 20.82,
+			"volumePrimaryValue": 3581,
+			"maxVolumeCurrency": "chaos",
+			"maxVolumeRate": 0.04803,
+			"sparkline": {
+				"totalChange": 33.71,
+				"data": [6.82, 7.57, 16.86, 32.19, 21.72, 27.15, 33.71]
+			}
+		},
+		{
+			"id": "silver-oil",
+			"primaryValue": 78.68,
+			"volumePrimaryValue": 9730,
+			"maxVolumeCurrency": "chaos",
+			"maxVolumeRate": 0.01271,
+			"sparkline": {
+				"totalChange": 77.51,
+				"data": [-0.49, 15.99, 25.09, 31.28, 30.87, 31.37, 77.51]
+			}
+		},
+		{
+			"id": "golden-oil",
+			"primaryValue": 210.8,
+			"volumePrimaryValue": 24908,
+			"maxVolumeCurrency": "chaos",
+			"maxVolumeRate": 0.004744,
+			"sparkline": {
+				"totalChange": 46.26,
+				"data": [-3.48, 8.75, 13.49, 23.14, 24.89, 25.41, 46.26]
+			}
+		}
+	],
+	"items": [
+		{
+			"id": "amber-oil",
+			"name": "Amber Oil",
+			"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT2lscy9BbWJlck9pbCIsInNjYWxlIjoxfV0/bd5ce1adfa/AmberOil.png",
+			"category": "Oils",
+			"detailsId": "amber-oil"
+		},
+		{
+			"id": "opalescent-oil",
+			"name": "Opalescent Oil",
+			"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT2lscy9PcGFsZXNjZW50T2lsIiwic2NhbGUiOjF9XQ/abd419a154/OpalescentOil.png",
+			"category": "Oils",
+			"detailsId": "opalescent-oil"
+		},
+		{
+			"id": "silver-oil",
+			"name": "Silver Oil",
+			"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT2lscy9TaWx2ZXJPaWwiLCJzY2FsZSI6MX1d/d6ad829c2f/SilverOil.png",
+			"category": "Oils",
+			"detailsId": "silver-oil"
+		},
+		{
+			"id": "golden-oil",
+			"name": "Golden Oil",
+			"image": "/gen/image/WzI1LDE0LHsiZiI6IjJESXRlbXMvQ3VycmVuY3kvT2lscy9Hb2xkZW5PaWwiLCJzY2FsZSI6MX1d/263a5d73da/GoldenOil.png",
+			"category": "Oils",
+			"detailsId": "golden-oil"
+		}
+	]
+}
