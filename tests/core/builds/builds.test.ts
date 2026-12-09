@@ -13,7 +13,7 @@ import {
 	decodePobCode,
 	parsePobBuild,
 	parsePobItem,
-	pobbBuildId,
+	pobbBuildPath,
 } from "../../../src/core/builds/pob";
 import {
 	buildStatIndex,
@@ -256,6 +256,29 @@ describe("Path of Building builds", () => {
 		).toBeNull();
 	});
 
+	it("finds no items in a PoE2 build, which the PoE1 stat list cannot search", () => {
+		const poe2 = (pobXml ?? "")
+			.replace(/<PathOfBuilding\b/, "<PathOfBuilding2")
+			.replace(/<\/PathOfBuilding>/, "</PathOfBuilding2>");
+		expect(pob.length).toBeGreaterThan(0);
+		expect(parsePobBuild(poe2)).toEqual([]);
+	});
+
+	it("reads a code full of unclosed items in linear time instead of hanging the tab", () => {
+		const started = performance.now();
+		expect(
+			parsePobBuild(`<PathOfBuilding>${"<Item>".repeat(200_000)}`),
+		).toEqual([]);
+		expect(performance.now() - started).toBeLessThan(1000);
+	});
+
+	it("keeps an entity past the last code point as written instead of throwing", () => {
+		const [ring] = parsePobBuild(
+			'<PathOfBuilding><Items><Item id="1">Rarity: RARE\nA &#99999999; Loop\nCoral Ring\nImplicits: 0\n</Item><ItemSet id="1"><Slot name="Ring 1" itemId="1"/></ItemSet></Items></PathOfBuilding>',
+		);
+		expect(ring?.name).toBe("A &#99999999; Loop");
+	});
+
 	it("refuses text without a rarity", () => {
 		expect(parsePobItem("Coral Ring", "Ring 1")).toBeNull();
 	});
@@ -266,8 +289,12 @@ describe("Path of Building builds", () => {
 		["/", null],
 		["/about/team", null],
 		["/privacy", null],
-	])("reads the build id from %s", (path, id) => {
-		expect(pobbBuildId(path)).toBe(id);
+		["/u/someone/AbC_12-x", "u/someone/AbC_12-x"],
+		["/u/someone%231234/AbCdE12345", "u/someone%231234/AbCdE12345"],
+		["/u/some.one/AbCdE12345", "u/some.one/AbCdE12345"],
+		["/u/someone", null],
+	])("reads the build path from %s", (path, id) => {
+		expect(pobbBuildPath(path)).toBe(id);
 	});
 });
 
@@ -458,14 +485,31 @@ describe("drafts and queries", () => {
 		expect(draft?.filters.every((f) => !f.enabled)).toBe(true);
 	});
 
-	it("leaves a negated roll unticked so it never searches for the opposite", () => {
+	it("searches a roll the site lists the other way round as a maximum", () => {
 		const gloves = item({
 			slot: "Gloves",
 			mods: [{ kind: "explicit", text: "18% reduced Attribute Requirements" }],
 		});
-		const [filter] = draftFor(gloves, index).filters;
-		expect(filter?.id).not.toBeNull();
-		expect(filter?.enabled).toBe(false);
+		const draft = draftFor(gloves, index);
+		const [filter] = draft.filters;
+		expect(filter).toMatchObject({ value: -18, min: 14, enabled: true });
+		const [group] = queryFor(gloves, draft).query.stats ?? [];
+		expect(group?.filters[0]?.value).toEqual({ max: -14 });
+		const typed = {
+			...draft,
+			filters: draft.filters.map((f) => ({ ...f, min: -10 })),
+		};
+		expect(queryFor(gloves, typed).query.stats?.[0]?.filters[0]?.value).toEqual(
+			{ max: -10 },
+		);
+	});
+
+	it("leaves a reversed roll unticked when it has no minimum, as it would match either way round", () => {
+		const gloves = item({
+			slot: "Gloves",
+			mods: [{ kind: "explicit", text: "18% reduced Attribute Requirements" }],
+		});
+		expect(draftFor(gloves, index, 0).filters[0]?.enabled).toBe(false);
 	});
 
 	it("searches accuracy on gloves as the global stat", () => {

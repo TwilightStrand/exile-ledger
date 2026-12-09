@@ -8,7 +8,7 @@ import {
 
 /**
  * Far above any real build (large ones decode to about 1 MB), and low enough
- * that a code crafted to inflate without end cannot hang the tab.
+ * that a code crafted to inflate without end cannot exhaust memory.
  */
 const MAX_DECODED_BYTES = 16 * 1024 * 1024;
 
@@ -55,14 +55,42 @@ const ENTITIES: Record<string, string> = {
 	apos: "'",
 };
 
+/** The highest Unicode code point; String.fromCodePoint throws above it. */
+const MAX_CODE_POINT = 0x10ffff;
+
 function unescapeXml(text: string): string {
 	return text.replace(/&(#x[0-9a-f]+|#\d+|\w+);/gi, (whole, code: string) => {
-		if (code.startsWith("#x") || code.startsWith("#X"))
-			return String.fromCodePoint(Number.parseInt(code.slice(2), 16));
-		if (code.startsWith("#"))
-			return String.fromCodePoint(Number.parseInt(code.slice(1), 10));
-		return ENTITIES[code] ?? whole;
+		if (!code.startsWith("#")) return ENTITIES[code] ?? whole;
+		const point = /^#x/i.test(code)
+			? Number.parseInt(code.slice(2), 16)
+			: Number.parseInt(code.slice(1), 10);
+		return point <= MAX_CODE_POINT ? String.fromCodePoint(point) : whole;
 	});
+}
+
+/**
+ * Each `<name ...>body</name>` in order, as [attributes, body]. Walked with
+ * indexOf rather than a lazy regex: on an element left unclosed, the regex
+ * rescans to the end for every start tag, and a small crafted code would
+ * hang the tab.
+ */
+function* elements(
+	xml: string,
+	name: string,
+): Generator<[attrs: string, body: string]> {
+	const open = new RegExp(`<${name}\\b`, "g");
+	const close = `</${name}>`;
+	for (let match = open.exec(xml); match; match = open.exec(xml)) {
+		const tagEnd = xml.indexOf(">", match.index);
+		if (tagEnd === -1) return;
+		const end = xml.indexOf(close, tagEnd);
+		if (end === -1) return;
+		yield [
+			xml.slice(match.index + name.length + 1, tagEnd),
+			xml.slice(tagEnd + 1, end),
+		];
+		open.lastIndex = end + close.length;
+	}
 }
 
 function attr(tag: string, name: string): string | null {
@@ -232,13 +260,10 @@ export function parsePobItem(raw: string, slot: string): BuildItem | null {
 function equippedSlots(xml: string): [slot: string, itemId: string][] {
 	const items = /<Items\b([^>]*)>/.exec(xml)?.[1] ?? "";
 	const active = attr(items, "activeItemSet");
-	const sets = [...xml.matchAll(/<ItemSet\b([^>]*)>([\s\S]*?)<\/ItemSet>/g)];
-	const set =
-		sets.find(([, tag = ""]) => attr(tag, "id") === active) ?? sets[0];
-	const scope = set?.[2] ?? xml;
-	const swaps = set
-		? attr(set[1] ?? "", "useSecondWeaponSet") === "true"
-		: false;
+	const sets = [...elements(xml, "ItemSet")];
+	const set = sets.find(([tag]) => attr(tag, "id") === active) ?? sets[0];
+	const scope = set?.[1] ?? xml;
+	const swaps = set ? attr(set[0], "useSecondWeaponSet") === "true" : false;
 	return [...scope.matchAll(/<Slot\b([^>]*)\/>/g)].flatMap(([, tag = ""]) => {
 		const name = attr(tag, "name");
 		const itemId = attr(tag, "itemId");
@@ -250,12 +275,10 @@ function equippedSlots(xml: string): [slot: string, itemId: string][] {
 
 /** Jewels socketed in the active passive tree. */
 function treeJewels(xml: string): [slot: string, itemId: string][] {
-	const tree = /<Tree\b([^>]*)>([\s\S]*?)<\/Tree>/.exec(xml);
+	const [tree] = elements(xml, "Tree");
 	if (!tree) return [];
-	const specs = [
-		...(tree[2] ?? "").matchAll(/<Spec\b[^>]*>([\s\S]*?)<\/Spec>/g),
-	];
-	const index = Number.parseInt(attr(tree[1] ?? "", "activeSpec") ?? "1", 10);
+	const specs = [...elements(tree[1], "Spec")];
+	const index = Number.parseInt(attr(tree[0], "activeSpec") ?? "1", 10);
 	const spec = specs[index - 1] ?? specs[0];
 	return [...(spec?.[1] ?? "").matchAll(/<Socket\b([^>]*)\/>/g)].flatMap(
 		([, tag = ""]) => {
@@ -265,12 +288,14 @@ function treeJewels(xml: string): [slot: string, itemId: string][] {
 	);
 }
 
-/** Every equipped item and tree jewel in a decoded Path of Building build. */
+/** The root of a PoE1 build; PoE2 builds use <PathOfBuilding2>, which the PoE1 stat list cannot search. */
+const POE1_ROOT = /^(?:\s*<\?xml[^>]*\?>)?\s*<PathOfBuilding[\s>]/;
+
+/** Every equipped item and tree jewel in a decoded Path of Building build; none for a PoE2 build. */
 export function parsePobBuild(xml: string): BuildItem[] {
+	if (!POE1_ROOT.test(xml)) return [];
 	const texts = new Map<string, string>();
-	for (const [, tag = "", body = ""] of xml.matchAll(
-		/<Item\b([^>]*)>([\s\S]*?)<\/Item>/g,
-	)) {
+	for (const [tag, body] of elements(xml, "Item")) {
 		const id = attr(tag, "id");
 		if (id) texts.set(id, body);
 	}
@@ -284,11 +309,16 @@ export function parsePobBuild(xml: string): BuildItem[] {
 }
 
 /**
- * The build id from a pobb.in page path, such as "uAAxQhuzsKah" in
- * "/uAAxQhuzsKah". Ids are 12 characters; asking for at least 10 keeps the
- * site's own pages, such as "/privacy", from fetching a build that is not there.
+ * The build's path on pobb.in, which its code is served under with "/raw"
+ * added: "uAAxQhuzsKah" for an anonymous build, "u/<name>/<id>" for one saved
+ * to an account. pobb.in allows any account name without "/" or ":", and
+ * writes one with a "#1234" tag as "%23", which the fetch passes on as is. Anonymous ids are 12 characters; asking for at least 10
+ * keeps the site's own pages, such as "/privacy", from fetching a build that
+ * is not there.
  */
-export function pobbBuildId(pathname: string): string | null {
-	const match = /^\/([A-Za-z0-9_-]{10,})\/?$/.exec(pathname);
+export function pobbBuildPath(pathname: string): string | null {
+	const match = /^\/([A-Za-z0-9_-]{10,}|u\/[^/:]+\/[A-Za-z0-9_-]+)\/?$/.exec(
+		pathname,
+	);
 	return match?.[1] ?? null;
 }

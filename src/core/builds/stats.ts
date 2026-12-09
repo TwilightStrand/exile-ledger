@@ -26,7 +26,7 @@ const StatsResponseSchema = v.object({
 
 /**
  * GGG's /api/trade/data/stats list, cut down to the groups and fields the
- * matcher reads. The full response is about 2 MB; this keeps about half.
+ * matcher reads. The full response is about 2 MB; this keeps about two thirds.
  */
 export function compactStats(raw: unknown): StatEntry[] | null {
 	const parsed = v.safeParse(StatsResponseSchema, raw);

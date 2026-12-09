@@ -7,7 +7,7 @@ import { defineContentScript } from "wxt/utils/define-content-script";
 import {
 	decodePobCode,
 	parsePobBuild,
-	pobbBuildId,
+	pobbBuildPath,
 } from "../../core/builds/pob";
 import {
 	type TradeStatsReply,
@@ -72,7 +72,7 @@ export default defineContentScript({
 
 		let loaded: string | null = null;
 		const loadBuild = async () => {
-			const id = pobbBuildId(location.pathname);
+			const id = pobbBuildPath(location.pathname);
 			if (id === loaded) return;
 			loaded = id;
 			if (!id) {
@@ -90,11 +90,11 @@ export default defineContentScript({
 				const items = xml ? parsePobBuild(xml) : [];
 				const league = await lastTradeLeague();
 				// The user may have moved on while the code loaded.
-				if (pobbBuildId(location.pathname) === id)
+				if (pobbBuildPath(location.pathname) === id)
 					build.update(() => ({ items, league }));
 			} catch {
 				if (loaded === id) loaded = null;
-				if (pobbBuildId(location.pathname) === id) build.update(() => null);
+				if (pobbBuildPath(location.pathname) === id) build.update(() => null);
 			}
 		};
 		loadBuild();

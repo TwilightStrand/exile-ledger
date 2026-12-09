@@ -10,8 +10,12 @@ export interface DraftFilter {
 	text: string;
 	/** Null when no trade stat matches the line; such lines are shown but never searched. */
 	id: string | null;
-	/** The item's own roll. */
+	/** The item's own roll, as the trade site counts it: negative for a line it lists the other way round. */
 	value: number | null;
+	/**
+	 * The least the roll may be, as the line is written: for "-8 to Total
+	 * Mana Cost" a minimum of 6 asks for at least 6 off the cost.
+	 */
 	min: number | null;
 	enabled: boolean;
 }
@@ -59,23 +63,35 @@ export function draftFor(
 		useBase: item.baseType !== null,
 		useLinks: item.links >= 5,
 		filters: matchMods(index, item.mods, item.local).map(({ mod, match }) => {
+			const value = match?.value ?? null;
+			const min = minFor(value === null ? null : Math.abs(value), percent);
 			return {
 				kind: mod.kind,
 				text: mod.text,
 				id: match?.id ?? null,
-				value: match?.value ?? null,
-				min: minFor(match?.value ?? null, percent),
-				// A negated roll ("reduced", "-10%") matches the good stat with
-				// a negative value; searching it ticked would find the opposite
-				// of the item, so it starts unticked.
+				value,
+				min,
+				// Without a minimum a reversed line would also find the opposite of what it says.
 				enabled:
 					match !== null &&
-					(match.value === null || match.value > 0) &&
 					!unique &&
-					SEARCHED_KINDS.includes(mod.kind),
+					SEARCHED_KINDS.includes(mod.kind) &&
+					!(value !== null && value < 0 && min === null),
 			};
 		}),
 	};
+}
+
+/**
+ * A line the trade site lists the other way round ("reduced", "-8 to") has a
+ * negative roll there, so "at least 6 off" is a maximum of -6.
+ */
+function boundOf(f: DraftFilter): { value?: { min?: number; max?: number } } {
+	if (f.min === null) return {};
+	// The box reads as the line is written, so a "-10" typed there still means 10 off.
+	return f.value !== null && f.value < 0
+		? { value: { max: -Math.abs(f.min) } }
+		: { value: { min: f.min } };
 }
 
 /**
@@ -113,7 +129,7 @@ export function queryFor(item: BuildItem, draft: Draft): TradeQuery {
 			: [
 					{
 						id: f.id,
-						...(f.min === null ? {} : { value: { min: f.min } }),
+						...boundOf(f),
 						disabled: !f.enabled,
 					},
 				],
