@@ -459,7 +459,7 @@ export const en = {
 				"Notes items whose item level keeps them below the base's socket count, so a 6-socket base that can never have 6.",
 			anointOils: "Anoint oils (PoE1)",
 			anointOilsHint:
-				"Shows the three oils that make an item's anoint, under the anoint line. With equivalent prices on, also what they cost together at poe.ninja prices.",
+				"Shows the three oils that make an item's anoint, under the anoint line. With equivalent prices on, also what they cost together at poe.ninja prices. Also names them in the pobb.in build panel.",
 			pricesDenied:
 				"Equivalent prices need access to poe.ninja. Nothing was changed.",
 		},

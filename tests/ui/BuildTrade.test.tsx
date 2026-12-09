@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { render } from "preact";
 import { act } from "preact/test-utils";
 import { beforeEach, describe, expect, it } from "vitest";
+import { type BuildItem, NO_LOCAL } from "../../src/core/builds/buildItem";
 import { decodePobCode, parsePobBuild } from "../../src/core/builds/pob";
 import { compactStats } from "../../src/core/builds/stats";
 import type { TradeStatsReply } from "../../src/core/messages";
@@ -24,15 +25,19 @@ const entries = compactStats(JSON.parse(fixture("stats-poe1.json"))) ?? [];
 async function mount({
 	reply = { status: "ok", entries },
 	buildTrade = true,
+	anointOils = true,
+	buildItems = items,
 }: {
 	reply?: TradeStatsReply;
 	buildTrade?: boolean;
+	anointOils?: boolean;
+	buildItems?: BuildItem[];
 } = {}) {
 	const opened: string[] = [];
 	const root = document.createElement("div");
 	document.body.append(root);
 	const build = createMemorySource<BuildState | null>({
-		items,
+		items: buildItems,
 		league: "Covens",
 	});
 	await act(async () => {
@@ -40,8 +45,8 @@ async function mount({
 			<BuildTrade
 				build={build}
 				stats={async () => reply}
-				settings={createMemorySettings({ buildTrade })}
-				initialSettings={{ ...DEFAULT_SETTINGS, buildTrade }}
+				settings={createMemorySettings({ buildTrade, anointOils })}
+				initialSettings={{ ...DEFAULT_SETTINGS, buildTrade, anointOils }}
 				onOpenUrl={(url) => opened.push(url)}
 				onOpenSettings={() => {}}
 			/>,
@@ -65,6 +70,37 @@ async function openPanel(root: HTMLElement) {
 describe("BuildTrade", () => {
 	beforeEach(() => {
 		document.body.innerHTML = "";
+	});
+
+	const anointed: BuildItem = {
+		slot: "Amulet",
+		rarity: "Rare",
+		name: "Doom Charm",
+		baseType: "Onyx Amulet",
+		mods: [
+			{ kind: "enchant", text: "Allocates Disciple of the Unyielding" },
+			{ kind: "explicit", text: "+125 to maximum Life" },
+		],
+		links: 0,
+		corrupted: false,
+		local: NO_LOCAL,
+	};
+
+	it("names the oils under an anoint, unless anoint oils are turned off", async () => {
+		const { root } = await mount({ buildItems: [anointed] });
+		await openPanel(root);
+		await act(async () => button(root, "Doom Charm")?.click());
+		const rows = [...root.querySelectorAll("li")];
+		const anoint = rows.find((li) => li.textContent?.includes("Allocates"));
+		const life = rows.find((li) => li.textContent?.includes("maximum Life"));
+		expect(anoint?.textContent).toContain("Oils: Violet, Crimson, Opalescent");
+		expect(life?.textContent).not.toContain("Oils:");
+		document.body.innerHTML = "";
+		const off = await mount({ buildItems: [anointed], anointOils: false });
+		await openPanel(off.root);
+		await act(async () => button(off.root, "Doom Charm")?.click());
+		expect(off.root.textContent).toContain("Disciple of the Unyielding");
+		expect(off.root.textContent).not.toContain("Oils:");
 	});
 
 	it("stays hidden while the setting is off", async () => {

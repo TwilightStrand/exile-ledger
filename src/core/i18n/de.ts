@@ -460,7 +460,7 @@ export const de: Messages = {
 				"Weist auf Gegenstände hin, deren Gegenstandsstufe sie unter der Sockelzahl der Basis hält, etwa eine Basis mit 6 Sockeln, die nie 6 haben kann.",
 			anointOils: "Salbungsöle (PoE1)",
 			anointOilsHint:
-				"Zeigt unter der Salbung eines Gegenstands die drei Öle, die sie ergeben. Mit äquivalenten Preisen auch, was sie zusammen zu poe.ninja-Preisen kosten.",
+				"Zeigt unter der Salbung eines Gegenstands die drei Öle, die sie ergeben. Mit äquivalenten Preisen auch, was sie zusammen zu poe.ninja-Preisen kosten. Nennt sie auch im pobb.in-Build-Panel.",
 			pricesDenied:
 				"Äquivalente Preise brauchen Zugriff auf poe.ninja. Nichts wurde geändert.",
 		},

@@ -462,7 +462,7 @@ export const fr: Messages = {
 				"Signale les objets dont le niveau d'objet les maintient sous le nombre de châsses de la base, comme une base à 6 châsses qui ne pourra jamais en avoir 6.",
 			anointOils: "Huiles d'onction (PoE1)",
 			anointOilsHint:
-				"Sous l'onction d'un objet, affiche les trois huiles qui la donnent. Avec les prix équivalents, aussi leur coût total aux prix de poe.ninja.",
+				"Sous l'onction d'un objet, affiche les trois huiles qui la donnent. Avec les prix équivalents, aussi leur coût total aux prix de poe.ninja. Les nomme aussi dans le panneau des builds pobb.in.",
 			pricesDenied:
 				"Les prix équivalents ont besoin d'un accès à poe.ninja. Rien n'a été modifié.",
 		},

@@ -477,7 +477,7 @@ export const es: Messages = {
 				"Avisa de los objetos cuyo nivel de objeto los deja por debajo del número de engarces de la base, por ejemplo una base de 6 engarces que nunca podrá tener 6.",
 			anointOils: "Aceites de unción (PoE1)",
 			anointOilsHint:
-				"Bajo la unción de un objeto, muestra los tres aceites que la producen. Con precios equivalentes, también lo que cuestan juntos a precios de poe.ninja.",
+				"Bajo la unción de un objeto, muestra los tres aceites que la producen. Con precios equivalentes, también lo que cuestan juntos a precios de poe.ninja. También los nombra en el panel de builds de pobb.in.",
 			pricesDenied:
 				"Los precios equivalentes necesitan acceso a poe.ninja. No se cambió nada.",
 		},

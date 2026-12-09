@@ -7,6 +7,7 @@ import {
 	queryFor,
 } from "../../core/builds/draft";
 import { buildStatIndex } from "../../core/builds/stats";
+import { oilsForStat } from "../../core/items/anoint";
 import type { TradeStatsReply } from "../../core/messages";
 import type { Settings, SettingsSource } from "../../core/settings";
 import type { Source } from "../../core/source";
@@ -83,13 +84,17 @@ function Check({
 
 function FilterRow({
 	filter,
+	showOils,
 	onChange,
 }: {
 	filter: DraftFilter;
+	showOils: boolean;
 	onChange: (next: DraftFilter) => void;
 }) {
-	const t = useMessages().builds;
+	const messages = useMessages();
+	const t = messages.builds;
 	const searchable = filter.id !== null;
+	const oils = showOils && filter.id ? oilsForStat(filter.id) : null;
 	return (
 		<li class="flex items-start gap-2 py-1">
 			<Check
@@ -111,6 +116,11 @@ function FilterRow({
 				</div>
 				{!searchable && (
 					<div class="text-[11px] text-ledger-muted">{t.noStat}</div>
+				)}
+				{oils && (
+					<div class="text-[11px] text-ledger-muted">
+						{messages.trade.anointOils(oils, [])}
+					</div>
 				)}
 			</div>
 			{searchable && filter.value !== null && (
@@ -140,6 +150,7 @@ function Editor({
 	item,
 	draft,
 	league,
+	showOils,
 	onDraft,
 	onLeague,
 	onBack,
@@ -148,6 +159,7 @@ function Editor({
 	item: BuildItem;
 	draft: Draft;
 	league: string;
+	showOils: boolean;
 	onDraft: (next: Draft) => void;
 	onLeague: (league: string) => void;
 	onBack: () => void;
@@ -219,6 +231,7 @@ function Editor({
 							// Lines can repeat on one item, so position is the identity.
 							key={i}
 							filter={filter}
+							showOils={showOils}
 							onChange={(next) =>
 								onDraft({
 									...draft,
@@ -355,6 +368,7 @@ export function BuildTrade({
 								item={item}
 								draft={draft}
 								league={league}
+								showOils={prefs.anointOils}
 								onDraft={setDraft}
 								onLeague={setLeague}
 								onBack={() => {

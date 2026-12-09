@@ -426,7 +426,7 @@ export const zh: Messages = {
 				"标注因物品等级而无法达到底子插槽数的物品，例如永远不可能有 6 个插槽的 6 孔底子。",
 			anointOils: "涂油所需的油 (PoE1)",
 			anointOilsHint:
-				"在物品的涂油下方显示构成它的三种油。开启等值价格时，还显示它们按 poe.ninja 价格的总价。",
+				"在物品的涂油下方显示构成它的三种油。开启等值价格时，还显示它们按 poe.ninja 价格的总价。也在 pobb.in 构筑面板中列出这些油。",
 			pricesDenied: "等值价格需要访问 poe.ninja。未作任何更改。",
 		},
 		buildSites: {
