@@ -9,13 +9,18 @@ export interface Anoint {
 	oils: readonly [Oil, Oil, Oil];
 }
 
+/** The oils behind an "Allocates X" trade stat id, or null for any other stat or a node the tree has no recipe for. */
+export function oilsForStat(statId: string): readonly [Oil, Oil, Oil] | null {
+	const node = ANOINT_STAT.exec(statId)?.[1];
+	return (node && ANOINT_OILS[node]) || null;
+}
+
 /** The item's anoint and the oils that make it, or null when it has none the tree knows. */
 export function anointOf(mods: readonly ResultMod[]): Anoint | null {
 	for (const mod of mods) {
 		if (mod.kind !== "enchant") continue;
 		for (const statId of mod.statIds) {
-			const node = ANOINT_STAT.exec(statId)?.[1];
-			const oils = node ? ANOINT_OILS[node] : undefined;
+			const oils = oilsForStat(statId);
 			if (oils) return { statId, oils };
 		}
 	}

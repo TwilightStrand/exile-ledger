@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
-import { anointOf } from "../../src/core/items/anoint";
+import { anointOf, oilsForStat } from "../../src/core/items/anoint";
 import { ANOINT_OILS, OILS } from "../../src/core/items/anointOils";
 import { parseOverview, type Rates } from "../../src/core/pricing";
 import { parseFetchResponse } from "../../src/core/tradeApi";
@@ -142,5 +142,17 @@ describe("annotateAnoints", () => {
 		expect(note()).toBeNull();
 		expect(annotateAnoints(document, captureFor("poe2"), rates, true)).toBe(0);
 		expect(note()).toBeNull();
+	});
+});
+
+describe("oilsForStat", () => {
+	it.each([
+		["enchant.stat_2954116742|58218", ["Clear", "Black", "Silver"]],
+		["enchant.stat_2954116742|1", null],
+		["enchant.stat_2954116742|constructor", null],
+		["enchant.stat_2954116742", null],
+		["explicit.stat_2954116742|58218", null],
+	])("reads %s", (statId, oils) => {
+		expect(oilsForStat(statId)).toEqual(oils);
 	});
 });

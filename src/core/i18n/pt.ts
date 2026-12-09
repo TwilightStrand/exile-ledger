@@ -474,7 +474,7 @@ export const pt: Messages = {
 				"Avisa sobre itens cujo nível do item os deixa abaixo da quantidade de encaixes da base, como uma base de 6 encaixes que nunca poderá ter 6.",
 			anointOils: "Óleos de unção (PoE1)",
 			anointOilsHint:
-				"Abaixo da unção de um item, mostra os três óleos que a produzem. Com preços equivalentes, também quanto custam juntos aos preços do poe.ninja.",
+				"Abaixo da unção de um item, mostra os três óleos que a produzem. Com preços equivalentes, também quanto custam juntos aos preços do poe.ninja. Também os nomeia no painel de builds do pobb.in.",
 			pricesDenied:
 				"Os preços equivalentes precisam de acesso ao poe.ninja. Nada foi alterado.",
 		},

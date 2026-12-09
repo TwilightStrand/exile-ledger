@@ -479,7 +479,7 @@ export const pl: Messages = {
 				"Oznacza przedmioty, których poziom przedmiotu nie pozwala osiągnąć liczby gniazd bazy, np. bazę z 6 gniazdami, która nigdy nie będzie miała 6.",
 			anointOils: "Oleje do namaszczeń (PoE1)",
 			anointOilsHint:
-				"Pod namaszczeniem przedmiotu pokazuje trzy oleje, które je dają. Z cenami w przeliczeniu także ich łączny koszt po cenach poe.ninja.",
+				"Pod namaszczeniem przedmiotu pokazuje trzy oleje, które je dają. Z cenami w przeliczeniu także ich łączny koszt po cenach poe.ninja. Podaje je też w panelu buildów pobb.in.",
 			pricesDenied:
 				"Ceny w przeliczeniu wymagają dostępu do poe.ninja. Nic nie zmieniono.",
 		},
