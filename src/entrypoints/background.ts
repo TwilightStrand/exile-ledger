@@ -1,12 +1,14 @@
 import * as v from "valibot";
 import { browser } from "wxt/browser";
 import { defineBackground } from "wxt/utils/define-background";
+import { syncBuildScripts, tradeStats } from "../background/buildSites";
 import { notify, startNotifications } from "../background/notifications";
 import { startWatchers } from "../background/watchers";
 import {
 	OpenSettingsSchema,
 	PRICING_ACCESS_KEY,
 	RatesRequestSchema,
+	TradeStatsRequestSchema,
 } from "../core/messages";
 import { OFF_STATUS, type SyncStatus, syncOnce } from "../core/syncEngine";
 import { getRates, NINJA_ORIGIN } from "../pricing/ratesService";
@@ -42,6 +44,8 @@ export default defineBackground(() => {
 	startWatchers((events) => {
 		notify(events).catch(() => {});
 	});
+	const buildTradeOn = async () => (await browserSettings.load()).buildTrade;
+	syncBuildScripts(buildTradeOn);
 	let timer: ReturnType<typeof setTimeout> | undefined;
 	let running = false;
 	let rerun = false;
@@ -93,7 +97,10 @@ export default defineBackground(() => {
 		if (area === "local" && keys.includes("library")) schedule(PUSH_DELAY_MS);
 		if (area === "sync" && keys.some((k) => k.startsWith("el:")))
 			schedule(PULL_DELAY_MS);
-		if (area === "sync" && keys.includes("settings")) schedule(0);
+		if (area === "sync" && keys.includes("settings")) {
+			schedule(0);
+			syncBuildScripts(buildTradeOn);
+		}
 	});
 
 	browser.runtime.onMessage.addListener(
@@ -105,6 +112,12 @@ export default defineBackground(() => {
 			if (v.is(OpenSettingsSchema, message)) {
 				browser.runtime.openOptionsPage().catch(() => {});
 				return undefined;
+			}
+			if (v.is(TradeStatsRequestSchema, message)) {
+				tradeStats().then(sendResponse, () =>
+					sendResponse({ status: "failed" }),
+				);
+				return true;
 			}
 			const request = v.safeParse(RatesRequestSchema, message);
 			if (!request.success) return undefined;
@@ -118,7 +131,12 @@ export default defineBackground(() => {
 		},
 	);
 
+	browser.permissions.onRemoved.addListener(() => {
+		syncBuildScripts(buildTradeOn);
+	});
+
 	browser.permissions.onAdded.addListener((granted) => {
+		syncBuildScripts(buildTradeOn);
 		if (granted.origins?.includes(NINJA_ORIGIN)) {
 			// Best effort: open tabs also retry on their next settings change.
 			browser.storage.local

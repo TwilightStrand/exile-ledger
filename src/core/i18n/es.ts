@@ -481,6 +481,20 @@ export const es: Messages = {
 			pricesDenied:
 				"Los precios equivalentes necesitan acceso a poe.ninja. No se cambió nada.",
 		},
+		buildSites: {
+			title: "Sitios de builds",
+			description: "Búsquedas de comercio desde builds de pobb.in (PoE1).",
+			toggle: "Botones de comercio",
+			toggleHint:
+				"Añade un botón «Comerciar objetos» a las builds de pobb.in. Lista el equipo de la build, y cada objeto abre una búsqueda que puedes ajustar antes. Al activarlo se pide permiso para leer pobb.in y pathofexile.com.",
+			denied:
+				"Los botones de comercio necesitan acceso a pobb.in y pathofexile.com. No se cambió nada.",
+			missingAccess:
+				"Los botones de comercio están activados en otro navegador, pero este aún no puede leer pobb.in y pathofexile.com. Activa el interruptor para permitirlo.",
+			minPercent: "Mínimo inicial",
+			minPercentHint:
+				"El mínimo de cada mod empieza en esta parte del valor del propio objeto. Con 0 el mínimo queda vacío.",
+		},
 		trade: {
 			title: "Sitio de comercio",
 			tabTitles: "Títulos de pestaña",
@@ -567,6 +581,33 @@ export const es: Messages = {
 		variants: {
 			energyShield: "Escudo de energía",
 			crusaderIntelligence: "Inteligencia de cruzado",
+		},
+	},
+	builds: {
+		open: "Comerciar objetos",
+		title: "Comerciar los objetos de esta build",
+		close: "Cerrar",
+		loading: "Cargando la lista de estadísticas del sitio de comercio…",
+		noAccess:
+			"La búsqueda necesita acceso a pathofexile.com. Activa los botones de comercio en la página de ajustes de Exile Ledger para permitirlo.",
+		failed: "No se pudo cargar la lista de estadísticas del sitio de comercio.",
+		retry: "Reintentar",
+		openSettings: "Abrir ajustes",
+		back: "Todos los objetos",
+		itemName: "Nombre",
+		baseType: "Tipo base",
+		links: "Enlaces",
+		league: "Liga",
+		minimum: "Mínimo",
+		noStat: "No está en el sitio de comercio",
+		search: "Buscar en el sitio de comercio",
+		kinds: {
+			enchant: "encantamiento",
+			implicit: "implícito",
+			fractured: "fracturado",
+			explicit: "explícito",
+			crafted: "fabricado",
+			rune: "runa",
 		},
 	},
 	popup: {

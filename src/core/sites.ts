@@ -81,3 +81,6 @@ export function isTradePage(url: URL): boolean {
 	const [first] = url.pathname.split("/").filter(Boolean);
 	return first === "trade" || first === "trade2";
 }
+
+/** The build site the trade panel runs on, once the user allows it. */
+export const POBB_SITE = "https://pobb.in/*";
