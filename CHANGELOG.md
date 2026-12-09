@@ -1,5 +1,63 @@
 # Changelog
 
+## 0.3.0 - 2026-12-09
+
+#### Oils under an item's anoint
+
+A PoE1 trade result with an anoint now lists the three oils that make it, right under the "Allocates" line. With equivalent prices on, the line also gives what those oils cost together at poe.ninja prices, so you can compare buying the anointed item with anointing a cheaper one yourself. Turn it off with Anoint oils in the result settings.
+
+#### Oils for an anoint in pobb.in builds
+
+The trade items panel on pobb.in builds now names the three oils under an item's anoint, as trade results do. Anoint oils in the result settings turns both off.
+
+#### Trade searches from pobb.in builds
+
+A Trade items button on pobb.in builds (PoE1), anonymous or saved to an account, lists the build's gear, flasks and jewels. Pick one to see its mods matched to trade filters, each with a minimum at a share of the item's roll (a "reduced" or "-8 to" line searches for at least that share off), tick what matters, and open the search on the trade site. With five or more mods ticked, the search also finds items missing any two of them, as a rare planned in Path of Building rarely exists with every mod. The search starts in the league of your latest PoE1 trade search, since a build code names none. Turn it on under Build sites in the settings, where you also set the starting minimum.
+
+#### Fractured toggle that keeps the roll
+
+Switching a mod to fractured on the trade site clears its min and max. The current search card now lists the searched mods that can be fractured, each with a Fractured link that runs the same search with that mod switched and its values kept. A mod that is already fractured links back to the plain search for it. Only mods every item must have get the link, once per mod, and not where the search rules fractured items out, such as for uniques.
+
+The search warnings also skip filter groups you have switched off, and the fractured unique warning now covers Unique (Relic) too.
+
+#### Item links next to the item
+
+Each trade result links the item on the wiki and PoEDB. PoE1 items also open their base in Craft of Exile at the item's level, and timeless jewels open their seed and conqueror in the timeless jewel viewer. The links show beside the site's own buttons when you hover the item, each with its name. Our Copy item button is left out where the site has its own. The affix count moves onto the item's Item Level line, for example "Item Level: 87 · 2P · 3S", and is left off uniques, whose mods are fixed.
+
+#### Mod highlights on the current item card
+
+The trade site changed how it draws an item's mods, so the lines your search filtered on had stopped being highlighted. They are highlighted again, now including a filtered anoint.
+
+#### Searches named after their mods
+
+Searches used to be named only by item, text or category, and "Any item" otherwise. The panel, history, tab title and new bookmarks now add the mods searched for, using the trade site's own stat texts, for example "+15 to Intelligence, Corrupted Blood cannot be inflicted on you +1 more" or "Cobalt Jewel: +20 to Intelligence". A few uniques that are searched for one variant show the item and that variant instead: The Light of Meaning gets "(Energy Shield)" and Bound By Destiny "(Crusader Intelligence)". Turn it off under Settings, Results.
+
+#### Game switch in the panel header
+
+The panel header has a PoE1 and PoE2 switch. It starts on the game of the page you are on and lists the other game's bookmarks, history and watchers when flipped. The game labels on every row are gone, and the sync dot with them: sync now says something only when it has stopped and needs you, with a button to its settings.
+
+The panel header has a settings button, so the settings page no longer needs the extension icon in the toolbar.
+
+#### Price line on bookmarks
+
+Each time you open a bookmarked search sorted by price, the cheapest listing is kept for that bookmark. The bookmark row shows a small line of the last 30 visits, the latest price and whether it went up or down, and hovering shows the low, the high and since when. Prices in other currencies are converted with the poe.ninja rates when equivalent prices are on; without them, only listings in chaos (PoE1) or exalted (PoE2) are kept. Each league and realm keeps its own line, and changing what a bookmark searches for starts a new one. Visits within 10 minutes count as one, and the history stays on this machine.
+
+The equivalent price now sits under the asking price instead of under the gold fee.
+
+#### Labels on the trade site's item buttons
+
+When you hover a result, the site's refresh, copy and filter icons become labelled buttons in one row with the item links, and you can reach them with the keyboard. Narrow windows and the two-column compact layout keep the site's own icons.
+
+#### Smaller site logo
+
+A new setting under Trade site shows the trade site's logo at about half size, so the search form starts higher on the page. It is off by default.
+
+Tab titles, history entries and suggested bookmark names no longer name a category whose filter group is switched off, since the site does not search on it.
+
+#### Trade tab no longer hangs over its title
+
+When another extension also kept the tab title to itself, both kept putting their own title back, and the trade tab froze until the browser killed it. Exile Ledger now steps aside after a few rounds and takes the title back once the other extension lets go of it or the search changes. A bookmark name with extra spaces could freeze the tab the same way; that is fixed too.
+
 ## 0.2.0 - 2026-11-28
 
 #### Watchers
