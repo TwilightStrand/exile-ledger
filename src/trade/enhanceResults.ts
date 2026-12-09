@@ -127,7 +127,11 @@ export function setPageTheme(doc: Document, id: ThemeId): void {
 	style.textContent = `:is(${MARKED}) { ${ACCENT}: ${THEMES[id].siteAccent}; }`;
 }
 
-/** Marks the mod lines each captured result matched; clears marks that no longer apply. */
+/**
+ * Marks the mod lines each captured result matched; clears marks that no
+ * longer apply. The current item card names each line's stat, which is
+ * matched as is; older cards only have the text to go on.
+ */
 export function highlightMods(
 	scope: RowScope,
 	capture: CaptureState,
@@ -143,7 +147,13 @@ export function highlightMods(
 		const matched =
 			item && wanted.size > 0 ? matchedMods(item, wanted) : new Set<string>();
 		for (const line of row.querySelectorAll<HTMLElement>(SELECTORS.modLine)) {
-			const hit = matched.has(normaliseModText(line.textContent ?? ""));
+			const field = line.querySelector<HTMLElement>(SELECTORS.modStat)?.dataset
+				.field;
+			const hit =
+				item !== undefined &&
+				(field
+					? wanted.has(field.replace(/^stat\./, ""))
+					: matched.has(normaliseModText(line.textContent ?? "")));
 			line.toggleAttribute(HIGHLIGHT_ATTR, hit);
 			if (hit) marked++;
 		}
