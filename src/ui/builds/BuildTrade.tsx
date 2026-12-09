@@ -99,7 +99,9 @@ function FilterRow({
 				onChange={(enabled) => onChange({ ...filter, enabled })}
 			/>
 			<div class="min-w-0 flex-1">
-				<div class={searchable ? "" : "text-ledger-muted"}>
+				<div
+					class={`whitespace-pre-line ${searchable ? "" : "text-ledger-muted"}`}
+				>
 					{filter.kind !== "explicit" && (
 						<span class="mr-1 text-[11px] text-ledger-muted uppercase">
 							{t.kinds[filter.kind]}
@@ -165,9 +167,7 @@ function Editor({
 					<ChevronLeft class="size-4" />
 				</button>
 				<div class="min-w-0">
-					<div
-						class={`truncate font-semibold ${RARITY_CLASS[item.rarity ?? "Normal"]}`}
-					>
+					<div class={`truncate font-semibold ${RARITY_CLASS[item.rarity]}`}>
 						{titleOf(item)}
 					</div>
 					{item.name && item.baseType && (
@@ -381,9 +381,7 @@ export function BuildTrade({
 												setDraft(draftFor(entry, index, prefs.buildMinPercent));
 											}}
 										>
-											<span
-												class={`truncate ${RARITY_CLASS[entry.rarity ?? "Normal"]}`}
-											>
+											<span class={`truncate ${RARITY_CLASS[entry.rarity]}`}>
 												{titleOf(entry)}
 											</span>
 											{entry.name && entry.baseType && (

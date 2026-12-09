@@ -5,14 +5,14 @@ export interface BuildMod {
 	text: string;
 }
 
-/** One equipped item from a build page, in the shape the trade search is built from. */
+/** One equipped item from a Path of Building build, in the shape the trade search is built from. */
 export interface BuildItem {
-	/** Where it sits, as the source names it ("Helmet", "Ring 2", "Flask 1", "Jewel"). */
+	/** Where it sits, as Path of Building names it ("Helmet", "Ring 2", "Flask 1", "Jewel"). */
 	slot: string;
-	rarity: Rarity | null;
+	rarity: Rarity;
 	/** Unique or rare name; empty for normal and magic items. */
 	name: string;
-	/** Null when the source does not say, as for magic items in Path of Building. */
+	/** Null for magic items, whose base Path of Building runs into their name. */
 	baseType: string | null;
 	mods: BuildMod[];
 	/** Size of the largest linked socket group; 0 without sockets. */
@@ -35,30 +35,6 @@ export interface LocalKinds {
 
 export const NO_LOCAL: LocalKinds = { weapon: false, armour: false };
 
-/**
- * The trade league for a character's league id. Solo self-found leagues
- * have no market, so their characters trade in the parent league, and the
- * game's short ids spell the trade site's names out: "HC SSF Covens" is
- * "Hardcore Covens", "SSF R Covens" is "Ruthless Covens", "HC SSF R Covens"
- * is "HC Ruthless Covens".
- */
-export function tradeLeagueOf(league: string): string {
-	const trimmed = league.trim();
-	if (trimmed === "Solo Self-Found") return "Standard";
-	const words = trimmed.split(/\s+/).filter((w) => w !== "SSF");
-	const hardcore = words[0] === "HC" || words[0] === "Hardcore";
-	const rest = hardcore ? words.slice(1) : words;
-	const ruthless = rest[0] === "R" || rest[0] === "Ruthless";
-	const name = (ruthless ? rest.slice(1) : rest).join(" ");
-	// Only challenge leagues use the short "HC Ruthless"; the permanent one
-	// is spelled out.
-	if (hardcore && ruthless)
-		return name ? `HC Ruthless ${name}` : "Hardcore Ruthless";
-	if (ruthless) return ["Ruthless", name].join(" ").trim();
-	if (hardcore) return ["Hardcore", name].join(" ").trim();
-	return name;
-}
-
 /** Largest linked group from the game's "R-G-B B" socket notation. */
 export function linksOf(sockets: string): number {
 	return Math.max(
@@ -77,8 +53,8 @@ const WEAPON_SLOT = /^(Weapon|Offhand)/i;
 const SHIELD_BASE = /\b(Shield|Buckler|Bundle)\b/i;
 
 /**
- * Which local mods an item rolls, for sources that do not list the item's
- * properties: by slot, with shields and quivers told apart from weapons by
+ * Which local mods an item rolls, since Path of Building does not list the
+ * item's properties: by slot, with shields and quivers told apart from weapons by
  * their base. Rings, amulets, belts and jewels roll none.
  */
 export function localKindsOf(

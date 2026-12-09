@@ -113,8 +113,14 @@ function templateOf(line: string): Template {
 function variantsOf({ text, value }: Template): Template[] {
 	const negated = value === null ? null : -value;
 	const out: Template[] = [{ text, value }];
-	if (text.startsWith("-#"))
-		out.push({ text: `+${text.slice(1)}`, value: negated });
+	// "-#" may open the line or follow a subject, as in "Non-Channelling
+	// Skills have -# to Total Mana Cost".
+	const minus = /(^| )-#/.exec(text);
+	if (minus)
+		out.push({
+			text: `${text.slice(0, minus.index)}${minus[1]}+#${text.slice(minus.index + minus[0].length)}`,
+			value: negated,
+		});
 	if (text.includes(" reduced "))
 		out.push({
 			text: text.replace(" reduced ", " increased "),
@@ -178,4 +184,40 @@ export function matchMod(
 		}
 	}
 	return null;
+}
+
+export interface MatchedMod {
+	mod: BuildMod;
+	match: StatMatch | null;
+}
+
+/**
+ * Matches an item's mod lines, joining two lines of the same kind where the
+ * trade site has them as one stat: Path of Building writes each line of a
+ * stat such as a flask's bleeding and corrupted blood immunity on its own,
+ * while the trade site keeps the two together. The joined stat is tried
+ * first, as its first line alone may also be a stat of its own.
+ */
+export function matchMods(
+	index: StatIndex,
+	mods: readonly BuildMod[],
+	local: LocalKinds,
+): MatchedMod[] {
+	const out: MatchedMod[] = [];
+	for (let i = 0; i < mods.length; i++) {
+		const mod = mods[i];
+		if (!mod) continue;
+		const next = mods[i + 1];
+		if (next && next.kind === mod.kind) {
+			const joined = { kind: mod.kind, text: `${mod.text}\n${next.text}` };
+			const match = matchMod(index, joined, local);
+			if (match) {
+				out.push({ mod: joined, match });
+				i++;
+				continue;
+			}
+		}
+		out.push({ mod, match: matchMod(index, mod, local) });
+	}
+	return out;
 }

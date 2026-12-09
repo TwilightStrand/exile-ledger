@@ -573,8 +573,6 @@ export const fr: Messages = {
 		open: "Échanger les objets",
 		title: "Échanger les objets de ce build",
 		close: "Fermer",
-		empty:
-			"Pas encore d'objets. Ils apparaissent une fois le build chargé par la page.",
 		loading: "Chargement de la liste des statistiques du site d'échange…",
 		noAccess:
 			"La recherche a besoin d'accéder à pathofexile.com. Activez les boutons d'échange dans les réglages d'Exile Ledger pour l'autoriser.",

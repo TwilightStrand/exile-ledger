@@ -567,7 +567,6 @@ export const en = {
 		open: "Trade items",
 		title: "Trade this build's items",
 		close: "Close",
-		empty: "No items yet. They appear once the page has loaded the build.",
 		loading: "Loading the trade site's stat list…",
 		noAccess:
 			"Searching needs access to pathofexile.com. Turn on trade buttons on Exile Ledger's settings page to allow it.",

@@ -588,7 +588,6 @@ export const pl: Messages = {
 		open: "Handluj przedmiotami",
 		title: "Handluj przedmiotami tego buildu",
 		close: "Zamknij",
-		empty: "Nie ma jeszcze przedmiotów. Pojawią się, gdy strona wczyta build.",
 		loading: "Wczytywanie listy statystyk strony handlu…",
 		noAccess:
 			"Wyszukiwanie wymaga dostępu do pathofexile.com. Włącz przyciski handlu w ustawieniach Exile Ledger, aby na to zezwolić.",

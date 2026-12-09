@@ -7,7 +7,6 @@ import {
 	linksOf,
 	localKindsOf,
 	NO_LOCAL,
-	tradeLeagueOf,
 } from "../../../src/core/builds/buildItem";
 import { draftFor, minFor, queryFor } from "../../../src/core/builds/draft";
 import {
@@ -20,6 +19,7 @@ import {
 	buildStatIndex,
 	compactStats,
 	matchMod,
+	matchMods,
 	type StatEntry,
 } from "../../../src/core/builds/stats";
 
@@ -44,26 +44,6 @@ const item = (patch: Partial<BuildItem>): BuildItem => ({
 });
 
 describe("build item helpers", () => {
-	it.each([
-		["Covens", "Covens"],
-		["SSF Covens", "Covens"],
-		["HC Covens", "Hardcore Covens"],
-		["HC SSF Covens", "Hardcore Covens"],
-		["R Covens", "Ruthless Covens"],
-		["SSF R Covens", "Ruthless Covens"],
-		["HC SSF R Covens", "HC Ruthless Covens"],
-		["Hardcore Covens", "Hardcore Covens"],
-		["Standard", "Standard"],
-		["Solo Self-Found", "Standard"],
-		["Hardcore SSF", "Hardcore"],
-		["Ruthless", "Ruthless"],
-		["SSF Ruthless", "Ruthless"],
-		["Hardcore Ruthless", "Hardcore Ruthless"],
-		["Hardcore SSF Ruthless", "Hardcore Ruthless"],
-	])("trades %s in %s", (league, expected) => {
-		expect(tradeLeagueOf(league)).toBe(expected);
-	});
-
 	it.each([
 		["R-G-B-B-B-B", 6],
 		["R-G B-B", 2],
@@ -221,6 +201,48 @@ describe("Path of Building builds", () => {
 		expect(parsed?.baseType).toBeNull();
 	});
 
+	it("keeps the lines of every selected alt variant", () => {
+		const parsed = parsePobItem(
+			[
+				"Rarity: UNIQUE",
+				"Watcher's Eye",
+				"Prismatic Jewel",
+				"Variant: Grace: Evasion",
+				"Variant: Grace: Blind",
+				"Variant: Hatred: Cold",
+				"Selected Variant: 1",
+				"Has Alt Variant: true",
+				"Selected Alt Variant: 3",
+				"Implicits: 0",
+				"5% increased maximum Life",
+				"{variant:1}+500 to Evasion Rating while affected by Grace",
+				"{variant:2}10% chance to Blind Enemies which Hit you while affected by Grace",
+				"{variant:3}+20% to Critical Strike Multiplier while affected by Hatred",
+			].join("\n"),
+			"Jewel",
+		);
+		expect(parsed?.mods.map((m) => m.text)).toEqual([
+			"5% increased maximum Life",
+			"+500 to Evasion Rating while affected by Grace",
+			"+20% to Critical Strike Multiplier while affected by Hatred",
+		]);
+	});
+
+	it("reads a foil unique as a unique", () => {
+		const parsed = parsePobItem(
+			"Rarity: RELIC\nMageblood\nHeavy Belt\nImplicits: 0",
+			"Belt",
+		);
+		expect(parsed?.rarity).toBe("Unique");
+		expect(parsed?.name).toBe("Mageblood");
+	});
+
+	it("gives up on a code that inflates past the cap", async () => {
+		expect(
+			await decodePobCode(fixture("pobb-uAAxQhuzsKah.txt"), 1024),
+		).toBeNull();
+	});
+
 	it("refuses text without a rarity", () => {
 		expect(parsePobItem("Coral Ring", "Ring 1")).toBeNull();
 	});
@@ -230,6 +252,7 @@ describe("Path of Building builds", () => {
 		["/uAAxQhuzsKah/", "uAAxQhuzsKah"],
 		["/", null],
 		["/about/team", null],
+		["/privacy", null],
 	])("reads the build id from %s", (path, id) => {
 		expect(pobbBuildId(path)).toBe(id);
 	});
@@ -501,5 +524,76 @@ describe("drafts and queries", () => {
 	it("leaves the base out when unticked", () => {
 		const draft = { ...draftFor(item({}), index), useBase: false };
 		expect(queryFor(item({}), draft).query.type).toBeUndefined();
+	});
+});
+
+describe("stats over two lines", () => {
+	const index = buildStatIndex([
+		[
+			"explicit",
+			"explicit.immunity",
+			"Grants Immunity to Bleeding for # seconds if used while Bleeding\nGrants Immunity to Corrupted Blood for # seconds if used while affected by Corrupted Blood",
+		],
+		["explicit", "explicit.speed", "#% increased Movement Speed during Effect"],
+		[
+			"explicit",
+			"explicit.mana_cost",
+			"Non-Channelling Skills have +# to Total Mana Cost",
+		],
+	]);
+	const flask: BuildItem = item({
+		slot: "Flask 1",
+		rarity: "Magic",
+		name: "",
+		baseType: null,
+		local: { weapon: true, armour: true },
+		mods: [
+			{
+				kind: "explicit",
+				text: "Grants Immunity to Bleeding for 12 seconds if used while Bleeding",
+			},
+			{
+				kind: "explicit",
+				text: "Grants Immunity to Corrupted Blood for 12 seconds if used while affected by Corrupted Blood",
+			},
+			{ kind: "explicit", text: "11% increased Movement Speed during Effect" },
+		],
+	});
+
+	it("joins two lines the trade site has as one stat", () => {
+		expect(
+			matchMods(index, flask.mods, flask.local).map(({ mod, match }) => [
+				mod.text.split("\n").length,
+				match?.id,
+				match?.value,
+			]),
+		).toEqual([
+			[2, "explicit.immunity", 12],
+			[1, "explicit.speed", 11],
+		]);
+	});
+
+	it("searches a magic flask in the flask category", () => {
+		const query = queryFor(flask, draftFor(flask, index));
+		expect(query.query.filters).toEqual({
+			type_filters: { filters: { category: { option: "flask" } } },
+		});
+		expect(query.query.stats?.[0]?.filters.map((f) => f.id)).toEqual([
+			"explicit.immunity",
+			"explicit.speed",
+		]);
+	});
+
+	it("matches a minus in the middle of a line to the trade site's plus", () => {
+		expect(
+			matchMod(
+				index,
+				{
+					kind: "crafted",
+					text: "Non-Channelling Skills have -8 to Total Mana Cost",
+				},
+				NO_LOCAL,
+			),
+		).toEqual({ id: "explicit.mana_cost", value: -8 });
 	});
 });

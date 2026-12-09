@@ -569,8 +569,6 @@ export const de: Messages = {
 		open: "Items handeln",
 		title: "Items dieses Builds handeln",
 		close: "Schließen",
-		empty:
-			"Noch keine Items. Sie erscheinen, sobald die Seite den Build geladen hat.",
 		loading: "Lade die Werteliste der Handelsseite…",
 		noAccess:
 			"Die Suche braucht Zugriff auf pathofexile.com. Schalte die Handelsknöpfe in den Einstellungen von Exile Ledger ein, um ihn zu erlauben.",

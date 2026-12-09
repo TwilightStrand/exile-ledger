@@ -583,7 +583,6 @@ export const pt: Messages = {
 		open: "Negociar itens",
 		title: "Negociar os itens desta build",
 		close: "Fechar",
-		empty: "Ainda não há itens. Eles aparecem quando a página carrega a build.",
 		loading: "Carregando a lista de atributos do site de trocas…",
 		noAccess:
 			"A busca precisa de acesso a pathofexile.com. Ative os botões de troca na página de configurações do Exile Ledger para permitir.",

@@ -80,7 +80,7 @@ export default defineContentScript({
 				return;
 			}
 			try {
-				const response = await fetch(`/${id}/raw`);
+				const response = await fetch(new URL(`/${id}/raw`, location.origin));
 				const xml = response.ok
 					? await decodePobCode(await response.text())
 					: null;

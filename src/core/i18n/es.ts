@@ -587,7 +587,6 @@ export const es: Messages = {
 		open: "Comerciar objetos",
 		title: "Comerciar los objetos de esta build",
 		close: "Cerrar",
-		empty: "Aún no hay objetos. Aparecen cuando la página ha cargado la build.",
 		loading: "Cargando la lista de estadísticas del sitio de comercio…",
 		noAccess:
 			"La búsqueda necesita acceso a pathofexile.com. Activa los botones de comercio en la página de ajustes de Exile Ledger para permitirlo.",

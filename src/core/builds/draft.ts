@@ -1,7 +1,7 @@
 import type { TradeQuery } from "../query";
 import type { ModKind } from "../tradeApi";
 import type { BuildItem } from "./buildItem";
-import { matchMod, type StatIndex } from "./stats";
+import { matchMods, type StatIndex } from "./stats";
 
 export const MIN_PERCENT = { min: 0, max: 100, default: 80 } as const;
 
@@ -58,8 +58,7 @@ export function draftFor(
 		useName: unique && item.name !== "",
 		useBase: item.baseType !== null,
 		useLinks: item.links >= 5,
-		filters: item.mods.map((mod) => {
-			const match = matchMod(index, mod, item.local);
+		filters: matchMods(index, item.mods, item.local).map(({ mod, match }) => {
 			return {
 				kind: mod.kind,
 				text: mod.text,
@@ -80,6 +79,19 @@ export function draftFor(
 }
 
 /**
+ * The trade category for an item searched without a base: Path of Building
+ * runs a magic item's base into its name, and a search by stats alone would
+ * also find other kinds of item with the same stat.
+ */
+function categoryOf(item: BuildItem): string | null {
+	if (item.baseType !== null) return null;
+	if (/Abyssal Socket/i.test(item.slot)) return "jewel.abyss";
+	if (/^Flask/i.test(item.slot)) return "flask";
+	if (/^Jewel/i.test(item.slot)) return "jewel";
+	return null;
+}
+
+/**
  * The trade query for a draft. Unticked stats go in disabled, so they show
  * on the trade site ready to tick instead of having to be found again.
  */
@@ -96,10 +108,13 @@ export function queryFor(item: BuildItem, draft: Draft): TradeQuery {
 				],
 	);
 	const queryFilters: Record<string, unknown> = {};
-	if (item.rarity === "Unique")
-		queryFilters.type_filters = {
-			filters: { rarity: { option: "unique" } },
-		};
+	const category = categoryOf(item);
+	const typeFilters = {
+		...(item.rarity === "Unique" ? { rarity: { option: "unique" } } : {}),
+		...(category ? { category: { option: category } } : {}),
+	};
+	if (Object.keys(typeFilters).length > 0)
+		queryFilters.type_filters = { filters: typeFilters };
 	if (draft.useLinks && item.links > 0)
 		queryFilters.socket_filters = {
 			filters: { links: { min: item.links } },

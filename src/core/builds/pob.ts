@@ -7,19 +7,41 @@ import {
 } from "./buildItem";
 
 /**
+ * Far above any real build (large ones decode to about 1 MB), and low enough
+ * that a code crafted to inflate without end cannot hang the tab.
+ */
+const MAX_DECODED_BYTES = 16 * 1024 * 1024;
+
+/**
  * Path of Building codes are zlib-compressed XML in URL-safe base64. Returns
  * null for anything that does not decode, so a damaged code shows a message
  * instead of throwing.
  */
-export async function decodePobCode(code: string): Promise<string | null> {
+export async function decodePobCode(
+	code: string,
+	maxBytes: number = MAX_DECODED_BYTES,
+): Promise<string | null> {
 	try {
 		const base64 = code.trim().replace(/-/g, "+").replace(/_/g, "/");
 		const binary = atob(base64 + "=".repeat((4 - (base64.length % 4)) % 4));
 		const bytes = Uint8Array.from(binary, (c) => c.charCodeAt(0));
-		const stream = new Blob([bytes])
+		const reader = new Blob([bytes])
 			.stream()
-			.pipeThrough(new DecompressionStream("deflate"));
-		return await new Response(stream).text();
+			.pipeThrough(new DecompressionStream("deflate"))
+			.getReader();
+		const decoder = new TextDecoder();
+		let text = "";
+		let size = 0;
+		for (;;) {
+			const { done, value } = await reader.read();
+			if (done) return text + decoder.decode();
+			size += value.byteLength;
+			if (size > maxBytes) {
+				await reader.cancel();
+				return null;
+			}
+			text += decoder.decode(value, { stream: true });
+		}
 	} catch {
 		return null;
 	}
@@ -53,6 +75,8 @@ const RARITIES: Record<string, Rarity> = {
 	MAGIC: "Magic",
 	RARE: "Rare",
 	UNIQUE: "Unique",
+	// Foil uniques; the trade site files them under unique rarity.
+	RELIC: "Unique",
 };
 
 /** Kind tokens Path of Building puts in front of a mod line. */
@@ -145,6 +169,9 @@ export function parsePobItem(raw: string, slot: string): BuildItem | null {
 		rarity === "Magic" ? null : ((named ? lines[2] : lines[1]) ?? null);
 
 	let selected: number | null = null;
+	// Watcher's Eye, Megalomaniac and the like show one line per selected
+	// alt variant as well as the main one.
+	const alts = new Set<number>();
 	let variantCount = 0;
 	let links = 0;
 	let corrupted = false;
@@ -154,6 +181,8 @@ export function parsePobItem(raw: string, slot: string): BuildItem | null {
 		if (implicitsLeft === null) {
 			const variant = /^Selected Variant: (\d+)/.exec(line);
 			if (variant?.[1]) selected = Number.parseInt(variant[1], 10);
+			const alt = /^Selected Alt Variant(?: \w+)?: (\d+)/.exec(line);
+			if (alt?.[1]) alts.add(Number.parseInt(alt[1], 10));
 			if (/^Variant: /.test(line)) variantCount++;
 			const sockets = /^Sockets: (.+)/.exec(line);
 			if (sockets?.[1]) links = linksOf(sockets[1]);
@@ -170,7 +199,11 @@ export function parsePobItem(raw: string, slot: string): BuildItem | null {
 		if (implicit) implicitsLeft--;
 		// Path of Building shows the newest variant when none is selected.
 		const shown = selected ?? (variantCount > 0 ? variantCount : null);
-		if (mod.variants && shown !== null && !mod.variants.includes(shown))
+		if (
+			mod.variants &&
+			shown !== null &&
+			!mod.variants.some((v) => v === shown || alts.has(v))
+		)
 			continue;
 		if (!mod.text) continue;
 		mods.push({ kind: kindOf(mod.kind, implicit), text: mod.text });
@@ -242,8 +275,12 @@ export function parsePobBuild(xml: string): BuildItem[] {
 	);
 }
 
-/** The build id from a pobb.in page path, such as "uAAxQhuzsKah" in "/uAAxQhuzsKah". */
+/**
+ * The build id from a pobb.in page path, such as "uAAxQhuzsKah" in
+ * "/uAAxQhuzsKah". Ids are 12 characters; asking for at least 10 keeps the
+ * site's own pages, such as "/privacy", from fetching a build that is not there.
+ */
 export function pobbBuildId(pathname: string): string | null {
-	const match = /^\/([A-Za-z0-9_-]{6,})\/?$/.exec(pathname);
+	const match = /^\/([A-Za-z0-9_-]{10,})\/?$/.exec(pathname);
 	return match?.[1] ?? null;
 }

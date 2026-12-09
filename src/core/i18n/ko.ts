@@ -549,7 +549,6 @@ export const ko: Messages = {
 		open: "아이템 거래",
 		title: "이 빌드의 아이템 거래",
 		close: "닫기",
-		empty: "아직 아이템이 없습니다. 페이지가 빌드를 불러오면 표시됩니다.",
 		loading: "거래소 속성 목록을 불러오는 중…",
 		noAccess:
 			"검색하려면 pathofexile.com 접근 권한이 필요합니다. Exile Ledger 설정 페이지에서 거래 버튼을 켜서 허용하세요.",

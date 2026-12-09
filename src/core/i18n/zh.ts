@@ -525,7 +525,6 @@ export const zh: Messages = {
 		open: "交易物品",
 		title: "交易此流派的物品",
 		close: "关闭",
-		empty: "还没有物品。页面加载流派后会显示。",
 		loading: "正在加载交易网站的属性列表…",
 		noAccess:
 			"搜索需要访问 pathofexile.com。请在 Exile Ledger 设置页面开启交易按钮以允许访问。",
