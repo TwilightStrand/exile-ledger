@@ -14,8 +14,8 @@ const MAX_DECODED_BYTES = 16 * 1024 * 1024;
 
 /**
  * Path of Building codes are zlib-compressed XML in URL-safe base64. Returns
- * null for anything that does not decode, so a damaged code shows a message
- * instead of throwing.
+ * null for anything that does not decode, so a damaged code leaves the panel
+ * empty instead of throwing.
  */
 export async function decodePobCode(
 	code: string,
@@ -100,6 +100,8 @@ const STATE_LINES = new Set([
 	"Synthesised Item",
 ]);
 
+const BODY_PART_SLOT = /^(Head|Body|Arm|Leg)$/;
+
 /** Path of Building's default roll when a line has a range but no {range:} token. */
 const DEFAULT_RANGE = 0.5;
 
@@ -165,8 +167,14 @@ export function parsePobItem(raw: string, slot: string): BuildItem | null {
 	if (!rarity) return null;
 	const named = rarity === "Rare" || rarity === "Unique";
 	const name = named ? (lines[1] ?? "") : "";
-	const baseType =
+	const written =
 		rarity === "Magic" ? null : ((named ? lines[2] : lines[1]) ?? null);
+	// Covens body parts carry their tier in front of the base ("Greater
+	// Charred Leg"); the trade site knows only the base.
+	const baseType =
+		written && BODY_PART_SLOT.test(slot)
+			? written.replace(/^(Greater|Lesser) /, "")
+			: written;
 
 	let selected: number | null = null;
 	// Watcher's Eye, Megalomaniac and the like show one line per selected

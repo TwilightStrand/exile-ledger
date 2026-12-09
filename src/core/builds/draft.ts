@@ -92,8 +92,19 @@ function categoryOf(item: BuildItem): string | null {
 }
 
 /**
+ * Ticked stats a rare may miss and still be listed: requiring every mod of
+ * a crafted rare finds almost nothing on the live trade site, and two
+ * missing out of six or more still leaves close matches.
+ */
+const COUNT_SLACK = 2;
+/** Below five every ticked stat is required: two of four would match too loosely. */
+const COUNT_FROM = 5;
+
+/**
  * The trade query for a draft. Unticked stats go in disabled, so they show
  * on the trade site ready to tick instead of having to be found again.
+ * Ticked stats go in a count group requiring all but a couple of them, which
+ * the user can tighten on the trade site.
  */
 export function queryFor(item: BuildItem, draft: Draft): TradeQuery {
 	const filters = draft.filters.flatMap((f) =>
@@ -107,6 +118,7 @@ export function queryFor(item: BuildItem, draft: Draft): TradeQuery {
 					},
 				],
 	);
+	const ticked = filters.filter((f) => !f.disabled).length;
 	const queryFilters: Record<string, unknown> = {};
 	const category = categoryOf(item);
 	const typeFilters = {
@@ -124,7 +136,15 @@ export function queryFor(item: BuildItem, draft: Draft): TradeQuery {
 			status: { option: "online" },
 			...(draft.useName && item.name ? { name: item.name } : {}),
 			...(draft.useBase && item.baseType ? { type: item.baseType } : {}),
-			stats: [{ type: "and", filters }],
+			stats: [
+				ticked >= COUNT_FROM
+					? {
+							type: "count",
+							value: { min: ticked - COUNT_SLACK },
+							filters,
+						}
+					: { type: "and", filters },
+			],
 			...(Object.keys(queryFilters).length > 0
 				? { filters: queryFilters }
 				: {}),

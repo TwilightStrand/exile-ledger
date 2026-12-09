@@ -228,6 +228,19 @@ describe("Path of Building builds", () => {
 		]);
 	});
 
+	it("drops the tier from a Covens body part's base", () => {
+		const leg = parsePobItem(
+			"Rarity: NORMAL\nGreater Charred Leg\nImplicits: 0",
+			"Leg",
+		);
+		expect(leg?.baseType).toBe("Charred Leg");
+		const core = parsePobItem(
+			"Rarity: NORMAL\nNightmarish Core of the Unbreakable\nImplicits: 0",
+			"Body",
+		);
+		expect(core?.baseType).toBe("Nightmarish Core of the Unbreakable");
+	});
+
 	it("reads a foil unique as a unique", () => {
 		const parsed = parsePobItem(
 			"Rarity: RELIC\nMageblood\nHeavy Belt\nImplicits: 0",
@@ -507,6 +520,40 @@ describe("drafts and queries", () => {
 		});
 	});
 
+	it("lets a rare with five or more ticked stats miss two of them", () => {
+		const rare = item({
+			mods: [
+				{ kind: "explicit", text: "+100 to maximum Life" },
+				{ kind: "explicit", text: "+40% to Fire Resistance" },
+				{ kind: "explicit", text: "+40% to Cold Resistance" },
+				{ kind: "explicit", text: "+40% to Lightning Resistance" },
+				{ kind: "explicit", text: "+30% to Chaos Resistance" },
+				{ kind: "explicit", text: "+50 to Strength" },
+			],
+		});
+		const group = queryFor(rare, draftFor(rare, index)).query.stats?.[0];
+		expect(group?.filters.filter((f) => !f.disabled)).toHaveLength(6);
+		expect(group).toMatchObject({ type: "count", value: { min: 4 } });
+		const four = item({ mods: rare.mods.slice(0, 4) });
+		expect(queryFor(four, draftFor(four, index)).query.stats?.[0]?.type).toBe(
+			"and",
+		);
+	});
+
+	it.each([
+		["Jewel", "jewel"],
+		["Belt Abyssal Socket 1", "jewel.abyss"],
+		["Flask 2", "flask"],
+		["Ring 1", undefined],
+	])("searches a magic item in %s by its category", (slot, category) => {
+		const magic = item({ slot, rarity: "Magic", baseType: null });
+		expect(queryFor(magic, draftFor(magic, index)).query.filters).toEqual(
+			category
+				? { type_filters: { filters: { category: { option: category } } } }
+				: undefined,
+		);
+	});
+
 	it("filters a unique by name and rarity", () => {
 		const unique = item({
 			rarity: "Unique",
@@ -582,6 +629,19 @@ describe("stats over two lines", () => {
 			"explicit.immunity",
 			"explicit.speed",
 		]);
+	});
+
+	it("matches one abyssal socket to the trade site's plural", () => {
+		const sockets = buildStatIndex([
+			["implicit", "implicit.abyss", "Has # Abyssal Sockets"],
+		]);
+		expect(
+			matchMod(
+				sockets,
+				{ kind: "implicit", text: "Has 1 Abyssal Socket" },
+				NO_LOCAL,
+			),
+		).toEqual({ id: "implicit.abyss", value: 1 });
 	});
 
 	it("matches a minus in the middle of a line to the trade site's plus", () => {

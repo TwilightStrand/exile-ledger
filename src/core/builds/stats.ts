@@ -113,9 +113,9 @@ function templateOf(line: string): Template {
 function variantsOf({ text, value }: Template): Template[] {
 	const negated = value === null ? null : -value;
 	const out: Template[] = [{ text, value }];
-	// "-#" may open the line or follow a subject, as in "Non-Channelling
+	// "-#" may open a line or follow a subject, as in "Non-Channelling
 	// Skills have -# to Total Mana Cost".
-	const minus = /(^| )-#/.exec(text);
+	const minus = /(^|[ \n])-#/.exec(text);
 	if (minus)
 		out.push({
 			text: `${text.slice(0, minus.index)}${minus[1]}+#${text.slice(minus.index + minus[0].length)}`,
@@ -135,6 +135,8 @@ function variantsOf({ text, value }: Template): Template[] {
 		out.push({ text: text.replace(" less ", " more "), value: negated });
 	if (text.includes(" more "))
 		out.push({ text: text.replace(" more ", " less "), value: negated });
+	// The trade site lists abyssal sockets in the plural only.
+	if (text.endsWith(" Abyssal Socket")) out.push({ text: `${text}s`, value });
 	// Path of Building ends granted skills with "Skill"; the trade site does not.
 	if (text.endsWith(" Skill")) out.push({ text: text.slice(0, -6), value });
 	return out;
