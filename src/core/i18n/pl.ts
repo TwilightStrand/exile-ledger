@@ -190,6 +190,16 @@ export const pl: Messages = {
 			`Najtaniej ${latest}${previous ? `, wcześniej ${previous}` : ""}; minimum ${low}, maksimum ${high} od ${since}`,
 	},
 	rowDetails: {
+		filters: "Filtry wyszukiwania",
+		off: "wył.",
+		statGroups: {
+			and: "Wszystkie",
+			not: "Żaden",
+			if: "Jeśli jest",
+			count: (range: string | null) => `Liczba${range ? ` ${range}` : ""}`,
+			weight: (range: string | null) =>
+				`Suma ważona${range ? ` ${range}` : ""}`,
+		},
 		cheapest: "Najtańsza oferta",
 		low: "Minimum",
 		high: "Maksimum",

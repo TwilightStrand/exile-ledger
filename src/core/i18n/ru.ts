@@ -189,6 +189,16 @@ export const ru: Messages = {
 			`Дешевле всего ${latest}${previous ? `, было ${previous}` : ""}; минимум ${low}, максимум ${high} с ${since}`,
 	},
 	rowDetails: {
+		filters: "Фильтры поиска",
+		off: "выкл.",
+		statGroups: {
+			and: "Все",
+			not: "Ни одного",
+			if: "Если есть",
+			count: (range: string | null) => `Количество${range ? ` ${range}` : ""}`,
+			weight: (range: string | null) =>
+				`Взвешенная сумма${range ? ` ${range}` : ""}`,
+		},
 		cheapest: "Самое дешёвое предложение",
 		low: "Минимум",
 		high: "Максимум",

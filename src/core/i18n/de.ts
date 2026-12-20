@@ -178,6 +178,16 @@ export const de: Messages = {
 			`Günstigstes Angebot ${latest}${previous ? `, vorher ${previous}` : ""}; Tief ${low}, Hoch ${high} seit ${since}`,
 	},
 	rowDetails: {
+		filters: "Suchfilter",
+		off: "aus",
+		statGroups: {
+			and: "Alle",
+			not: "Keiner",
+			if: "Falls vorhanden",
+			count: (range: string | null) => `Anzahl${range ? ` ${range}` : ""}`,
+			weight: (range: string | null) =>
+				`Gewichtete Summe${range ? ` ${range}` : ""}`,
+		},
 		cheapest: "Günstigstes Angebot",
 		low: "Tief",
 		high: "Hoch",

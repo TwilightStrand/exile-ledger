@@ -1,6 +1,10 @@
 import { render } from "preact";
 import { act } from "preact/test-utils";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+	type FilterLabelsByGame,
+	parseFilterLabels,
+} from "../../src/core/filterLabels";
 import type { HistoryEntry } from "../../src/core/history";
 import { en } from "../../src/core/i18n";
 import {
@@ -31,6 +35,7 @@ import type {
 } from "../../src/core/watchers";
 import { createCaptureFeed } from "../../src/trade/captureFeed";
 import { Panel, type PanelProps, type Reserve } from "../../src/ui/Panel";
+import poe2Filters from "../fixtures/trade/poe2-filters.json";
 import searchRequest from "../fixtures/trade/poe2-search-request.json";
 import searchResponse from "../fixtures/trade/poe2-search-response.json";
 
@@ -1938,6 +1943,55 @@ describe("Panel bookmark details", () => {
 		expect(
 			root.querySelector("[role=tooltip] [data-testid=no-price]")?.textContent,
 		).toContain("Open this bookmark sorted by price");
+	});
+
+	it("asks for the site's lists and lists the bookmark's filters in its words", async () => {
+		const { library } = saveSearch(
+			emptyLibrary(),
+			{
+				game: "poe2",
+				league: "Standard",
+				name: "Ruby Ring: +120 to maximum Life",
+				query: {
+					query: {
+						type: "Ruby Ring",
+						stats: [
+							{
+								type: "and",
+								filters: [
+									{ id: "explicit.stat_3299347043", value: { min: 120 } },
+								],
+							},
+						],
+						filters: {
+							misc_filters: { filters: { corrupted: { option: "false" } } },
+						},
+					},
+				},
+				searchId: "ring",
+				live: false,
+			},
+			{ now: 1, newId: () => `bf${++n}` },
+		);
+		const loadLabels = vi.fn();
+		const filterLabels = parseFilterLabels(poe2Filters);
+		const root = await mount({
+			library: createMemoryLibrary(library),
+			loadLabels,
+			statLabels: createMemorySource<StatLabelsByGame>({
+				poe2: new Map([["explicit.stat_3299347043", "+# to maximum Life"]]),
+			}),
+			filterLabels: createMemorySource<FilterLabelsByGame>(
+				filterLabels ? { poe2: filterLabels } : {},
+			),
+		});
+		vi.useFakeTimers();
+		await hover(rowOf(root));
+		expect(loadLabels).toHaveBeenCalledWith("poe2", true);
+		const section = root.querySelector("[data-testid=search-filters]");
+		expect(section?.textContent).toContain("All of");
+		expect(section?.textContent).toContain("+# to maximum Life≥ 120");
+		expect(section?.textContent).toContain("MiscellaneousCorruptedNo");
 	});
 
 	it("closes on Escape", async () => {

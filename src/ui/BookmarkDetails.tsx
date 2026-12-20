@@ -1,5 +1,11 @@
+import { useEffect } from "preact/hooks";
+import type { Messages } from "../core/i18n/en";
 import { formatPrice, type PricePoint } from "../core/priceHistory";
+import type { TradeQuery } from "../core/query";
+import { type SummaryGroup, summarizeQuery } from "../core/searchSummary";
+import type { Game } from "../core/tradeUrl";
 import { useMessages } from "./i18n";
+import { useSiteLabels } from "./labels";
 import { Sparkline } from "./PriceTrend";
 import { Chip, Eyebrow } from "./parts";
 import type { BookmarkView } from "./viewModels";
@@ -73,6 +79,93 @@ function PriceSection({ bookmark }: { bookmark: BookmarkView }) {
 	);
 }
 
+function groupTitle(group: SummaryGroup, t: Messages): string | null {
+	if (group.kind === "filters") return group.title;
+	const titles = t.rowDetails.statGroups;
+	switch (group.type) {
+		case "and":
+			return titles.and;
+		case "not":
+			return titles.not;
+		case "if":
+			return titles.if;
+		case "count":
+			return titles.count(group.range);
+		case "weight":
+		case "weight2":
+			return titles.weight(group.range);
+		default:
+			return group.type;
+	}
+}
+
+function hasStats(query: TradeQuery): boolean {
+	return (query.query.stats ?? []).some((group) => group.filters.length > 0);
+}
+
+export function FilterSection({
+	query,
+	game,
+}: {
+	query: TradeQuery;
+	game: Game;
+}) {
+	const t = useMessages();
+	const site = useSiteLabels();
+	const { load } = site;
+	useEffect(() => {
+		load(game, hasStats(query));
+	}, [load, game, query]);
+	const groups = summarizeQuery(
+		query,
+		site.stats[game] ?? null,
+		site.filters[game] ?? null,
+	);
+	if (groups.length === 0) return null;
+	return (
+		<section
+			class="mt-3 border-t border-ledger-border pt-2.5"
+			data-testid="search-filters"
+		>
+			<Eyebrow>{t.rowDetails.filters}</Eyebrow>
+			{groups.map((group, i) => (
+				<div
+					key={i}
+					class={`mt-1.5 ${group.off ? "line-through decoration-ledger-muted" : ""}`}
+				>
+					<p class="text-[11px] text-ledger-muted">
+						{groupTitle(group, t)}
+						{group.off && ` (${t.rowDetails.off})`}
+					</p>
+					<ul class="m-0 list-none p-0">
+						{group.lines.map((line, j) => (
+							<li
+								key={j}
+								class={`flex items-baseline justify-between gap-3 ${line.off ? "text-ledger-muted line-through" : ""}`}
+							>
+								<span class="min-w-0 [overflow-wrap:anywhere]">
+									{line.label}
+									{line.kind && (
+										<span class="text-ledger-muted">
+											{" "}
+											· {t.builds.kinds[line.kind]}
+										</span>
+									)}
+								</span>
+								{line.value && (
+									<span class="shrink-0 tabular-nums text-ledger-muted">
+										{line.value}
+									</span>
+								)}
+							</li>
+						))}
+					</ul>
+				</div>
+			))}
+		</section>
+	);
+}
+
 /** What a bookmark row's popover shows: the whole name, where it searches, and its price line. */
 export function BookmarkDetails({
 	bookmark,
@@ -95,6 +188,9 @@ export function BookmarkDetails({
 				<Eyebrow>{t.rowDetails.cheapest}</Eyebrow>
 				<PriceSection bookmark={bookmark} />
 			</section>
+			{bookmark.query && (
+				<FilterSection query={bookmark.query} game={bookmark.game} />
+			)}
 		</>
 	);
 }

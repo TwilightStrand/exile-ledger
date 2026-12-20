@@ -8,6 +8,7 @@ import {
 } from "preact/hooks";
 import { titleOfParts, titleOfQuery } from "../core/describe";
 import { encodeShare } from "../core/exchange";
+import type { FilterLabelsByGame } from "../core/filterLabels";
 import { fractureToggles } from "../core/fractured";
 import { clearHistory, type HistoryEntry } from "../core/history";
 import type { Messages } from "../core/i18n/en";
@@ -68,6 +69,7 @@ import { CurrentSearch, type FractureLink } from "./CurrentSearch";
 import { type HistoryActions, HistoryList } from "./HistoryList";
 import { useMessages } from "./i18n";
 import { ChevronLeft, ChevronRight, Gear, Mark } from "./icons";
+import { type SiteLabels, SiteLabelsContext } from "./labels";
 import { archivedView, historyView, libraryView } from "./libraryView";
 import { PinnedList } from "./PinnedList";
 import { GameSwitch } from "./parts";
@@ -372,6 +374,8 @@ const SIDE_CLASSES = {
 const PANEL_SHADOW =
 	"[box-shadow:0_0_0_1px_color-mix(in_srgb,var(--color-ledger-shadow)_40%,transparent),0_12px_40px_color-mix(in_srgb,var(--color-ledger-shadow)_55%,transparent)]";
 
+const noop = () => {};
+
 export interface PanelProps {
 	feed: CaptureFeed;
 	settings: SettingsSource;
@@ -398,6 +402,10 @@ export interface PanelProps {
 	navigate?: (href: string) => void;
 	/** The site's stat texts, for naming searches by their mods. */
 	statLabels?: Source<StatLabelsByGame>;
+	/** The site's filter names, for listing a bookmark's filters. */
+	filterLabels?: Source<FilterLabelsByGame>;
+	/** Asks the content script for a game's filter list, and its stat list when `stats` is set. */
+	loadLabels?: (game: Game, stats: boolean) => void;
 	/** Cheapest listing per bookmark over past visits; recorded by the content script. */
 	priceHistory?: Source<PriceHistory>;
 	/** Searches the page ran; recorded by the content script, read here. */
@@ -422,6 +430,8 @@ export function Panel({
 	page,
 	history: historySource,
 	statLabels: statLabelsSource,
+	filterLabels: filterLabelsSource,
+	loadLabels = noop,
 	priceHistory: priceHistorySource,
 	syncStatus: syncStatusSource,
 	pins: pinsSource,
@@ -491,6 +501,17 @@ export function Panel({
 		(): StatLabelsByGame => ({}),
 	);
 	const labels = prefs.modNames ? allLabels : NO_LABELS;
+	const [ownFilterLabels] = useState(() =>
+		createMemorySource<FilterLabelsByGame>({}),
+	);
+	const filterLabels = useSource(
+		filterLabelsSource ?? ownFilterLabels,
+		(): FilterLabelsByGame => ({}),
+	);
+	const siteLabels = useMemo<SiteLabels>(
+		() => ({ stats: allLabels, filters: filterLabels, load: loadLabels }),
+		[allLabels, filterLabels, loadLabels],
+	);
 	const [ui, uiLoaded] = useLoadedSource(uiStateSource, () => ({
 		...DEFAULT_UI_STATE,
 		panelOpen: initiallyOpen,
@@ -956,197 +977,200 @@ export function Panel({
 	);
 
 	return (
-		<aside
-			class={`fixed top-0 z-[2147483000] h-full font-sans text-[13px] leading-5 text-ledger-text antialiased ${classes.aside}`}
-			style={themeVars}
-			aria-label={t.app.name}
-			data-side={side}
-			data-density={prefs.compact ? "compact" : undefined}
-		>
-			{open ? (
-				<div
-					id="exile-ledger-panel"
-					class={`relative flex h-full flex-col border-ledger-line/70 bg-ledger-panel ${classes.panel} ${PANEL_SHADOW} ${resize.resizing ? "select-none" : ""}`}
-					style={{ width: widthCss }}
-				>
-					{/* biome-ignore lint/a11y/useSemanticElements: a focusable window splitter needs role=separator with a value; <hr> cannot take focus. */}
+		<SiteLabelsContext.Provider value={siteLabels}>
+			<aside
+				class={`fixed top-0 z-[2147483000] h-full font-sans text-[13px] leading-5 text-ledger-text antialiased ${classes.aside}`}
+				style={themeVars}
+				aria-label={t.app.name}
+				data-side={side}
+				data-density={prefs.compact ? "compact" : undefined}
+			>
+				{open ? (
 					<div
-						role="separator"
-						aria-orientation="vertical"
-						aria-label={t.panel.resize}
-						aria-valuemin={
-							widthUnit === "px" ? PANEL_WIDTH.minPx : PANEL_WIDTH.min
-						}
-						aria-valuemax={
-							widthUnit === "px" ? PANEL_WIDTH.maxPx : PANEL_WIDTH.max
-						}
-						aria-valuenow={resize.width}
-						aria-valuetext={
-							widthUnit === "px"
-								? t.panel.resizeValuePx(resize.width)
-								: t.panel.resizeValue(resize.width)
-						}
-						tabIndex={0}
-						class={`group/handle absolute top-0 z-10 h-full w-2 cursor-col-resize ${classes.handle}`}
-						onPointerDown={resize.onPointerDown}
-						onKeyDown={(e) => {
-							// 20 px is about 1% of a 1920 px window, so both units step alike.
-							const step = (e.shiftKey ? 4 : 1) * (widthUnit === "px" ? 20 : 1);
-							const grow = side === "left" ? "ArrowRight" : "ArrowLeft";
-							const shrink = side === "left" ? "ArrowLeft" : "ArrowRight";
-							if (e.key !== grow && e.key !== shrink) return;
-							e.preventDefault();
-							resize.nudge(e.key === grow ? step : -step);
-						}}
+						id="exile-ledger-panel"
+						class={`relative flex h-full flex-col border-ledger-line/70 bg-ledger-panel ${classes.panel} ${PANEL_SHADOW} ${resize.resizing ? "select-none" : ""}`}
+						style={{ width: widthCss }}
 					>
-						<span class="mx-auto block h-full w-px bg-transparent transition-colors group-hover/handle:bg-ledger-gold/60 group-focus-visible/handle:bg-ledger-gold" />
-					</div>
-					<header class="flex h-12 shrink-0 items-center gap-1.5 border-b border-ledger-line/60 bg-[linear-gradient(180deg,var(--color-ledger-header-from),var(--color-ledger-header-to))] px-3.5">
-						<Mark class="mr-1 size-5 shrink-0 text-ledger-gold" />
-						<h1 class="min-w-0 truncate font-display text-[17px] tracking-[0.04em] text-ledger-gold-bright">
-							{t.app.name}
-						</h1>
-						<GameSwitch class="ml-auto" game={game} onChange={setPicked} />
-						<button
-							type="button"
-							class="grid size-7 shrink-0 place-items-center rounded text-ledger-muted transition-colors hover:bg-ledger-raised hover:text-ledger-gold focus-visible:outline-2 focus-visible:outline-ledger-gold"
-							aria-label={t.popup.openSettings}
-							title={t.popup.openSettings}
-							onClick={onOpenSettings}
+						{/* biome-ignore lint/a11y/useSemanticElements: a focusable window splitter needs role=separator with a value; <hr> cannot take focus. */}
+						<div
+							role="separator"
+							aria-orientation="vertical"
+							aria-label={t.panel.resize}
+							aria-valuemin={
+								widthUnit === "px" ? PANEL_WIDTH.minPx : PANEL_WIDTH.min
+							}
+							aria-valuemax={
+								widthUnit === "px" ? PANEL_WIDTH.maxPx : PANEL_WIDTH.max
+							}
+							aria-valuenow={resize.width}
+							aria-valuetext={
+								widthUnit === "px"
+									? t.panel.resizeValuePx(resize.width)
+									: t.panel.resizeValue(resize.width)
+							}
+							tabIndex={0}
+							class={`group/handle absolute top-0 z-10 h-full w-2 cursor-col-resize ${classes.handle}`}
+							onPointerDown={resize.onPointerDown}
+							onKeyDown={(e) => {
+								// 20 px is about 1% of a 1920 px window, so both units step alike.
+								const step =
+									(e.shiftKey ? 4 : 1) * (widthUnit === "px" ? 20 : 1);
+								const grow = side === "left" ? "ArrowRight" : "ArrowLeft";
+								const shrink = side === "left" ? "ArrowLeft" : "ArrowRight";
+								if (e.key !== grow && e.key !== shrink) return;
+								e.preventDefault();
+								resize.nudge(e.key === grow ? step : -step);
+							}}
 						>
-							<Gear class="size-4" />
-						</button>
-						<button
-							type="button"
-							class="grid size-7 shrink-0 place-items-center rounded text-ledger-muted transition-colors hover:bg-ledger-raised hover:text-ledger-gold focus-visible:outline-2 focus-visible:outline-ledger-gold"
-							aria-expanded={true}
-							aria-controls="exile-ledger-panel"
-							aria-label={t.panel.collapse}
-							onClick={() => setOpen(false)}
+							<span class="mx-auto block h-full w-px bg-transparent transition-colors group-hover/handle:bg-ledger-gold/60 group-focus-visible/handle:bg-ledger-gold" />
+						</div>
+						<header class="flex h-12 shrink-0 items-center gap-1.5 border-b border-ledger-line/60 bg-[linear-gradient(180deg,var(--color-ledger-header-from),var(--color-ledger-header-to))] px-3.5">
+							<Mark class="mr-1 size-5 shrink-0 text-ledger-gold" />
+							<h1 class="min-w-0 truncate font-display text-[17px] tracking-[0.04em] text-ledger-gold-bright">
+								{t.app.name}
+							</h1>
+							<GameSwitch class="ml-auto" game={game} onChange={setPicked} />
+							<button
+								type="button"
+								class="grid size-7 shrink-0 place-items-center rounded text-ledger-muted transition-colors hover:bg-ledger-raised hover:text-ledger-gold focus-visible:outline-2 focus-visible:outline-ledger-gold"
+								aria-label={t.popup.openSettings}
+								title={t.popup.openSettings}
+								onClick={onOpenSettings}
+							>
+								<Gear class="size-4" />
+							</button>
+							<button
+								type="button"
+								class="grid size-7 shrink-0 place-items-center rounded text-ledger-muted transition-colors hover:bg-ledger-raised hover:text-ledger-gold focus-visible:outline-2 focus-visible:outline-ledger-gold"
+								aria-expanded={true}
+								aria-controls="exile-ledger-panel"
+								aria-label={t.panel.collapse}
+								onClick={() => setOpen(false)}
+							>
+								<CollapseIcon class="size-4" />
+							</button>
+						</header>
+
+						<WriteFailureNotice
+							failure={writes.failure}
+							onDismiss={writes.dismiss}
+						/>
+						{syncReady && (
+							<SyncNotice
+								status={sync}
+								dismissed={ui.syncDismissed}
+								onDismiss={dismissSync}
+								onOpenSettings={onOpenSettings}
+							/>
+						)}
+						<CurrentSearch
+							search={search}
+							title={
+								search
+									? titleOfQuery(
+											search.search.query,
+											t,
+											labels[search.game] ?? null,
+										)
+									: ""
+							}
+							fractures={fractures}
+							saved={saved}
+							onSave={saveCurrent}
+						/>
+
+						<div
+							role="tablist"
+							aria-label={t.panel.sections}
+							class="relative mt-3 flex shrink-0 border-b border-ledger-border px-3"
 						>
-							<CollapseIcon class="size-4" />
-						</button>
-					</header>
+							<span
+								aria-hidden="true"
+								class="absolute bottom-[-1px] left-3 h-0.5 w-[calc((100%-1.5rem)/4)] rounded-full bg-ledger-gold transition-transform duration-250 ease-[cubic-bezier(0.22,1,0.36,1)]"
+								style={{ transform: `translateX(${TABS.indexOf(tab) * 100}%)` }}
+							/>
+							{TABS.map((id) => {
+								const label = t.panel.tabs[id];
+								const selected = tab === id;
+								return (
+									<button
+										key={id}
+										type="button"
+										role="tab"
+										id={`exile-ledger-tab-${id}`}
+										aria-selected={selected}
+										aria-controls="exile-ledger-tabpanel"
+										title={label}
+										class={`flex min-w-0 flex-1 items-center justify-center gap-1 py-2 font-display text-[14px] tracking-[0.03em] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-ledger-gold ${
+											selected
+												? "text-ledger-gold-bright"
+												: "text-ledger-muted hover:text-ledger-text"
+										}`}
+										onClick={() => setTab(id)}
+									>
+										<span class="truncate">{label}</span>
+										{counts[id] > 0 && (
+											<span class="shrink-0 rounded-full bg-ledger-raised px-1.5 text-[10px] leading-4 text-ledger-muted tabular-nums">
+												{counts[id]}
+											</span>
+										)}
+									</button>
+								);
+							})}
+						</div>
 
-					<WriteFailureNotice
-						failure={writes.failure}
-						onDismiss={writes.dismiss}
-					/>
-					{syncReady && (
-						<SyncNotice
-							status={sync}
-							dismissed={ui.syncDismissed}
-							onDismiss={dismissSync}
-							onOpenSettings={onOpenSettings}
-						/>
-					)}
-					<CurrentSearch
-						search={search}
-						title={
-							search
-								? titleOfQuery(
-										search.search.query,
-										t,
-										labels[search.game] ?? null,
-									)
-								: ""
-						}
-						fractures={fractures}
-						saved={saved}
-						onSave={saveCurrent}
-					/>
-
-					<div
-						role="tablist"
-						aria-label={t.panel.sections}
-						class="relative mt-3 flex shrink-0 border-b border-ledger-border px-3"
-					>
-						<span
-							aria-hidden="true"
-							class="absolute bottom-[-1px] left-3 h-0.5 w-[calc((100%-1.5rem)/4)] rounded-full bg-ledger-gold transition-transform duration-250 ease-[cubic-bezier(0.22,1,0.36,1)]"
-							style={{ transform: `translateX(${TABS.indexOf(tab) * 100}%)` }}
-						/>
-						{TABS.map((id) => {
-							const label = t.panel.tabs[id];
-							const selected = tab === id;
-							return (
-								<button
-									key={id}
-									type="button"
-									role="tab"
-									id={`exile-ledger-tab-${id}`}
-									aria-selected={selected}
-									aria-controls="exile-ledger-tabpanel"
-									title={label}
-									class={`flex min-w-0 flex-1 items-center justify-center gap-1 py-2 font-display text-[14px] tracking-[0.03em] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-ledger-gold ${
-										selected
-											? "text-ledger-gold-bright"
-											: "text-ledger-muted hover:text-ledger-text"
-									}`}
-									onClick={() => setTab(id)}
-								>
-									<span class="truncate">{label}</span>
-									{counts[id] > 0 && (
-										<span class="shrink-0 rounded-full bg-ledger-raised px-1.5 text-[10px] leading-4 text-ledger-muted tabular-nums">
-											{counts[id]}
-										</span>
-									)}
-								</button>
-							);
-						})}
-					</div>
-
-					<div
-						id="exile-ledger-tabpanel"
-						role="tabpanel"
-						aria-labelledby={`exile-ledger-tab-${tab}`}
-						class="min-h-0 flex-1 overflow-y-auto [scrollbar-color:var(--color-ledger-line)_transparent] [scrollbar-width:thin]"
-					>
-						<div key={tab} class="animate-fade-in">
-							{tab === "bookmarks" && (
-								<BookmarkTree
-									nodes={bookmarks}
-									archived={archived}
-									actions={actions}
-								/>
-							)}
-							{tab === "history" && (
-								<HistoryList
-									entries={history}
-									now={clockNow}
-									actions={historyActions}
-								/>
-							)}
-							{tab === "pinned" && (
-								<PinnedList pins={pinned} onJump={onJump} onUnpin={onUnpin} />
-							)}
-							{tab === "watchers" && (
-								<WatcherList
-									watchers={shownWatchers}
-									hasAccess={hasTradeAccess}
-									now={clockNow}
-									actions={watcherActions}
-								/>
-							)}
+						<div
+							id="exile-ledger-tabpanel"
+							role="tabpanel"
+							aria-labelledby={`exile-ledger-tab-${tab}`}
+							class="min-h-0 flex-1 overflow-y-auto [scrollbar-color:var(--color-ledger-line)_transparent] [scrollbar-width:thin]"
+						>
+							<div key={tab} class="animate-fade-in">
+								{tab === "bookmarks" && (
+									<BookmarkTree
+										nodes={bookmarks}
+										archived={archived}
+										actions={actions}
+									/>
+								)}
+								{tab === "history" && (
+									<HistoryList
+										entries={history}
+										now={clockNow}
+										actions={historyActions}
+									/>
+								)}
+								{tab === "pinned" && (
+									<PinnedList pins={pinned} onJump={onJump} onUnpin={onUnpin} />
+								)}
+								{tab === "watchers" && (
+									<WatcherList
+										watchers={shownWatchers}
+										hasAccess={hasTradeAccess}
+										now={clockNow}
+										actions={watcherActions}
+									/>
+								)}
+							</div>
 						</div>
 					</div>
-				</div>
-			) : (
-				<button
-					type="button"
-					class={`absolute top-24 flex h-32 w-8 animate-fade-in flex-col items-center justify-center gap-2 border border-ledger-line/70 bg-ledger-panel text-ledger-gold transition-colors hover:bg-ledger-raised focus-visible:outline-2 focus-visible:outline-ledger-gold ${classes.tab} ${PANEL_SHADOW}`}
-					aria-expanded={false}
-					aria-controls="exile-ledger-panel"
-					aria-label={t.panel.expand}
-					onClick={() => setOpen(true)}
-				>
-					<Mark class="size-4" />
-					<span class="font-display text-[12px] tracking-[0.08em] [writing-mode:vertical-rl]">
-						{t.panel.expandTab}
-					</span>
-					<ExpandIcon class="size-3.5" />
-				</button>
-			)}
-		</aside>
+				) : (
+					<button
+						type="button"
+						class={`absolute top-24 flex h-32 w-8 animate-fade-in flex-col items-center justify-center gap-2 border border-ledger-line/70 bg-ledger-panel text-ledger-gold transition-colors hover:bg-ledger-raised focus-visible:outline-2 focus-visible:outline-ledger-gold ${classes.tab} ${PANEL_SHADOW}`}
+						aria-expanded={false}
+						aria-controls="exile-ledger-panel"
+						aria-label={t.panel.expand}
+						onClick={() => setOpen(true)}
+					>
+						<Mark class="size-4" />
+						<span class="font-display text-[12px] tracking-[0.08em] [writing-mode:vertical-rl]">
+							{t.panel.expandTab}
+						</span>
+						<ExpandIcon class="size-3.5" />
+					</button>
+				)}
+			</aside>
+		</SiteLabelsContext.Provider>
 	);
 }

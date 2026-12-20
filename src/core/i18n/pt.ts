@@ -188,6 +188,16 @@ export const pt: Messages = {
 			`Mais barato ${latest}${previous ? `, antes ${previous}` : ""}; mínimo ${low}, máximo ${high} desde ${since}`,
 	},
 	rowDetails: {
+		filters: "Filtros da busca",
+		off: "desativado",
+		statGroups: {
+			and: "Todos",
+			not: "Nenhum",
+			if: "Se presente",
+			count: (range: string | null) => `Contagem${range ? ` ${range}` : ""}`,
+			weight: (range: string | null) =>
+				`Soma ponderada${range ? ` ${range}` : ""}`,
+		},
 		cheapest: "Oferta mais barata",
 		low: "Mínimo",
 		high: "Máximo",

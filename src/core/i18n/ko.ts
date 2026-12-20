@@ -170,6 +170,15 @@ export const ko: Messages = {
 			`최저가 ${latest}${previous ? ` (이전 ${previous})` : ""}; ${since} 이후 최저 ${low}, 최고 ${high}`,
 	},
 	rowDetails: {
+		filters: "검색 필터",
+		off: "꺼짐",
+		statGroups: {
+			and: "모두",
+			not: "모두 없음",
+			if: "있을 경우",
+			count: (range: string | null) => `개수${range ? ` ${range}` : ""}`,
+			weight: (range: string | null) => `가중 합계${range ? ` ${range}` : ""}`,
+		},
 		cheapest: "최저가 매물",
 		low: "최저",
 		high: "최고",

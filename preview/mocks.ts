@@ -13,7 +13,46 @@ const byType = (type: string, name?: string): TradeQuery => ({
 const QUERIES: Record<string, TradeQuery> = {
 	b1: byCategory("weapon.bow"),
 	b2: byCategory("armour.chest"),
-	b3: byCategory("accessory.ring"),
+	b3: {
+		query: {
+			stats: [
+				{
+					type: "and",
+					filters: [
+						{ id: "explicit.stat_3299347043", value: { min: 120 } },
+						{
+							id: "fractured.stat_3299347043",
+							value: { min: 80 },
+							disabled: true,
+						},
+					],
+				},
+				{
+					type: "count",
+					value: { min: 2 },
+					filters: [
+						{ id: "explicit.stat_3372524247", value: { min: 30 } },
+						{ id: "explicit.stat_4220027924", value: { min: 30 } },
+						{ id: "explicit.stat_1671376347", value: { min: 30 } },
+					],
+				},
+			],
+			filters: {
+				type_filters: {
+					filters: {
+						category: { option: "accessory.ring" },
+						rarity: { option: "nonunique" },
+						ilvl: { min: 75 },
+					},
+				},
+				misc_filters: { filters: { corrupted: { option: "false" } } },
+				trade_filters: {
+					disabled: true,
+					filters: { price: { option: "divine", max: 2 } },
+				},
+			},
+		},
+	},
 	b4: byType("Time-Lost Diamond"),
 	b5: byCategory("armour.quiver"),
 	b9: byCategory("armour.chest"),

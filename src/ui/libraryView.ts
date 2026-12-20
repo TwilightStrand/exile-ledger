@@ -42,6 +42,7 @@ export function libraryView(
 					live: b.live,
 					done: b.done ?? false,
 					watchable: b.query !== undefined,
+					query: b.query ?? null,
 					href: page ? bookmarkHref(b, page, leagues) : "#",
 					price: summarize(
 						prices[b.id] ?? [],

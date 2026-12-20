@@ -178,6 +178,16 @@ export const en = {
 			`Cheapest ${latest}${previous ? `, was ${previous}` : ""}; low ${low}, high ${high} since ${since}`,
 	},
 	rowDetails: {
+		filters: "Search filters",
+		off: "off",
+		statGroups: {
+			and: "All of",
+			not: "None of",
+			if: "If present",
+			count: (range: string | null) => `Count${range ? ` ${range}` : ""}`,
+			weight: (range: string | null) =>
+				`Weighted sum${range ? ` ${range}` : ""}`,
+		},
 		cheapest: "Cheapest listing",
 		low: "Low",
 		high: "High",

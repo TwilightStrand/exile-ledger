@@ -1,6 +1,7 @@
 import type { ItemIcon } from "../core/itemIcon";
 import type { FolderIcon } from "../core/model";
 import type { PriceSummary } from "../core/priceHistory";
+import type { TradeQuery } from "../core/query";
 import type { Game } from "../core/tradeUrl";
 
 /** What the panel shows; the stores in later tasks map their records onto these. */
@@ -17,6 +18,7 @@ export interface BookmarkView {
 	done: boolean;
 	/** Has a stored query, so a search watcher can re-run it. */
 	watchable: boolean;
+	query: TradeQuery | null;
 	href: string;
 	/** The cheapest listing over past visits; null until one was seen. */
 	price: PriceSummary | null;

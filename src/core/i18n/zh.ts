@@ -166,6 +166,15 @@ export const zh: Messages = {
 			`最低价 ${latest}${previous ? `（之前 ${previous}）` : ""}；自 ${since} 起最低 ${low}，最高 ${high}`,
 	},
 	rowDetails: {
+		filters: "搜索筛选",
+		off: "已关闭",
+		statGroups: {
+			and: "全部满足",
+			not: "均不满足",
+			if: "如果存在",
+			count: (range: string | null) => `计数${range ? ` ${range}` : ""}`,
+			weight: (range: string | null) => `加权总和${range ? ` ${range}` : ""}`,
+		},
 		cheapest: "最低价物品",
 		low: "最低",
 		high: "最高",

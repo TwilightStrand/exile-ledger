@@ -178,6 +178,16 @@ export const fr: Messages = {
 			`Le moins cher ${latest}${previous ? `, avant ${previous}` : ""} ; bas ${low}, haut ${high} depuis ${since}`,
 	},
 	rowDetails: {
+		filters: "Filtres de recherche",
+		off: "désactivé",
+		statGroups: {
+			and: "Tous",
+			not: "Aucun",
+			if: "Si présent",
+			count: (range: string | null) => `Nombre${range ? ` ${range}` : ""}`,
+			weight: (range: string | null) =>
+				`Somme pondérée${range ? ` ${range}` : ""}`,
+		},
 		cheapest: "Offre la moins chère",
 		low: "Bas",
 		high: "Haut",

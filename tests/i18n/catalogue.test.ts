@@ -41,6 +41,8 @@ const CALLS: Record<string, (t: Messages) => string> = {
 			"Dawn",
 		),
 	"history.saveAs": (t) => t.history.saveAs("Garb"),
+	"rowDetails.statGroups.count": (t) => t.rowDetails.statGroups.count("≥ 3"),
+	"rowDetails.statGroups.weight": (t) => t.rowDetails.statGroups.weight(null),
 	"rowDetails.tracked": (t) => t.rowDetails.tracked("Nov 1", 3),
 	"pins.unpin": (t) => t.pins.unpin("Garb"),
 	"trade.listedAt": (t) => t.trade.listedAt(Date.UTC(2026, 10, 24, 12)),

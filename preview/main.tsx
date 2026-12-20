@@ -1,4 +1,8 @@
 /// <reference types="vite/client" />
+import {
+	type FilterLabelsByGame,
+	parseFilterLabels,
+} from "../src/core/filterLabels";
 import type { PriceHistory } from "../src/core/priceHistory";
 import type { StatLabelsByGame } from "../src/core/searchNames";
 import "./preview.css";
@@ -17,7 +21,7 @@ import { createMemorySource } from "../src/core/source";
 import { OFF_STATUS, type SyncStatus } from "../src/core/syncEngine";
 import { DEFAULT_THEME, THEME_IDS, type ThemeId } from "../src/core/themes";
 import { parseFetchResponse, parseSearch } from "../src/core/tradeApi";
-import { parseTradeUrl } from "../src/core/tradeUrl";
+import { type Game, parseTradeUrl } from "../src/core/tradeUrl";
 import type { Watcher } from "../src/core/watchers";
 import { createCaptureFeed } from "../src/trade/captureFeed";
 import { type BuildState, BuildTrade } from "../src/ui/builds/BuildTrade";
@@ -26,7 +30,9 @@ import { SettingsPage } from "../src/ui/settings/SettingsPage";
 import { themeStyle } from "../src/ui/theme";
 import pobbCode from "../tests/fixtures/builds/pobb-uAAxQhuzsKah.txt?raw";
 import tradeStats from "../tests/fixtures/builds/stats-poe1.json";
+import poe1Filters from "../tests/fixtures/trade/poe1-filters.json";
 import fetchResponse from "../tests/fixtures/trade/poe2-fetch-response.json";
+import poe2Filters from "../tests/fixtures/trade/poe2-filters.json";
 import searchRequest from "../tests/fixtures/trade/poe2-search-request.json";
 import searchResponse from "../tests/fixtures/trade/poe2-search-response.json";
 import { MOCK_HISTORY, MOCK_LIBRARY, MOCK_NOW, MOCK_PRICES } from "./mocks";
@@ -94,7 +100,19 @@ const PREVIEW_LABELS = createMemorySource<StatLabelsByGame>({
 	poe2: new Map([
 		["explicit.stat_3299347043", "+# to maximum Life"],
 		["fractured.stat_3299347043", "+# to maximum Life"],
+		["explicit.stat_3372524247", "+#% to Fire Resistance"],
+		["explicit.stat_4220027924", "+#% to Cold Resistance"],
+		["explicit.stat_1671376347", "+#% to Lightning Resistance"],
 	]),
+});
+
+const previewFilters = (raw: unknown, game: Game): FilterLabelsByGame => {
+	const labels = parseFilterLabels(raw);
+	return labels ? { [game]: labels } : {};
+};
+const PREVIEW_FILTERS = createMemorySource<FilterLabelsByGame>({
+	...previewFilters(poe1Filters, "poe1"),
+	...previewFilters(poe2Filters, "poe2"),
 });
 
 function feedFor(withSearch: boolean) {
@@ -303,6 +321,7 @@ function Preview() {
 					page={page}
 					history={history}
 					statLabels={PREVIEW_LABELS}
+					filterLabels={PREVIEW_FILTERS}
 					priceHistory={withData ? PREVIEW_PRICES : NO_PRICES}
 					syncStatus={syncStatus}
 					initiallyOpen={params.get("open") !== "0"}
