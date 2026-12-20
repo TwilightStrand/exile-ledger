@@ -1706,6 +1706,8 @@ describe("Panel fractured toggles", () => {
 		const link = searchCard(root)?.querySelector<HTMLAnchorElement>(
 			"[aria-label='Search +80 to maximum Life as fractured']",
 		);
+		expect(link?.hasAttribute("data-on")).toBe(false);
+		expect(link?.title).toBe("Search +80 to maximum Life as fractured");
 		const target = new URL(link?.href ?? "");
 		expect(target.pathname).toBe("/trade/search/Standard");
 		expect(JSON.parse(target.searchParams.get("q") ?? "")).toEqual({

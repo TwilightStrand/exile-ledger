@@ -3,7 +3,7 @@ import { searchWarningText } from "../core/i18n";
 import { checkSearch } from "../core/searchChecks";
 import type { CaptureState } from "../trade/captureFeed";
 import { useMessages } from "./i18n";
-import { Bookmark, Check, Search, Warning } from "./icons";
+import { Bookmark, Check, Plus, Search, Warning } from "./icons";
 import { Chip, Eyebrow } from "./parts";
 
 export interface FractureLink {
@@ -52,29 +52,35 @@ export const CurrentSearch = memo(function CurrentSearch({
 							class="mt-2.5 space-y-1"
 							aria-label={t.currentSearch.fracturedMods}
 						>
-							{fractures.map((mod) => (
-								<li key={mod.key} class="flex items-center gap-2">
-									<span
-										class="min-w-0 flex-1 truncate text-[12px] text-ledger-muted"
-										title={mod.text}
-									>
-										{mod.text}
-									</span>
-									<a
-										href={mod.href}
-										aria-label={
-											mod.fractured
-												? t.currentSearch.searchNotFractured(mod.text)
-												: t.currentSearch.searchFractured(mod.text)
-										}
-										data-on={mod.fractured ? "" : undefined}
-										class="flex shrink-0 items-center gap-1 rounded border border-ledger-border px-1.5 py-0.5 text-[11px] text-ledger-muted transition-colors hover:border-ledger-gold/60 hover:text-ledger-gold focus-visible:outline-2 focus-visible:outline-ledger-gold data-[on]:border-ledger-gold/60 data-[on]:bg-ledger-gold/15 data-[on]:text-ledger-gold"
-									>
-										{mod.fractured && <Check class="size-3" />}
-										{t.currentSearch.fractured}
-									</a>
-								</li>
-							))}
+							{fractures.map((mod) => {
+								const action = mod.fractured
+									? t.currentSearch.searchNotFractured(mod.text)
+									: t.currentSearch.searchFractured(mod.text);
+								return (
+									<li key={mod.key} class="flex items-center gap-2">
+										<span
+											class="min-w-0 flex-1 truncate text-[12px] text-ledger-muted"
+											title={mod.text}
+										>
+											{mod.text}
+										</span>
+										<a
+											href={mod.href}
+											aria-label={action}
+											title={action}
+											data-on={mod.fractured ? "" : undefined}
+											class="flex shrink-0 items-center gap-1 rounded border border-ledger-border px-1.5 py-0.5 text-[11px] text-ledger-muted transition-colors hover:border-ledger-gold/60 hover:text-ledger-gold focus-visible:outline-2 focus-visible:outline-ledger-gold data-[on]:border-ledger-gold/60 data-[on]:bg-ledger-gold/15 data-[on]:text-ledger-gold"
+										>
+											{mod.fractured ? (
+												<Check class="size-3" />
+											) : (
+												<Plus class="size-3" />
+											)}
+											{t.currentSearch.fractured}
+										</a>
+									</li>
+								);
+							})}
 						</ul>
 					)}
 					{warnings.length > 0 && (
