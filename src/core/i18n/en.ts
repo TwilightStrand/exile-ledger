@@ -177,6 +177,16 @@ export const en = {
 		) =>
 			`Cheapest ${latest}${previous ? `, was ${previous}` : ""}; low ${low}, high ${high} since ${since}`,
 	},
+	rowDetails: {
+		cheapest: "Cheapest listing",
+		low: "Low",
+		high: "High",
+		watched: "Watched",
+		tracked: (since: string, visits: number) =>
+			`Since ${since}, ${plural(locale, visits, { one: `${visits} visit`, other: `${visits} visits` })}`,
+		noPrice:
+			"No price yet. Open this bookmark sorted by price and the cheapest listing is kept here. Listings in other currencies need Equivalent prices turned on in the settings.",
+	},
 	history: {
 		emptyTitle: "No history yet",
 		emptyBody: "Searches you run on the trade site are listed here.",

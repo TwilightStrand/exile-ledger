@@ -188,6 +188,16 @@ export const ru: Messages = {
 		) =>
 			`Дешевле всего ${latest}${previous ? `, было ${previous}` : ""}; минимум ${low}, максимум ${high} с ${since}`,
 	},
+	rowDetails: {
+		cheapest: "Самое дешёвое предложение",
+		low: "Минимум",
+		high: "Максимум",
+		watched: "Отслеживается",
+		tracked: (since: string, visits: number) =>
+			`С ${since}, ${plural(locale, visits, { one: `${visits} посещение`, few: `${visits} посещения`, many: `${visits} посещений`, other: `${visits} посещения` })}`,
+		noPrice:
+			"Цены пока нет. Откройте эту закладку с сортировкой по цене, и самое дешёвое предложение сохранится здесь. Для предложений в других валютах включите «Эквивалентные цены» в настройках.",
+	},
 	history: {
 		emptyTitle: "Истории пока нет",
 		emptyBody:

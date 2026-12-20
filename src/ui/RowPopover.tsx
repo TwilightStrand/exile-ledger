@@ -1,0 +1,137 @@
+import type { ComponentChildren, RefObject } from "preact";
+import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
+
+const OPEN_DELAY_MS = 400;
+const CLOSE_DELAY_MS = 150;
+const GAP_PX = 8;
+
+export interface HoverPopover {
+	open: boolean;
+	anchorRef: RefObject<HTMLDivElement | null>;
+	anchorProps: {
+		onPointerEnter: () => void;
+		onPointerLeave: () => void;
+		onFocusIn: (e: FocusEvent) => void;
+		onFocusOut: (e: FocusEvent) => void;
+		onKeyDown: (e: KeyboardEvent) => void;
+		onDragStart: () => void;
+	};
+	close: () => void;
+}
+
+function focusVisible(target: EventTarget | null): boolean {
+	return target instanceof Element && target.matches(":focus-visible");
+}
+
+/** Opens after a short hover, or at once on keyboard focus; stays while the pointer is over it. */
+export function useHoverPopover(): HoverPopover {
+	const [open, setOpen] = useState(false);
+	const anchorRef = useRef<HTMLDivElement>(null);
+	const timer = useRef<number | undefined>(undefined);
+	const clear = () => window.clearTimeout(timer.current);
+	const later = (next: boolean, ms: number) => {
+		clear();
+		timer.current = window.setTimeout(() => setOpen(next), ms);
+	};
+	const close = () => {
+		clear();
+		setOpen(false);
+	};
+	useEffect(() => clear, []);
+	useEffect(() => {
+		if (!open) return;
+		window.addEventListener("scroll", close, true);
+		return () => window.removeEventListener("scroll", close, true);
+	}, [open]);
+
+	return {
+		open,
+		anchorRef,
+		anchorProps: {
+			onPointerEnter: () => later(true, OPEN_DELAY_MS),
+			onPointerLeave: () => later(false, CLOSE_DELAY_MS),
+			onFocusIn: (e) => {
+				if (!focusVisible(e.target)) return;
+				clear();
+				setOpen(true);
+			},
+			onFocusOut: (e) => {
+				const next = e.relatedTarget;
+				if (next instanceof Node && anchorRef.current?.contains(next)) return;
+				close();
+			},
+			onKeyDown: (e) => {
+				if (e.key === "Escape" && open) {
+					e.stopPropagation();
+					close();
+				}
+			},
+			onDragStart: close,
+		},
+		close,
+	};
+}
+
+interface Place {
+	top: number;
+	left: number | null;
+	right: number | null;
+}
+
+/** Beside the panel, level with the row; on the side the panel is not on. */
+function placeBeside(anchor: HTMLElement): Place {
+	const row = anchor.getBoundingClientRect();
+	const panel =
+		anchor.closest("#exile-ledger-panel")?.getBoundingClientRect() ?? row;
+	const side = anchor.closest("[data-side]")?.getAttribute("data-side");
+	return side === "right"
+		? {
+				top: row.top,
+				left: null,
+				right: window.innerWidth - panel.left + GAP_PX,
+			}
+		: { top: row.top, left: panel.right + GAP_PX, right: null };
+}
+
+export function RowPopover({
+	id,
+	anchorRef,
+	children,
+}: {
+	id: string;
+	anchorRef: RefObject<HTMLDivElement | null>;
+	children: ComponentChildren;
+}) {
+	const ref = useRef<HTMLDivElement>(null);
+	const [place, setPlace] = useState<Place | null>(null);
+
+	useLayoutEffect(() => {
+		const el = ref.current;
+		const anchor = anchorRef.current;
+		if (!el || !anchor) return;
+		// The top layer escapes the list's scroll box and any transformed parent.
+		if (typeof el.showPopover === "function") el.showPopover();
+		const beside = placeBeside(anchor);
+		const room = window.innerHeight - GAP_PX - el.offsetHeight;
+		setPlace({ ...beside, top: Math.max(GAP_PX, Math.min(beside.top, room)) });
+	}, [anchorRef]);
+
+	return (
+		<div
+			ref={ref}
+			id={id}
+			role="tooltip"
+			popover="manual"
+			class="fixed m-0 max-h-[70vh] w-72 overflow-y-auto rounded-md border border-ledger-border bg-ledger-surface p-3 text-left text-[12px] leading-[18px] text-ledger-text shadow-[0_8px_24px_rgb(0_0_0/0.45)]"
+			style={{
+				inset: "auto",
+				top: `${place?.top ?? 0}px`,
+				left: place?.left === null || !place ? "auto" : `${place.left}px`,
+				right: place?.right === null || !place ? "auto" : `${place.right}px`,
+				visibility: place ? "visible" : "hidden",
+			}}
+		>
+			{children}
+		</div>
+	);
+}

@@ -1819,7 +1819,6 @@ describe("Panel price trend", () => {
 		const link = trend?.closest("a");
 		const words =
 			"Cheapest 80 ex, was 3 div; low 80 ex, high 3 div since Nov 1 (Dawn)";
-		expect(link?.getAttribute("title")).toContain(words);
 		expect(link?.querySelector(".sr-only")?.textContent).toBe(words);
 	});
 
@@ -1863,5 +1862,95 @@ describe("Panel bookmark row", () => {
 		expect(link?.querySelector(".text-ledger-muted")?.textContent).toBe(
 			": +120 to maximum Life",
 		);
+	});
+});
+
+describe("Panel bookmark details", () => {
+	afterEach(() => {
+		vi.useRealTimers();
+	});
+
+	const ringLibrary = () =>
+		saveSearch(
+			emptyLibrary(),
+			{
+				game: "poe2",
+				league: "Standard",
+				name: "Ruby Ring: +120 to maximum Life",
+				query: { query: { type: "Ruby Ring" } },
+				searchId: "ring",
+				live: false,
+			},
+			{ now: 1, newId: () => `bd${++n}` },
+		);
+	const rowOf = (root: HTMLElement) =>
+		[...root.querySelectorAll("a")].find((a) =>
+			a.textContent?.startsWith("Ruby Ring"),
+		);
+	const hover = async (link: Element | undefined) => {
+		const anchor = link?.parentElement?.parentElement;
+		await act(async () => {
+			anchor?.dispatchEvent(new Event("pointerenter"));
+			vi.advanceTimersByTime(500);
+		});
+		return anchor;
+	};
+
+	it("opens beside the row after a short hover with the whole name and price", async () => {
+		const { library, bookmark } = ringLibrary();
+		const key = searchKey({ query: { type: "Ruby Ring" } });
+		const point = (at: number, value: number) => ({
+			at,
+			value,
+			divine: 100,
+			realm: "poe2",
+			league: "Dawn",
+			key,
+		});
+		const root = await mount({
+			library: createMemoryLibrary(library),
+			priceHistory: createMemorySource<PriceHistory>({
+				[bookmark.id]: [
+					point(Date.UTC(2026, 10, 1), 30),
+					point(Date.UTC(2026, 10, 2), 20),
+				],
+			}),
+		});
+		vi.useFakeTimers();
+		const link = rowOf(root);
+		expect(root.querySelector("[role=tooltip]")).toBeNull();
+		await hover(link);
+		const details = root.querySelector("[role=tooltip]");
+		expect(details?.textContent).toContain("Ruby Ring: +120 to maximum Life");
+		expect(details?.textContent).toContain("Cheapest listing");
+		expect(details?.textContent).toContain("↓20 ex");
+		expect(details?.textContent).toContain("Since Nov 1, 2 visits");
+		expect(link?.getAttribute("aria-describedby")).toBe(details?.id);
+		expect(link?.hasAttribute("title")).toBe(false);
+	});
+
+	it("says how to start tracking a bookmark never priced", async () => {
+		const root = await mount({
+			library: createMemoryLibrary(ringLibrary().library),
+		});
+		vi.useFakeTimers();
+		await hover(rowOf(root));
+		expect(
+			root.querySelector("[role=tooltip] [data-testid=no-price]")?.textContent,
+		).toContain("Open this bookmark sorted by price");
+	});
+
+	it("closes on Escape", async () => {
+		const root = await mount({
+			library: createMemoryLibrary(ringLibrary().library),
+		});
+		vi.useFakeTimers();
+		const anchor = await hover(rowOf(root));
+		await act(async () => {
+			anchor?.dispatchEvent(
+				new KeyboardEvent("keydown", { key: "Escape", bubbles: true }),
+			);
+		});
+		expect(root.querySelector("[role=tooltip]")).toBeNull();
 	});
 });

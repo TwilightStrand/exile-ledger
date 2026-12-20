@@ -165,6 +165,16 @@ export const zh: Messages = {
 		) =>
 			`最低价 ${latest}${previous ? `（之前 ${previous}）` : ""}；自 ${since} 起最低 ${low}，最高 ${high}`,
 	},
+	rowDetails: {
+		cheapest: "最低价物品",
+		low: "最低",
+		high: "最高",
+		watched: "已关注",
+		tracked: (since: string, visits: number) =>
+			`自 ${since} 起，${plural(locale, visits, { other: `访问 ${visits} 次` })}`,
+		noPrice:
+			"还没有价格。按价格排序打开此书签后，最低价物品会记录在这里。其他货币标价的物品需要在设置中开启等值价格。",
+	},
 	history: {
 		emptyTitle: "还没有历史记录",
 		emptyBody: "你在交易网站上进行的搜索会列在这里。",

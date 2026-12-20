@@ -177,6 +177,16 @@ export const fr: Messages = {
 		) =>
 			`Le moins cher ${latest}${previous ? `, avant ${previous}` : ""} ; bas ${low}, haut ${high} depuis ${since}`,
 	},
+	rowDetails: {
+		cheapest: "Offre la moins chère",
+		low: "Bas",
+		high: "Haut",
+		watched: "Surveillé",
+		tracked: (since: string, visits: number) =>
+			`Depuis le ${since}, ${plural(locale, visits, { one: `${visits} visite`, other: `${visits} visites` })}`,
+		noPrice:
+			"Pas encore de prix. Ouvrez ce favori trié par prix et l'offre la moins chère est gardée ici. Pour les offres dans d'autres monnaies, activez Prix équivalents dans les paramètres.",
+	},
 	history: {
 		emptyTitle: "Aucun historique pour le moment",
 		emptyBody:

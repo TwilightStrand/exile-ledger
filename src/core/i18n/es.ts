@@ -187,6 +187,16 @@ export const es: Messages = {
 		) =>
 			`Más barato ${latest}${previous ? `, antes ${previous}` : ""}; mínimo ${low}, máximo ${high} desde ${since}`,
 	},
+	rowDetails: {
+		cheapest: "Oferta más barata",
+		low: "Mínimo",
+		high: "Máximo",
+		watched: "Vigilado",
+		tracked: (since: string, visits: number) =>
+			`Desde ${since}, ${plural(locale, visits, { one: `${visits} visita`, other: `${visits} visitas` })}`,
+		noPrice:
+			"Todavía sin precio. Abre este marcador ordenado por precio y la oferta más barata se guarda aquí. Para ofertas en otras monedas, activa Precios equivalentes en los ajustes.",
+	},
 	history: {
 		emptyTitle: "Aún no hay historial",
 		emptyBody: "Las búsquedas que hagas en el sitio de comercio aparecen aquí.",

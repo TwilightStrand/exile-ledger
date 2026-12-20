@@ -11,6 +11,7 @@ import {
 import { FOLDER_ICONS, type FolderIcon } from "../core/model";
 import { describePrice } from "../core/priceHistory";
 import { MAX_DEPTH } from "../core/tree";
+import { BookmarkDetails } from "./BookmarkDetails";
 import { FOLDER_ICON_COMPONENTS, ITEM_ICON_COMPONENTS } from "./folderIcons";
 import { useMessages } from "./i18n";
 import {
@@ -30,6 +31,7 @@ import {
 } from "./icons";
 import { PriceTrend } from "./PriceTrend";
 import { EmptyState, RowTitle } from "./parts";
+import { RowPopover, useHoverPopover } from "./RowPopover";
 import {
 	type ArchivedFolderView,
 	type BookmarkView,
@@ -439,6 +441,7 @@ const BookmarkRow = memo(function BookmarkRow({
 		place,
 		actions,
 	);
+	const details = useHoverPopover();
 
 	if (mode === "rename" && actions) {
 		return (
@@ -487,119 +490,127 @@ const BookmarkRow = memo(function BookmarkRow({
 		);
 	}
 
+	const detailsId = `bookmark-details-${bookmark.id}`;
 	return (
-		<div class={`group relative rounded ${stateClass}`} {...props}>
-			<a
-				class={`${ROW} text-ledger-text no-underline ${actions?.highlightId === bookmark.id ? "animate-glow" : ""}`}
-				href={bookmark.href}
-				title={`${bookmark.title} · ${bookmark.league}${priceText ? `\n${priceText}` : ""}`}
-				draggable={false}
-				aria-keyshortcuts={actions ? KEY_HINT : undefined}
-				onKeyDown={onKeyDown}
-			>
-				<ItemGlyph icon={bookmark.itemIcon} />
-				<RowTitle
-					class={
-						bookmark.done
-							? "text-ledger-muted line-through decoration-ledger-faint"
-							: ""
-					}
+		<div ref={details.anchorRef} {...details.anchorProps}>
+			<div class={`group relative rounded ${stateClass}`} {...props}>
+				<a
+					class={`${ROW} text-ledger-text no-underline ${actions?.highlightId === bookmark.id ? "animate-glow" : ""}`}
+					href={bookmark.href}
+					aria-describedby={details.open ? detailsId : undefined}
+					draggable={false}
+					aria-keyshortcuts={actions ? KEY_HINT : undefined}
+					onKeyDown={onKeyDown}
 				>
-					{bookmark.titleParts ? (
-						<>
-							{bookmark.titleParts.lead}
-							<span class={bookmark.done ? "" : "text-ledger-muted"}>
-								{bookmark.titleParts.rest}
-							</span>
-						</>
-					) : (
-						bookmark.title
-					)}
-				</RowTitle>
-				{bookmark.price && (
-					<PriceTrend price={bookmark.price} game={bookmark.game} />
-				)}
-				{priceText && <span class="sr-only">{priceText}</span>}
-				{watched && (
-					<span
-						class="shrink-0 text-ledger-gold"
-						title={t.bookmarks.watch(bookmark.title)}
+					<ItemGlyph icon={bookmark.itemIcon} />
+					<RowTitle
+						class={
+							bookmark.done
+								? "text-ledger-muted line-through decoration-ledger-faint"
+								: ""
+						}
 					>
-						<Eye class="size-3.5" />
-						<span class="sr-only">{t.bookmarks.watch(bookmark.title)}</span>
-					</span>
-				)}
-				{bookmark.done && (
-					<span class="shrink-0 text-ledger-live" title={t.bookmarks.done}>
-						<Check class="size-3.5" />
-						<span class="sr-only">{t.bookmarks.done}</span>
-					</span>
-				)}
-				{bookmark.live && (
-					<span class="shrink-0 text-ledger-live" title={t.common.liveSearch}>
-						<Bolt class="size-3.5" />
-						<span class="sr-only">{t.common.liveSearch}</span>
-					</span>
-				)}
-			</a>
-			{actions && (
-				<div class={HOVER_ACTIONS}>
-					{overwrite && (
+						{bookmark.titleParts ? (
+							<>
+								{bookmark.titleParts.lead}
+								<span class={bookmark.done ? "" : "text-ledger-muted"}>
+									{bookmark.titleParts.rest}
+								</span>
+							</>
+						) : (
+							bookmark.title
+						)}
+					</RowTitle>
+					{bookmark.price && (
+						<PriceTrend price={bookmark.price} game={bookmark.game} />
+					)}
+					{priceText && <span class="sr-only">{priceText}</span>}
+					{watched && (
+						<span
+							class="shrink-0 text-ledger-gold"
+							title={t.bookmarks.watch(bookmark.title)}
+						>
+							<Eye class="size-3.5" />
+							<span class="sr-only">{t.bookmarks.watch(bookmark.title)}</span>
+						</span>
+					)}
+					{bookmark.done && (
+						<span class="shrink-0 text-ledger-live" title={t.bookmarks.done}>
+							<Check class="size-3.5" />
+							<span class="sr-only">{t.bookmarks.done}</span>
+						</span>
+					)}
+					{bookmark.live && (
+						<span class="shrink-0 text-ledger-live" title={t.common.liveSearch}>
+							<Bolt class="size-3.5" />
+							<span class="sr-only">{t.common.liveSearch}</span>
+						</span>
+					)}
+				</a>
+				{actions && (
+					<div class={HOVER_ACTIONS}>
+						{overwrite && (
+							<button
+								type="button"
+								class={ICON_BUTTON}
+								aria-label={t.bookmarks.overwrite(bookmark.title)}
+								title={t.bookmarks.overwrite(bookmark.title)}
+								onClick={() => setMode("confirm-overwrite")}
+							>
+								<Replace class="size-3.5" />
+							</button>
+						)}
+						{bookmark.watchable && actions.onToggleWatch && (
+							<button
+								type="button"
+								class={`${ICON_BUTTON} ${watched ? "text-ledger-gold" : ""}`}
+								aria-label={
+									watched
+										? t.bookmarks.unwatch(bookmark.title)
+										: t.bookmarks.watch(bookmark.title)
+								}
+								aria-pressed={watched}
+								onClick={() => actions.onToggleWatch?.(bookmark.id)}
+							>
+								<Eye class="size-3.5" />
+							</button>
+						)}
+						<button
+							type="button"
+							class={`${ICON_BUTTON} ${bookmark.done ? "text-ledger-live" : ""}`}
+							aria-label={
+								bookmark.done
+									? t.bookmarks.markNotDone(bookmark.title)
+									: t.bookmarks.markDone(bookmark.title)
+							}
+							aria-pressed={bookmark.done}
+							onClick={() => actions.onSetDone(bookmark.id, !bookmark.done)}
+						>
+							<Check class="size-3.5" />
+						</button>
 						<button
 							type="button"
 							class={ICON_BUTTON}
-							aria-label={t.bookmarks.overwrite(bookmark.title)}
-							title={t.bookmarks.overwrite(bookmark.title)}
-							onClick={() => setMode("confirm-overwrite")}
+							aria-label={t.bookmarks.rename(bookmark.title)}
+							onClick={() => setMode("rename")}
 						>
-							<Replace class="size-3.5" />
+							<Pencil class="size-3.5" />
 						</button>
-					)}
-					{bookmark.watchable && actions.onToggleWatch && (
 						<button
 							type="button"
-							class={`${ICON_BUTTON} ${watched ? "text-ledger-gold" : ""}`}
-							aria-label={
-								watched
-									? t.bookmarks.unwatch(bookmark.title)
-									: t.bookmarks.watch(bookmark.title)
-							}
-							aria-pressed={watched}
-							onClick={() => actions.onToggleWatch?.(bookmark.id)}
+							class={`${ICON_BUTTON} hover:text-ledger-danger`}
+							aria-label={t.bookmarks.delete(bookmark.title)}
+							onClick={() => setMode("confirm-delete")}
 						>
-							<Eye class="size-3.5" />
+							<Trash class="size-3.5" />
 						</button>
-					)}
-					<button
-						type="button"
-						class={`${ICON_BUTTON} ${bookmark.done ? "text-ledger-live" : ""}`}
-						aria-label={
-							bookmark.done
-								? t.bookmarks.markNotDone(bookmark.title)
-								: t.bookmarks.markDone(bookmark.title)
-						}
-						aria-pressed={bookmark.done}
-						onClick={() => actions.onSetDone(bookmark.id, !bookmark.done)}
-					>
-						<Check class="size-3.5" />
-					</button>
-					<button
-						type="button"
-						class={ICON_BUTTON}
-						aria-label={t.bookmarks.rename(bookmark.title)}
-						onClick={() => setMode("rename")}
-					>
-						<Pencil class="size-3.5" />
-					</button>
-					<button
-						type="button"
-						class={`${ICON_BUTTON} hover:text-ledger-danger`}
-						aria-label={t.bookmarks.delete(bookmark.title)}
-						onClick={() => setMode("confirm-delete")}
-					>
-						<Trash class="size-3.5" />
-					</button>
-				</div>
+					</div>
+				)}
+			</div>
+			{details.open && (
+				<RowPopover id={detailsId} anchorRef={details.anchorRef}>
+					<BookmarkDetails bookmark={bookmark} watched={watched} />
+				</RowPopover>
 			)}
 		</div>
 	);

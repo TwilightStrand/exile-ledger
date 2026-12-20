@@ -169,6 +169,16 @@ export const ko: Messages = {
 		) =>
 			`최저가 ${latest}${previous ? ` (이전 ${previous})` : ""}; ${since} 이후 최저 ${low}, 최고 ${high}`,
 	},
+	rowDetails: {
+		cheapest: "최저가 매물",
+		low: "최저",
+		high: "최고",
+		watched: "감시 중",
+		tracked: (since: string, visits: number) =>
+			`${since}부터, ${plural(locale, visits, { other: `${visits}회 방문` })}`,
+		noPrice:
+			"아직 가격이 없습니다. 이 북마크를 가격순으로 열면 최저가 매물이 여기에 저장됩니다. 다른 화폐로 올라온 매물은 설정에서 환산 가격을 켜야 합니다.",
+	},
 	history: {
 		emptyTitle: "아직 기록이 없습니다",
 		emptyBody: "거래 사이트에서 실행한 검색이 여기에 표시됩니다.",
