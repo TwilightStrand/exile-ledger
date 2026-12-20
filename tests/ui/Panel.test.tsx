@@ -1840,3 +1840,28 @@ describe("Panel price trend", () => {
 		expect(root.querySelector("[data-testid=price-trend]")).toBeNull();
 	});
 });
+
+describe("Panel bookmark row", () => {
+	it("shows the item in full tone and its mods muted, after an item icon", async () => {
+		const { library } = saveSearch(
+			emptyLibrary(),
+			{
+				game: "poe2",
+				league: "Standard",
+				name: "Ruby Ring: +120 to maximum Life",
+				query: { query: { type: "Ruby Ring" } },
+				searchId: "ring",
+				live: false,
+			},
+			{ now: 1, newId: () => `br${++n}` },
+		);
+		const root = await mount({ library: createMemoryLibrary(library) });
+		const link = [...root.querySelectorAll("a")].find((a) =>
+			a.textContent?.startsWith("Ruby Ring"),
+		);
+		expect(link?.querySelector("svg")).not.toBeNull();
+		expect(link?.querySelector(".text-ledger-muted")?.textContent).toBe(
+			": +120 to maximum Life",
+		);
+	});
+});

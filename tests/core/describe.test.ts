@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatAgo, titleOfQuery } from "../../src/core/describe";
+import { formatAgo, splitTitle, titleOfQuery } from "../../src/core/describe";
 import type { TradeQuery } from "../../src/core/query";
 import searchRequest from "../fixtures/trade/poe2-search-request.json";
 
@@ -73,5 +73,33 @@ describe("formatAgo", () => {
 		[now - 40 * 86_400_000, "Oct 14"],
 	])("formats %i", (then, expected) => {
 		expect(formatAgo(then, now)).toBe(expected);
+	});
+});
+
+describe("splitTitle", () => {
+	it("splits a generated name into the item and its mods", () => {
+		expect(
+			splitTitle(
+				"Rattling Sceptre: 4 to Level of all Minion Skills",
+				q({ type: "Rattling Sceptre" }),
+			),
+		).toEqual({
+			lead: "Rattling Sceptre",
+			rest: ": 4 to Level of all Minion Skills",
+		});
+	});
+
+	it("leaves a name the user typed whole", () => {
+		expect(
+			splitTitle("Cheap sceptre", q({ type: "Rattling Sceptre" })),
+		).toBeNull();
+	});
+
+	it("leaves a name that is only the item whole", () => {
+		expect(splitTitle("Ruby Ring", q({ type: "Ruby Ring" }))).toBeNull();
+	});
+
+	it("leaves a name without a query whole", () => {
+		expect(splitTitle("Ruby Ring: +#", undefined)).toBeNull();
 	});
 });

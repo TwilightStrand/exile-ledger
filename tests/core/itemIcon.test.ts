@@ -1,0 +1,46 @@
+import { describe, expect, it } from "vitest";
+import { itemIconOf } from "../../src/core/itemIcon";
+import type { TradeQuery } from "../../src/core/query";
+
+const q = (query: TradeQuery["query"]): TradeQuery => ({ query });
+const category = (option: string, disabled = false) => ({
+	type_filters: { disabled, filters: { category: { option } } },
+});
+
+describe("itemIconOf", () => {
+	it.each<[string, TradeQuery, ReturnType<typeof itemIconOf>]>([
+		["a ring base", q({ type: "Ruby Ring" }), "ring"],
+		["boots by their last word", q({ type: "Lattice Sandals" }), "boots"],
+		["a weapon base", q({ type: "Rattling Sceptre" }), "sword"],
+		[
+			"a discriminated base",
+			q({ type: { option: "Crimson Jewel", discriminator: "x" } }),
+			"gem",
+		],
+		["a ring category", q({ filters: category("accessory.ring") }), "ring"],
+		["a bow category", q({ filters: category("weapon.bow") }), "bow"],
+		[
+			"a weapon subcategory through its parent",
+			q({ filters: category("weapon.warstaff") }),
+			"sword",
+		],
+		[
+			"a base type before the category",
+			q({ type: "Iron Cap", filters: category("weapon") }),
+			"helmet",
+		],
+	])("%s", (_, query, icon) => {
+		expect(itemIconOf(query)).toBe(icon);
+	});
+
+	it("skips a category in a switched-off filter group", () => {
+		expect(
+			itemIconOf(q({ filters: category("accessory.ring", true) })),
+		).toBeNull();
+	});
+
+	it("gives no icon for a base it does not know", () => {
+		expect(itemIconOf(q({ type: "Mysterious Thing" }))).toBeNull();
+		expect(itemIconOf(q({ term: "Amanamu's Gaze" }))).toBeNull();
+	});
+});

@@ -1,6 +1,25 @@
 import type { HistoryEntry } from "../src/core/history";
 import type { Bookmark, Folder, Library } from "../src/core/model";
 import { type PriceHistory, searchKey } from "../src/core/priceHistory";
+import type { TradeQuery } from "../src/core/query";
+
+const byCategory = (option: string): TradeQuery => ({
+	query: { filters: { type_filters: { filters: { category: { option } } } } },
+});
+const byType = (type: string, name?: string): TradeQuery => ({
+	query: name ? { name, type } : { type },
+});
+
+const QUERIES: Record<string, TradeQuery> = {
+	b1: byCategory("weapon.bow"),
+	b2: byCategory("armour.chest"),
+	b3: byCategory("accessory.ring"),
+	b4: byType("Time-Lost Diamond"),
+	b5: byCategory("armour.quiver"),
+	b9: byCategory("armour.chest"),
+	b7: byType("Heavy Belt", "Mageblood"),
+	b8: byType("Simple Robe", "Tabula Rasa"),
+};
 
 function folder(
 	id: string,
@@ -27,7 +46,7 @@ function bookmark(
 		name,
 		game,
 		league,
-		query: { query: { term: name } },
+		query: QUERIES[id] ?? { query: { term: name } },
 		searchId: `mock-${id}`,
 		live,
 		order,
@@ -108,8 +127,9 @@ export const MOCK_HISTORY: HistoryEntry[] = [
 const DAY = 24 * 60 * 60 * 1000;
 
 /** Cheapest listings over past visits, in exalted with 120 ex to a divine. */
-function mockPrices(name: string, values: number[], days: number) {
-	const key = searchKey({ query: { term: name } });
+function mockPrices(id: string, values: number[], days: number) {
+	const query = MOCK_LIBRARY.bookmarks.find((b) => b.id === id)?.query;
+	const key = query ? searchKey(query) : "";
 	return values.map((value, i) => ({
 		at: NOW - (values.length - i) * days * DAY,
 		value,
@@ -121,7 +141,7 @@ function mockPrices(name: string, values: number[], days: number) {
 }
 
 export const MOCK_PRICES: PriceHistory = {
-	b2: mockPrices("Body Armour: 200+ life, res", [90, 84, 86, 72, 65, 68], 1),
-	b4: mockPrices("Time-Lost Diamond", [180, 200, 230, 260], 2),
-	b3: mockPrices("Ring: life, attack speed", [14], 1),
+	b2: mockPrices("b2", [90, 84, 86, 72, 65, 68], 1),
+	b4: mockPrices("b4", [180, 200, 230, 260], 2),
+	b3: mockPrices("b3", [14], 1),
 };

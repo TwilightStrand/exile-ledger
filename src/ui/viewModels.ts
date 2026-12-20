@@ -1,3 +1,4 @@
+import type { ItemIcon } from "../core/itemIcon";
 import type { FolderIcon } from "../core/model";
 import type { PriceSummary } from "../core/priceHistory";
 import type { Game } from "../core/tradeUrl";
@@ -7,6 +8,9 @@ export interface BookmarkView {
 	kind: "bookmark";
 	id: string;
 	title: string;
+	/** The title split into item and mods, when it is still the generated name. */
+	titleParts: { lead: string; rest: string } | null;
+	itemIcon: ItemIcon | null;
 	game: Game;
 	league: string;
 	live: boolean;

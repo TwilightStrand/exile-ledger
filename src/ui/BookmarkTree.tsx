@@ -11,7 +11,7 @@ import {
 import { FOLDER_ICONS, type FolderIcon } from "../core/model";
 import { describePrice } from "../core/priceHistory";
 import { MAX_DEPTH } from "../core/tree";
-import { FOLDER_ICON_COMPONENTS } from "./folderIcons";
+import { FOLDER_ICON_COMPONENTS, ITEM_ICON_COMPONENTS } from "./folderIcons";
 import { useMessages } from "./i18n";
 import {
 	Archive,
@@ -415,6 +415,12 @@ function IconPicker({
 	);
 }
 
+function ItemGlyph({ icon }: { icon: BookmarkView["itemIcon"] }) {
+	if (!icon) return <span class="size-3.5 shrink-0" aria-hidden="true" />;
+	const Icon = ITEM_ICON_COMPONENTS[icon];
+	return <Icon class="size-3.5 shrink-0 text-ledger-faint" />;
+}
+
 const BookmarkRow = memo(function BookmarkRow({
 	bookmark,
 	place,
@@ -491,6 +497,7 @@ const BookmarkRow = memo(function BookmarkRow({
 				aria-keyshortcuts={actions ? KEY_HINT : undefined}
 				onKeyDown={onKeyDown}
 			>
+				<ItemGlyph icon={bookmark.itemIcon} />
 				<RowTitle
 					class={
 						bookmark.done
@@ -498,7 +505,16 @@ const BookmarkRow = memo(function BookmarkRow({
 							: ""
 					}
 				>
-					{bookmark.title}
+					{bookmark.titleParts ? (
+						<>
+							{bookmark.titleParts.lead}
+							<span class={bookmark.done ? "" : "text-ledger-muted"}>
+								{bookmark.titleParts.rest}
+							</span>
+						</>
+					) : (
+						bookmark.title
+					)}
 				</RowTitle>
 				{bookmark.price && (
 					<PriceTrend price={bookmark.price} game={bookmark.game} />

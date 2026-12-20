@@ -48,6 +48,20 @@ function format(
 	return base ?? t.common.anyItem;
 }
 
+/**
+ * Splits a name into the item it is for and the rest, when it starts with the
+ * item part worked out from the query. A name the user typed gets no split.
+ */
+export function splitTitle(
+	title: string,
+	query: TradeQuery | undefined,
+): { lead: string; rest: string } | null {
+	const base = query ? baseOf(query).base : null;
+	if (!base || title.length <= base.length || !title.startsWith(base))
+		return null;
+	return { lead: base, rest: title.slice(base.length) };
+}
+
 /** The mod part of a search's name; null without labels (still loading, off, or failed). */
 export function modPartsOf(
 	query: TradeQuery,
