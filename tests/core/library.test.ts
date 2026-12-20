@@ -9,6 +9,7 @@ import {
 	type SaveInput,
 	saveSearch,
 } from "../../src/core/library";
+import type { Folder } from "../../src/core/model";
 import searchRequest from "../fixtures/trade/poe2-search-request.json";
 
 const DEFAULT_FOLDER_NAME = en.bookmarks.defaultFolder;
@@ -252,5 +253,54 @@ describe("default folder across languages", () => {
 			"Gespeicherte Suchen",
 		);
 		expect(second.library.folders).toHaveLength(1);
+	});
+});
+
+describe("saveSearch into a requested folder", () => {
+	const folder = (
+		id: string,
+		parentId: string | null,
+		game: Folder["game"] = "poe2",
+		archived = false,
+	): Folder => ({
+		id,
+		parentId,
+		name: id,
+		game,
+		order: 0,
+		archived,
+		updatedAt: 0,
+	});
+	const libraryWith = (...folders: Folder[]) => ({
+		...emptyLibrary(),
+		folders,
+	});
+	const save = (library: ReturnType<typeof libraryWith>, folderId: string) =>
+		saveSearch(library, { ...poe2Search, folderId }, { now: 1, newId: ids() });
+
+	it("saves into the requested subfolder", () => {
+		const { bookmark } = save(
+			libraryWith(folder("summoner", null), folder("sceptre", "summoner")),
+			"sceptre",
+		);
+		expect(bookmark.folderId).toBe("sceptre");
+	});
+
+	it.each([
+		["is gone", libraryWith(folder("summoner", null))],
+		["belongs to the other game", libraryWith(folder("sceptre", null, "poe1"))],
+		[
+			"sits under an archived folder",
+			libraryWith(
+				folder("summoner", null, "poe2", true),
+				folder("sceptre", "summoner"),
+			),
+		],
+	])("falls back to Saved searches when the folder %s", (_, library) => {
+		const result = save(library, "sceptre");
+		const target = result.library.folders.find(
+			(f) => f.id === result.bookmark.folderId,
+		);
+		expect(target?.role).toBe("saved-searches");
 	});
 });

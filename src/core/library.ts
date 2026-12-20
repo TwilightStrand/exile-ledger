@@ -49,6 +49,8 @@ export interface SaveInput {
 	query: TradeQuery;
 	searchId: string | null;
 	live: boolean;
+	/** The folder to save into when it is still there, in the same game and not archived. */
+	folderId?: string | null | undefined;
 }
 
 export interface Clock {
@@ -60,7 +62,27 @@ function nextOrder(items: { order: number }[]): number {
 	return items.reduce((max, item) => Math.max(max, item.order + 1), 0);
 }
 
-/** Saves into the game's default root folder, creating it on first use with the given (translated) name. */
+/** Whether a folder and every folder above it are still shown. */
+function isShown(folders: readonly Folder[], id: string): boolean {
+	const byId = new Map(folders.map((f) => [f.id, f]));
+	const seen = new Set<string>();
+	for (
+		let f = byId.get(id);
+		f;
+		f = f.parentId ? byId.get(f.parentId) : undefined
+	) {
+		if (f.archived || seen.has(f.id)) return false;
+		seen.add(f.id);
+		if (f.parentId === null) return true;
+	}
+	return false;
+}
+
+/**
+ * Saves into the requested folder when it is still shown in that game,
+ * otherwise into the game's default root folder, creating it on first use
+ * with the given (translated) name.
+ */
 export function saveSearch(
 	library: Library,
 	input: SaveInput,
@@ -71,7 +93,16 @@ export function saveSearch(
 	const candidates = folders.filter(
 		(f) => f.game === input.game && f.parentId === null && !f.archived,
 	);
+	const requested = input.folderId
+		? folders.find(
+				(f) =>
+					f.id === input.folderId &&
+					f.game === input.game &&
+					isShown(folders, f.id),
+			)
+		: undefined;
 	let folder =
+		requested ??
 		candidates.find((f) => f.role === "saved-searches") ??
 		candidates.find(
 			(f) => f.role === undefined && f.name === en.bookmarks.defaultFolder,

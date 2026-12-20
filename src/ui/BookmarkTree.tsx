@@ -73,6 +73,8 @@ export interface TreeActions {
 	/** Resolves once the folder's share string is on the clipboard. */
 	onShareFolder: (id: string) => Promise<void>;
 	onPlace: (item: DragItem, target: PlaceTarget) => void;
+	/** A bookmark's link was followed, so its folder is the one in use. */
+	onOpen?: (id: string) => void;
 	isCollapsed: (id: string) => boolean;
 	onToggleFolder: (id: string, collapsed: boolean) => void;
 }
@@ -498,6 +500,7 @@ const BookmarkRow = memo(function BookmarkRow({
 					class={`${ROW} text-ledger-text no-underline ${actions?.highlightId === bookmark.id ? "animate-glow" : ""}`}
 					href={bookmark.href}
 					aria-describedby={details.open ? detailsId : undefined}
+					onClick={() => actions?.onOpen?.(bookmark.id)}
 					draggable={false}
 					aria-keyshortcuts={actions ? KEY_HINT : undefined}
 					onKeyDown={onKeyDown}

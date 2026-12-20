@@ -52,7 +52,12 @@ import {
 	setFolderIcon,
 	subtreeIds,
 } from "../core/tree";
-import { DEFAULT_UI_STATE, setCollapsed, type UiState } from "../core/uiState";
+import {
+	DEFAULT_UI_STATE,
+	setCollapsed,
+	setLastFolder,
+	type UiState,
+} from "../core/uiState";
 import {
 	forgetBookmark,
 	forgetBookmarks,
@@ -376,6 +381,18 @@ const PANEL_SHADOW =
 
 const noop = () => {};
 
+function rememberFolder(
+	uiState: Source<UiState>,
+	game: Game,
+	folderId: string,
+): void {
+	uiState.update((state) =>
+		state.lastFolders[game] === folderId
+			? state
+			: setLastFolder(state, game, folderId),
+	);
+}
+
 export interface PanelProps {
 	feed: CaptureFeed;
 	settings: SettingsSource;
@@ -638,6 +655,7 @@ export function Panel({
 		report: writes.report,
 		historyStore,
 		uiStateSource,
+		lastFolders: ui.lastFolders,
 		copyText,
 		navigate,
 		onOpenSettings,
@@ -656,6 +674,8 @@ export function Panel({
 			page,
 			librarySource,
 			report,
+			lastFolders,
+			uiStateSource,
 		} = latest.current;
 		if (!event) return;
 		// Read now: the site may have switched to live search since the last render.
@@ -675,11 +695,13 @@ export function Panel({
 					query,
 					searchId: event.search.searchId,
 					live: currentPage?.location.live ?? false,
+					folderId: lastFolders[event.game],
 				},
 				clock(),
 				t.bookmarks.defaultFolder,
 			);
 			setLastSavedId(saved.bookmark.id);
+			rememberFolder(uiStateSource, event.game, saved.bookmark.folderId);
 			return saved.library;
 		});
 		// The bookmark goes into the search's game; show that game so it is seen.
@@ -884,10 +906,20 @@ export function Panel({
 				const text = encodeShare(await librarySource.load(), id);
 				if (text) await copyText(text);
 			},
-			onPlace: (item, target) =>
-				latest.current.librarySource.update((lib) =>
+			onPlace: (item, target) => {
+				const { librarySource, uiStateSource, game } = latest.current;
+				librarySource.update((lib) =>
 					applyPlace(lib, { ...item, ...target }, latest.current.now()),
-				),
+				);
+				if (item.kind === "bookmark" && target.parentId && game)
+					rememberFolder(uiStateSource, game, target.parentId);
+			},
+			onOpen: (id) => {
+				const { library, uiStateSource } = latest.current;
+				const bookmark = library.bookmarks.find((b) => b.id === id);
+				if (bookmark)
+					rememberFolder(uiStateSource, bookmark.game, bookmark.folderId);
+			},
 			isCollapsed: (id) => collapsed.includes(id),
 			onToggleFolder: (id, isCollapsed) =>
 				latest.current.uiStateSource.update((state) =>
@@ -903,8 +935,16 @@ export function Panel({
 	const historyActions = useMemo<HistoryActions>(
 		() => ({
 			onSave: (id) => {
-				const { historyEntries, librarySource, report, t, labels, prefs } =
-					latest.current;
+				const {
+					historyEntries,
+					librarySource,
+					report,
+					t,
+					labels,
+					prefs,
+					lastFolders,
+					uiStateSource,
+				} = latest.current;
 				const entry = historyEntries.find((h) => h.id === id);
 				if (!entry) return;
 				if (!queryFits(entry.query)) {
@@ -921,11 +961,13 @@ export function Panel({
 							query: entry.query,
 							searchId: entry.searchId,
 							live: false,
+							folderId: lastFolders[entry.game],
 						},
 						clock(),
 						t.bookmarks.defaultFolder,
 					);
 					setLastSavedId(saved.bookmark.id);
+					rememberFolder(uiStateSource, entry.game, saved.bookmark.folderId);
 					return saved.library;
 				});
 			},

@@ -272,6 +272,56 @@ describe("Panel bookmarks", () => {
 		expect(button(root, "Save search")).toBeUndefined();
 	});
 
+	it("saves next to the bookmark last opened", async () => {
+		const opened = saveSearch(
+			{
+				...emptyLibrary(),
+				folders: [
+					{
+						id: "sceptre",
+						parentId: null,
+						name: "Sceptre",
+						game: "poe2",
+						order: 0,
+						archived: false,
+						updatedAt: 0,
+					},
+				],
+			},
+			{
+				game: "poe2",
+				league: "Standard",
+				name: "Rattling Sceptre",
+				query: { query: { type: "Rattling Sceptre" } },
+				searchId: "sceptre-search",
+				live: false,
+				folderId: "sceptre",
+			},
+			{ now: 1, newId: () => `lf${++n}` },
+		);
+		const library = createMemoryLibrary(opened.library);
+		const uiState = createMemorySource<UiState>(DEFAULT_UI_STATE);
+		const root = await mount({
+			feed: capturedFeed(),
+			library,
+			uiState,
+			navigate: () => {},
+		});
+		const link = [...root.querySelectorAll("a")].find((a) =>
+			a.textContent?.startsWith("Rattling Sceptre"),
+		);
+		link?.addEventListener("click", (e) => e.preventDefault());
+		await act(async () => link?.click());
+		expect((await uiState.load()).lastFolders).toEqual({ poe2: "sceptre" });
+
+		await act(async () => button(root, "Save search")?.click());
+
+		const saved = (await library.load()).bookmarks.find(
+			(b) => b.searchId === searchResponse.id,
+		);
+		expect(saved?.folderId).toBe("sceptre");
+	});
+
 	it("links to the query in the open page's league", async () => {
 		const library = createMemoryLibrary();
 		const root = await mount({ feed: capturedFeed(), library });
