@@ -63,4 +63,12 @@ describe("itemIconOf", () => {
 			"gem",
 		);
 	});
+
+	it.each(["armour.towershield", "armour.targe", "armour.crestshield"])(
+		"shows a shield for PoE2's %s category",
+		(option) => {
+			const filters = { type_filters: { filters: { category: { option } } } };
+			expect(itemIconOf({ query: { filters } })).toBe("shield");
+		},
+	);
 });

@@ -49,7 +49,7 @@ export function useHoverPopover(): HoverPopover {
 		const closeOnEscape = (e: KeyboardEvent) => {
 			if (e.key !== "Escape") return;
 			close();
-			dismissed.current = true;
+			dismissed.current = Boolean(anchorRef.current?.querySelector(":focus"));
 		};
 		window.addEventListener("keydown", closeOnEscape, true);
 		return () => {
@@ -69,7 +69,8 @@ export function useHoverPopover(): HoverPopover {
 			},
 			onPointerLeave: () => {
 				pointerInside.current = false;
-				later(false, CLOSE_DELAY_MS);
+				if (anchorRef.current?.querySelector(":focus-visible")) clear();
+				else later(false, CLOSE_DELAY_MS);
 			},
 			onFocusIn: (e) => {
 				if (dismissed.current || !focusVisible(e.target)) return;

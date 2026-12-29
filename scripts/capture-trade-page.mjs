@@ -132,7 +132,7 @@ for (const coins of doc.querySelectorAll(".shopCurrentCoinValue"))
 // kept, so a crafted path cannot read or write outside the folders.
 const CDN_CSS = "https://web.poecdn.com/dist/css/";
 const assets = [];
-const stylesheets = new Map();
+const stylesheets = new Set();
 // The browser writes the folder name URL-encoded (spaces as %20).
 const decoded = (value) => {
 	if (value === null) return null;
@@ -154,9 +154,8 @@ for (const el of doc.querySelectorAll("[href], [src]")) {
 			continue;
 		}
 		if (css) {
-			const served = `${css[1]}.css`;
-			stylesheets.set(file, served);
-			el.setAttribute(attr, `assets/${encodeURIComponent(served)}`);
+			stylesheets.add(file);
+			el.setAttribute(attr, `assets/${encodeURIComponent(file)}`);
 			continue;
 		}
 		assets.push(file);
@@ -217,11 +216,11 @@ const cdnUrls = (css) =>
 			? whole
 			: `url(${quote}${new URL(path, CDN_CSS).href}${quote})`,
 	);
-for (const [file, served] of stylesheets) {
+for (const file of stylesheets) {
 	const from = join(filesDir, file);
 	if (isFile(from))
 		writeFileSync(
-			join(out, "assets", served),
+			join(out, "assets", file),
 			cdnUrls(readFileSync(from, "utf8")),
 		);
 }

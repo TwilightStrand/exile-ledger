@@ -2239,4 +2239,50 @@ describe("Panel bookmark details", () => {
 		});
 		expect(root.querySelector("[role=tooltip]")).toBeNull();
 	});
+
+	const press = (key: string) =>
+		act(async () => {
+			window.dispatchEvent(new KeyboardEvent("keydown", { key }));
+		});
+	const leave = (anchor: Element | null | undefined) =>
+		act(async () => {
+			anchor?.dispatchEvent(new Event("pointerleave"));
+			vi.advanceTimersByTime(500);
+		});
+	const mountAttached = async () => {
+		const root = await mount({
+			library: createMemoryLibrary(ringLibrary().library),
+		});
+		if (!root.isConnected) document.body.append(root);
+		vi.useFakeTimers();
+		return root;
+	};
+
+	it("opens on keyboard focus after Escape closed one the mouse had opened", async () => {
+		const root = await mountAttached();
+		const anchor = await hover(rowOf(root));
+		await press("Escape");
+		await leave(anchor);
+		expect(root.querySelector("[role=tooltip]")).toBeNull();
+		await act(async () => rowOf(root)?.focus());
+		expect(root.querySelector("[role=tooltip]")).not.toBeNull();
+	});
+
+	it("stays while the row has keyboard focus when the pointer passes over it", async () => {
+		const root = await mountAttached();
+		await act(async () => rowOf(root)?.focus());
+		expect(root.querySelector("[role=tooltip]")).not.toBeNull();
+		await leave(await hover(rowOf(root)));
+		expect(root.querySelector("[role=tooltip]")).not.toBeNull();
+	});
+
+	it("stays closed after Escape while focus moves within the row", async () => {
+		const root = await mountAttached();
+		await act(async () => rowOf(root)?.focus());
+		await press("Escape");
+		await act(async () =>
+			rowOf(root)?.parentElement?.querySelector("button")?.focus(),
+		);
+		expect(root.querySelector("[role=tooltip]")).toBeNull();
+	});
 });
