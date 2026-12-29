@@ -2057,4 +2057,19 @@ describe("Panel bookmark details", () => {
 		});
 		expect(root.querySelector("[role=tooltip]")).toBeNull();
 	});
+
+	it("closes on Escape when the mouse opened it and focus is elsewhere on the page", async () => {
+		const root = await mount({
+			library: createMemoryLibrary(ringLibrary().library),
+		});
+		vi.useFakeTimers();
+		await hover(rowOf(root));
+		expect(root.querySelector("[role=tooltip]")).not.toBeNull();
+		await act(async () => {
+			document.body.dispatchEvent(
+				new KeyboardEvent("keydown", { key: "Escape", bubbles: true }),
+			);
+		});
+		expect(root.querySelector("[role=tooltip]")).toBeNull();
+	});
 });

@@ -13,7 +13,6 @@ export interface HoverPopover {
 		onPointerLeave: () => void;
 		onFocusIn: (e: FocusEvent) => void;
 		onFocusOut: (e: FocusEvent) => void;
-		onKeyDown: (e: KeyboardEvent) => void;
 		onDragStart: () => void;
 	};
 	close: () => void;
@@ -40,8 +39,15 @@ export function useHoverPopover(): HoverPopover {
 	useEffect(() => clear, []);
 	useEffect(() => {
 		if (!open) return;
+		const closeOnEscape = (e: KeyboardEvent) => {
+			if (e.key === "Escape") close();
+		};
 		window.addEventListener("scroll", close, true);
-		return () => window.removeEventListener("scroll", close, true);
+		window.addEventListener("keydown", closeOnEscape, true);
+		return () => {
+			window.removeEventListener("scroll", close, true);
+			window.removeEventListener("keydown", closeOnEscape, true);
+		};
 	}, [open]);
 
 	return {
@@ -59,12 +65,6 @@ export function useHoverPopover(): HoverPopover {
 				const next = e.relatedTarget;
 				if (next instanceof Node && anchorRef.current?.contains(next)) return;
 				close();
-			},
-			onKeyDown: (e) => {
-				if (e.key === "Escape" && open) {
-					e.stopPropagation();
-					close();
-				}
 			},
 			onDragStart: close,
 		},
