@@ -1,5 +1,31 @@
 # Changelog
 
+## 0.4.0 - 2026-12-29
+
+#### Bookmark details on hover
+
+Hovering a bookmark for a moment, or tabbing to it, opens a card beside the panel with its whole name, league and state, its price line and everything it searches for. It replaces the browser's plain tooltip on bookmark rows, stays open while the pointer is over it and closes on Escape.
+
+The price line shows the latest cheapest listing, the low and high, and since when it has been tracked. A bookmark with no price yet says how to start tracking it, including that listings in other currencies need Equivalent prices.
+
+The search filters start with the item or text and who may be selling, then each stat group (All of, None of, Count and so on) with its mods and their ranges, then the trade site's filter groups, for example "Item Level ≥ 75" or "Corrupted: No". Names come from the trade site's own lists, so they are in the site's language. Filters and groups you switched off are struck through and marked "off".
+
+#### Item icons and quieter mods on bookmark rows
+
+A bookmark row starts with a small icon for what it searches for, such as a ring, boots or a weapon, worked out from the base type or category. In a name like "Ruby Ring: +120 to maximum Life", the item stays in full tone and the mods after it are muted. A name in your own words is shown as it is.
+
+#### Fractured toggle reads as an action
+
+The Fractured button beside a mod on the current search card looked like it said the mod was fractured. It now shows a plus until you switch it on, and hovering it says what it does, such as "Search +80 to maximum Life as fractured".
+
+#### Game switch opens that game's trade site
+
+Picking PoE1 or PoE2 in the panel header now takes the page to that game's trade site, in the league you last had open there, so the panel and the page show the same game.
+
+#### New bookmarks go to the folder you are using
+
+Save search, and saving from history, used to put every new bookmark in Saved searches. They now go to the folder you last opened a bookmark from, moved a bookmark into or saved into, so a tweaked search lands next to the one it came from. Each game remembers its own folder on this machine. If that folder was deleted or archived, the bookmark goes to Saved searches as before.
+
 ## 0.3.0 - 2026-12-09
 
 #### Oils under an item's anoint
