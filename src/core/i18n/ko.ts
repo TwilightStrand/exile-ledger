@@ -589,6 +589,8 @@ export const ko: Messages = {
 			explicit: "명시적",
 			crafted: "제작",
 			rune: "룬",
+			desecrated: "훼손된",
+			scourge: "스컬지",
 		},
 	},
 	popup: {

@@ -628,6 +628,8 @@ export const es: Messages = {
 			explicit: "explícito",
 			crafted: "fabricado",
 			rune: "runa",
+			desecrated: "profanado",
+			scourge: "azote",
 		},
 	},
 	popup: {

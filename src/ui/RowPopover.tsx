@@ -28,6 +28,7 @@ let closeOpenPopover: (() => void) | null = null;
 export function useHoverPopover(): HoverPopover {
 	const [open, setOpen] = useState(false);
 	const anchorRef = useRef<HTMLDivElement>(null);
+	const pointerInside = useRef(false);
 	const timer = useRef<number | undefined>(undefined);
 	const clear = () => window.clearTimeout(timer.current);
 	const later = (next: boolean, ms: number) => {
@@ -35,6 +36,7 @@ export function useHoverPopover(): HoverPopover {
 		timer.current = window.setTimeout(() => setOpen(next), ms);
 	};
 	const close = () => {
+		pointerInside.current = false;
 		clear();
 		setOpen(false);
 	};
@@ -59,14 +61,21 @@ export function useHoverPopover(): HoverPopover {
 		open,
 		anchorRef,
 		anchorProps: {
-			onPointerEnter: () => later(true, OPEN_DELAY_MS),
-			onPointerLeave: () => later(false, CLOSE_DELAY_MS),
+			onPointerEnter: () => {
+				pointerInside.current = true;
+				later(true, OPEN_DELAY_MS);
+			},
+			onPointerLeave: () => {
+				pointerInside.current = false;
+				later(false, CLOSE_DELAY_MS);
+			},
 			onFocusIn: (e) => {
 				if (!focusVisible(e.target)) return;
 				clear();
 				setOpen(true);
 			},
 			onFocusOut: (e) => {
+				if (pointerInside.current) return;
 				const next = e.relatedTarget;
 				if (next instanceof Node && anchorRef.current?.contains(next)) return;
 				close();
@@ -84,18 +93,21 @@ interface Place {
 }
 
 /** Beside the panel, level with the row; on the side the panel is not on. */
-function placeBeside(anchor: HTMLElement): Place {
+function placeBeside(anchor: HTMLElement, width: number): Place {
 	const row = anchor.getBoundingClientRect();
 	const panel =
 		anchor.closest("#exile-ledger-panel")?.getBoundingClientRect() ?? row;
+	const windowWidth = document.documentElement.clientWidth;
+	const inWindow = (offset: number) =>
+		Math.max(GAP_PX, Math.min(offset, windowWidth - width - GAP_PX));
 	const side = anchor.closest("[data-side]")?.getAttribute("data-side");
 	return side === "right"
 		? {
 				top: row.top,
 				left: null,
-				right: document.documentElement.clientWidth - panel.left + GAP_PX,
+				right: inWindow(windowWidth - panel.left + GAP_PX),
 			}
-		: { top: row.top, left: panel.right + GAP_PX, right: null };
+		: { top: row.top, left: inWindow(panel.right + GAP_PX), right: null };
 }
 
 function scrolledOutOf(scroller: Element, row: HTMLElement): boolean {
@@ -127,7 +139,7 @@ export function RowPopover({
 		// The top layer escapes the list's scroll box and any transformed parent.
 		if (typeof el.showPopover === "function") el.showPopover();
 		const update = () => {
-			const beside = placeBeside(anchor);
+			const beside = placeBeside(anchor, el.offsetWidth);
 			const room = window.innerHeight - GAP_PX - el.offsetHeight;
 			setPlace({
 				...beside,

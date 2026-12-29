@@ -2159,4 +2159,58 @@ describe("Panel bookmark details", () => {
 		});
 		expect((await uiState.load()).lastFolders.poe2).toBe(bookmark.folderId);
 	});
+
+	it("stays while the pointer is on it when a click in its text takes focus off the row", async () => {
+		const root = await mount({
+			library: createMemoryLibrary(ringLibrary().library),
+		});
+		vi.useFakeTimers();
+		const link = rowOf(root);
+		const anchor = await hover(link);
+		const blur = () =>
+			act(async () => {
+				link?.dispatchEvent(new FocusEvent("focusout", { bubbles: true }));
+			});
+		await blur();
+		expect(root.querySelector("[role=tooltip]")).not.toBeNull();
+		await act(async () => {
+			anchor?.dispatchEvent(new Event("pointerleave"));
+			vi.advanceTimersByTime(500);
+		});
+		expect(root.querySelector("[role=tooltip]")).toBeNull();
+	});
+
+	it("says in words that a mod is off and shows no chip for an import without a league", async () => {
+		const { library } = saveSearch(
+			emptyLibrary(),
+			{
+				game: "poe2",
+				league: "",
+				name: "Ruby Ring: life",
+				query: {
+					query: {
+						stats: [
+							{
+								type: "and",
+								filters: [{ id: "explicit.life", disabled: true }],
+							},
+						],
+					},
+				},
+				searchId: "ring",
+				live: false,
+			},
+			{ now: 1, newId: () => `bl${++n}` },
+		);
+		const root = await mount({ library: createMemoryLibrary(library) });
+		vi.useFakeTimers();
+		await hover(rowOf(root));
+		const card = root.querySelector("[role=tooltip]");
+		expect(card?.textContent).toContain("explicit.life (off)");
+		expect(
+			[...(card?.querySelectorAll("span") ?? [])].filter(
+				(span) => span.textContent === "",
+			),
+		).toEqual([]);
+	});
 });

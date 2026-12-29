@@ -47,4 +47,11 @@ describe("itemIconOf", () => {
 	it.each(["constructor", "__proto__"])("has no icon for %s", (type) => {
 		expect(itemIconOf({ query: { type } })).toBeNull();
 	});
+
+	it.each(["Waystone (Tier 15)", "Map (Tier 16)"])(
+		"shows a map for %s, past its tier",
+		(type) => {
+			expect(itemIconOf({ query: { type } })).toBe("map");
+		},
+	);
 });

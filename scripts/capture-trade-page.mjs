@@ -148,7 +148,7 @@ for (const el of doc.querySelectorAll("[href], [src]")) {
 		const at = value?.indexOf(`${filesFolder}/`) ?? -1;
 		if (!value || at < 0) continue;
 		const file = basename(value.slice(at + filesFolder.length + 1));
-		const css = file.match(/^([\w.-]+?)_\w+\.css$/);
+		const css = file.match(/^([\w.-]+?)(?:_\w+)?\.css$/);
 		if (css && !isFile(join(filesDir, file))) {
 			el.setAttribute(attr, `${CDN_CSS}${css[1]}.css`);
 			continue;

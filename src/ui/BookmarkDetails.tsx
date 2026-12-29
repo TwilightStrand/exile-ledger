@@ -153,6 +153,7 @@ export function FilterSection({
 											· {t.builds.kinds[line.kind]}
 										</span>
 									)}
+									{line.off && ` (${t.rowDetails.off})`}
 								</span>
 								{line.value && (
 									<span class="shrink-0 tabular-nums text-ledger-muted">
@@ -181,7 +182,7 @@ export function BookmarkDetails({
 		<>
 			<SearchName title={bookmark.title} parts={bookmark.titleParts} />
 			<div class="mt-2 flex flex-wrap gap-1.5">
-				<Chip>{bookmark.league}</Chip>
+				{bookmark.league && <Chip>{bookmark.league}</Chip>}
 				{bookmark.live && <Chip>{t.common.liveSearch}</Chip>}
 				{watched && <Chip>{t.rowDetails.watched}</Chip>}
 				{bookmark.done && <Chip>{t.bookmarks.done}</Chip>}

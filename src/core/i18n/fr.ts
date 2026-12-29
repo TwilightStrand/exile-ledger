@@ -615,6 +615,8 @@ export const fr: Messages = {
 			explicit: "explicite",
 			crafted: "artisanal",
 			rune: "rune",
+			desecrated: "profané",
+			scourge: "fléau",
 		},
 	},
 	popup: {

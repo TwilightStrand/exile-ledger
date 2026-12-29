@@ -152,6 +152,8 @@ function categoryIcon(id: string): ItemIcon | null {
 	return null;
 }
 
+const TIER_SUFFIX = /\s*\([^)]*\)\s*$/;
+
 function baseTypeOf(query: TradeQuery): string | undefined {
 	const type = query.query.type;
 	return typeof type === "string" ? type : type?.option;
@@ -160,7 +162,12 @@ function baseTypeOf(query: TradeQuery): string | undefined {
 /** A picture of what the search is for, from its base type or category; null when unsure. */
 export function itemIconOf(query: TradeQuery): ItemIcon | null {
 	const base = baseTypeOf(query);
-	const word = base?.trim().split(/\s+/).at(-1)?.toLowerCase();
+	const word = base
+		?.replace(TIER_SUFFIX, "")
+		.trim()
+		.split(/\s+/)
+		.at(-1)
+		?.toLowerCase();
 	const fromBase = word ? iconIn(BASE_WORD_ICONS, word) : undefined;
 	if (fromBase) return fromBase;
 	const category = v.safeParse(CategoryFilter, query.query.filters);

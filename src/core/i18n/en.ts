@@ -608,6 +608,8 @@ export const en = {
 			explicit: "explicit",
 			crafted: "crafted",
 			rune: "rune",
+			desecrated: "desecrated",
+			scourge: "scourge",
 		},
 	},
 	popup: {

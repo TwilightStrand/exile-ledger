@@ -625,6 +625,8 @@ export const ru: Messages = {
 			explicit: "явное",
 			crafted: "ремесленное",
 			rune: "руна",
+			desecrated: "осквернённое",
+			scourge: "скверна",
 		},
 	},
 	popup: {

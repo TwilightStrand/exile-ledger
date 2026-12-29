@@ -259,4 +259,22 @@ describe("summarizeQuery", () => {
 		expect(anoint(27163)).toEqual([["Allocates Arcane Will", null]]);
 		expect(anoint(1)).toEqual([["Allocates #", "1"]]);
 	});
+
+	it.each(["desecrated", "scourge", "fractured", "crafted"] as const)(
+		"marks a %s mod, whose text is the same as the explicit one",
+		(kind) => {
+			const [group] = summarizeQuery(
+				{
+					query: {
+						stats: [
+							{ type: "and", filters: [{ id: `${kind}.stat_3299347043` }] },
+						],
+					},
+				},
+				null,
+				null,
+			);
+			expect(group?.lines[0]?.kind).toBe(kind);
+		},
+	);
 });
