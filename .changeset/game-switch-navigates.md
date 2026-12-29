@@ -1,5 +1,5 @@
 ---
-exile-ledger: patch
+exile-ledger: minor
 ---
 
 #### Game switch opens that game's trade site

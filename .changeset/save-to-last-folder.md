@@ -1,5 +1,5 @@
 ---
-exile-ledger: patch
+exile-ledger: minor
 ---
 
 #### New bookmarks go to the folder you are using
