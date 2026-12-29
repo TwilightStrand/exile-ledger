@@ -88,6 +88,7 @@ async function mount(overrides: Partial<PanelProps> = {}) {
 		settings: createMemorySettings(),
 		library: createMemoryLibrary(),
 		page: pageAt(POE2_PAGE),
+		navigate: () => {},
 		now: () => 1000,
 		newId: () => `id${++n}`,
 		...overrides,
@@ -1504,6 +1505,38 @@ describe("Panel game switch", () => {
 		expect(new URL(link?.href ?? "").pathname).toBe("/trade/search/Covens");
 		// The open page's league is remembered for its own game.
 		expect((await uiState.load()).leagues.poe2).toBe("Dawn");
+	});
+
+	it("opens the other game's trade site in the league last open there", async () => {
+		const visited: string[] = [];
+		const uiState = createMemorySource<UiState>({
+			...DEFAULT_UI_STATE,
+			leagues: { poe1: "Covens" },
+		});
+		const root = await mount({
+			library: twoGames(),
+			uiState,
+			navigate: (href) => visited.push(href),
+		});
+		await act(async () => gameRadio(root, "poe1")?.click());
+		expect(visited).toEqual([
+			"https://www.pathofexile.com/trade/search/Covens",
+		]);
+		await act(async () => gameRadio(root, "poe2")?.click());
+		expect(visited).toHaveLength(1);
+	});
+
+	it("only switches the lists off the trade site, where there is no page to move", async () => {
+		const visited: string[] = [];
+		const root = await mount({
+			library: twoGames(),
+			page: () => null,
+			feed: capturedFeed(),
+			navigate: (href) => visited.push(href),
+		});
+		await act(async () => gameRadio(root, "poe1")?.click());
+		expect(visited).toEqual([]);
+		expect(treeText(root)).toContain("Tabula Rasa");
 	});
 
 	it("shows the search's game again after saving it", async () => {

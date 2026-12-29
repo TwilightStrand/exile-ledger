@@ -41,7 +41,7 @@ import {
 } from "../core/settings";
 import { createMemorySource, type Source } from "../core/source";
 import { OFF_STATUS, type SyncStatus } from "../core/syncEngine";
-import type { Game, ParsedTradeUrl } from "../core/tradeUrl";
+import { type Game, gameHomeHref, type ParsedTradeUrl } from "../core/tradeUrl";
 import {
 	changeFolderLeague,
 	createFolder,
@@ -562,6 +562,12 @@ export function Panel({
 		setPicked(null);
 	}
 	const game: Game | null = picked ?? pageGame;
+	const pickGame = (next: Game) => {
+		setPicked(next);
+		const here = page();
+		if (!here || here.location.game === next) return;
+		navigate(gameHomeHref(here.origin, next, ui.leagues[next]));
+	};
 	const openLeague = currentPage?.location.league ?? "";
 	const openGame = currentPage?.location.game ?? null;
 	useEffect(() => {
@@ -1071,7 +1077,7 @@ export function Panel({
 							<h1 class="min-w-0 truncate font-display text-[17px] tracking-[0.04em] text-ledger-gold-bright">
 								{t.app.name}
 							</h1>
-							<GameSwitch class="ml-auto" game={game} onChange={setPicked} />
+							<GameSwitch class="ml-auto" game={game} onChange={pickGame} />
 							<button
 								type="button"
 								class="grid size-7 shrink-0 place-items-center rounded text-ledger-muted transition-colors hover:bg-ledger-raised hover:text-ledger-gold focus-visible:outline-2 focus-visible:outline-ledger-gold"

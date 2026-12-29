@@ -99,3 +99,23 @@ export function buildTradeUrl(
 	if (withQuery) url.searchParams.set("q", JSON.stringify(options.query));
 	return url.toString();
 }
+
+/**
+ * Where switching to a game takes the page: its search in the league last
+ * open there, or the game's trade home, which sends on to the current league.
+ */
+export function gameHomeHref(
+	origin: string,
+	game: Game,
+	league: string | undefined,
+): string {
+	if (!league) return new URL(`/${GAME_PATHS[game]}`, origin).toString();
+	return buildTradeUrl(origin, {
+		game,
+		type: "search",
+		realm: game === "poe2" ? "poe2" : null,
+		league,
+		searchId: null,
+		live: false,
+	});
+}
