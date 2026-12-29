@@ -260,7 +260,7 @@ describe("summarizeQuery", () => {
 		expect(anoint(1)).toEqual([["Allocates #", "1"]]);
 	});
 
-	it.each(["desecrated", "scourge", "fractured", "crafted"] as const)(
+	it.each(["desecrated", "scourge", "pseudo", "fractured", "crafted"] as const)(
 		"marks a %s mod, whose text is the same as the explicit one",
 		(kind) => {
 			const [group] = summarizeQuery(

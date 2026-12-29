@@ -182,4 +182,13 @@ describe("gameHomeHref", () => {
 			"https://ru.pathofexile.com/trade2",
 		);
 	});
+
+	it("moves from Korea's PoE2-only host to the one that serves both games", () => {
+		expect(gameHomeHref("https://poe2.kakaogames.com", "poe2", undefined)).toBe(
+			"https://poe.kakaogames.com/trade2",
+		);
+		expect(gameHomeHref("https://poe2.kakaogames.com", "poe1", "Dawn")).toBe(
+			"https://poe.kakaogames.com/trade/search/Dawn",
+		);
+	});
 });

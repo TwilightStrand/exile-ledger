@@ -100,6 +100,13 @@ export function buildTradeUrl(
 	return url.toString();
 }
 
+const KOREAN_POE2_ONLY_ORIGIN = "https://poe2.kakaogames.com";
+const KOREAN_BOTH_GAMES_ORIGIN = "https://poe.kakaogames.com";
+
+function originWithBothGames(origin: string): string {
+	return origin === KOREAN_POE2_ONLY_ORIGIN ? KOREAN_BOTH_GAMES_ORIGIN : origin;
+}
+
 /**
  * Where switching to a game takes the page: its search in the league last
  * open there, or the game's trade home, which sends on to the current league.
@@ -109,8 +116,9 @@ export function gameHomeHref(
 	game: Game,
 	league: string | undefined,
 ): string {
-	if (!league) return new URL(`/${GAME_PATHS[game]}`, origin).toString();
-	return buildTradeUrl(origin, {
+	const site = originWithBothGames(origin);
+	if (!league) return new URL(`/${GAME_PATHS[game]}`, site).toString();
+	return buildTradeUrl(site, {
 		game,
 		type: "search",
 		realm: game === "poe2" ? "poe2" : null,

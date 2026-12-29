@@ -54,4 +54,13 @@ describe("itemIconOf", () => {
 			expect(itemIconOf({ query: { type } })).toBe("map");
 		},
 	);
+
+	it("shows a gem for a skill gem named after a shield", () => {
+		const filters = {
+			type_filters: { filters: { category: { option: "gem.activegem" } } },
+		};
+		expect(itemIconOf({ query: { type: "Tempest Shield", filters } })).toBe(
+			"gem",
+		);
+	});
 });

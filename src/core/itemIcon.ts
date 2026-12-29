@@ -159,18 +159,22 @@ function baseTypeOf(query: TradeQuery): string | undefined {
 	return typeof type === "string" ? type : type?.option;
 }
 
+function searchedCategoryIcon(query: TradeQuery): ItemIcon | null {
+	const category = v.safeParse(CategoryFilter, query.query.filters);
+	if (!category.success || category.output.type_filters.disabled) return null;
+	return categoryIcon(category.output.type_filters.filters.category.option);
+}
+
 /** A picture of what the search is for, from its base type or category; null when unsure. */
 export function itemIconOf(query: TradeQuery): ItemIcon | null {
-	const base = baseTypeOf(query);
-	const word = base
+	const fromCategory = searchedCategoryIcon(query);
+	if (fromCategory === "gem") return fromCategory;
+	const word = baseTypeOf(query)
 		?.replace(TIER_SUFFIX, "")
 		.trim()
 		.split(/\s+/)
 		.at(-1)
 		?.toLowerCase();
 	const fromBase = word ? iconIn(BASE_WORD_ICONS, word) : undefined;
-	if (fromBase) return fromBase;
-	const category = v.safeParse(CategoryFilter, query.query.filters);
-	if (!category.success || category.output.type_filters.disabled) return null;
-	return categoryIcon(category.output.type_filters.filters.category.option);
+	return fromBase ?? fromCategory;
 }

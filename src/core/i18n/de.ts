@@ -611,7 +611,8 @@ export const de: Messages = {
 			crafted: "hergestellt",
 			rune: "Rune",
 			desecrated: "entweiht",
-			scourge: "Geißel",
+			scourge: "Scourge",
+			pseudo: "Pseudo",
 		},
 	},
 	popup: {

@@ -11,6 +11,7 @@ export const MOD_KINDS = [
 	"rune",
 	"desecrated",
 	"scourge",
+	"pseudo",
 ] as const;
 export type ModKind = (typeof MOD_KINDS)[number];
 

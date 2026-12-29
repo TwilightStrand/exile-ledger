@@ -567,6 +567,7 @@ export const zh: Messages = {
 			rune: "符文",
 			desecrated: "亵渎",
 			scourge: "天灾",
+			pseudo: "伪属性",
 		},
 	},
 	popup: {

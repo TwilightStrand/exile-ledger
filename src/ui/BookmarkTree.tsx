@@ -452,7 +452,10 @@ const BookmarkRow = memo(function BookmarkRow({
 		details.close();
 		setMode(next);
 	};
-	const opened = () => actions?.onOpen?.(bookmark.id);
+	const opened = () => {
+		details.close();
+		actions?.onOpen?.(bookmark.id);
+	};
 
 	if (mode === "rename" && actions) {
 		return (

@@ -29,6 +29,7 @@ export function useHoverPopover(): HoverPopover {
 	const [open, setOpen] = useState(false);
 	const anchorRef = useRef<HTMLDivElement>(null);
 	const pointerInside = useRef(false);
+	const dismissed = useRef(false);
 	const timer = useRef<number | undefined>(undefined);
 	const clear = () => window.clearTimeout(timer.current);
 	const later = (next: boolean, ms: number) => {
@@ -46,13 +47,13 @@ export function useHoverPopover(): HoverPopover {
 		closeOpenPopover?.();
 		closeOpenPopover = close;
 		const closeOnEscape = (e: KeyboardEvent) => {
-			if (e.key === "Escape") close();
+			if (e.key !== "Escape") return;
+			close();
+			dismissed.current = true;
 		};
-		window.addEventListener("scroll", close, true);
 		window.addEventListener("keydown", closeOnEscape, true);
 		return () => {
 			if (closeOpenPopover === close) closeOpenPopover = null;
-			window.removeEventListener("scroll", close, true);
 			window.removeEventListener("keydown", closeOnEscape, true);
 		};
 	}, [open]);
@@ -63,6 +64,7 @@ export function useHoverPopover(): HoverPopover {
 		anchorProps: {
 			onPointerEnter: () => {
 				pointerInside.current = true;
+				dismissed.current = false;
 				later(true, OPEN_DELAY_MS);
 			},
 			onPointerLeave: () => {
@@ -70,14 +72,15 @@ export function useHoverPopover(): HoverPopover {
 				later(false, CLOSE_DELAY_MS);
 			},
 			onFocusIn: (e) => {
-				if (!focusVisible(e.target)) return;
+				if (dismissed.current || !focusVisible(e.target)) return;
 				clear();
 				setOpen(true);
 			},
 			onFocusOut: (e) => {
-				if (pointerInside.current) return;
 				const next = e.relatedTarget;
 				if (next instanceof Node && anchorRef.current?.contains(next)) return;
+				dismissed.current = false;
+				if (pointerInside.current) return;
 				close();
 			},
 			onDragStartCapture: close,
@@ -110,6 +113,10 @@ function placeBeside(anchor: HTMLElement, width: number): Place {
 		: { top: row.top, left: inWindow(panel.right + GAP_PX), right: null };
 }
 
+function samePlace(a: Place, b: Place): boolean {
+	return a.top === b.top && a.left === b.left && a.right === b.right;
+}
+
 function scrolledOutOf(scroller: Element, row: HTMLElement): boolean {
 	const view = scroller.getBoundingClientRect();
 	const rect = row.getBoundingClientRect();
@@ -138,29 +145,29 @@ export function RowPopover({
 		if (!el || !anchor) return;
 		// The top layer escapes the list's scroll box and any transformed parent.
 		if (typeof el.showPopover === "function") el.showPopover();
-		const update = () => {
+		const follow = () => {
 			const beside = placeBeside(anchor, el.offsetWidth);
 			const room = window.innerHeight - GAP_PX - el.offsetHeight;
-			setPlace({
+			const next = {
 				...beside,
 				top: Math.max(GAP_PX, Math.min(beside.top, room)),
-			});
+			};
+			setPlace((prev) => (prev && samePlace(prev, next) ? prev : next));
 		};
-		update();
+		follow();
+		let frame = requestAnimationFrame(function onFrame() {
+			follow();
+			frame = requestAnimationFrame(onFrame);
+		});
 		const shadowRoot = anchor.getRootNode();
 		const onScroll = (e: Event) => {
 			if (!(e.target instanceof Element) || el.contains(e.target)) return;
 			if (scrolledOutOf(e.target, anchor)) closeRef.current();
-			else update();
 		};
-		const resized = new ResizeObserver(update);
-		resized.observe(el);
 		shadowRoot.addEventListener("scroll", onScroll, true);
-		window.addEventListener("resize", update);
 		return () => {
-			resized.disconnect();
+			cancelAnimationFrame(frame);
 			shadowRoot.removeEventListener("scroll", onScroll, true);
-			window.removeEventListener("resize", update);
 		};
 	}, [anchorRef]);
 
@@ -170,7 +177,7 @@ export function RowPopover({
 			id={id}
 			role="tooltip"
 			popover="manual"
-			class="fixed m-0 max-h-[70vh] w-72 overflow-y-auto rounded-md border border-ledger-border bg-ledger-surface p-3 text-left text-[12px] leading-[18px] text-ledger-text shadow-[0_8px_24px_rgb(0_0_0/0.45)]"
+			class="fixed m-0 max-h-[70vh] w-72 overflow-y-auto overscroll-contain rounded-md border border-ledger-border bg-ledger-surface p-3 text-left text-[12px] leading-[18px] text-ledger-text shadow-[0_8px_24px_rgb(0_0_0/0.45)]"
 			style={{
 				inset: "auto",
 				top: `${place?.top ?? 0}px`,

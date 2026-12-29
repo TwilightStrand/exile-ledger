@@ -2213,4 +2213,30 @@ describe("Panel bookmark details", () => {
 			),
 		).toEqual([]);
 	});
+
+	it("stays when the page behind it scrolls, as the panel does not move", async () => {
+		const root = await mount({
+			library: createMemoryLibrary(ringLibrary().library),
+		});
+		vi.useFakeTimers();
+		await hover(rowOf(root));
+		await act(async () => {
+			document.dispatchEvent(new Event("scroll"));
+		});
+		expect(root.querySelector("[role=tooltip]")).not.toBeNull();
+	});
+
+	it("closes when its bookmark is opened, so Back does not restore it open", async () => {
+		const root = await mount({
+			library: createMemoryLibrary(ringLibrary().library),
+		});
+		vi.useFakeTimers();
+		await hover(rowOf(root));
+		await act(async () => {
+			rowOf(root)?.dispatchEvent(
+				new MouseEvent("click", { bubbles: true, cancelable: true }),
+			);
+		});
+		expect(root.querySelector("[role=tooltip]")).toBeNull();
+	});
 });

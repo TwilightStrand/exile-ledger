@@ -631,6 +631,7 @@ export const pl: Messages = {
 			rune: "runa",
 			desecrated: "zbezczeszczony",
 			scourge: "plaga",
+			pseudo: "pseudo",
 		},
 	},
 	popup: {
