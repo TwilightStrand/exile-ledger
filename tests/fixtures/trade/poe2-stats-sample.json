@@ -1,0 +1,82 @@
+{
+	"result": [
+		{
+			"id": "pseudo",
+			"label": "Pseudo",
+			"entries": [
+				{
+					"id": "pseudo.pseudo_total_life",
+					"text": "+# total maximum Life",
+					"type": "pseudo"
+				}
+			]
+		},
+		{
+			"id": "explicit",
+			"label": "Explicit",
+			"entries": [
+				{
+					"id": "explicit.stat_3299347043",
+					"text": "# to maximum Life",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_4220027924",
+					"text": "#% to Cold Resistance",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_3372524247",
+					"text": "#% to Fire Resistance",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_1671376347",
+					"text": "#% to Lightning Resistance",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_3261801346",
+					"text": "# to Dexterity",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_1509134228",
+					"text": "#% increased Physical Damage",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_681332047",
+					"text": "#% increased Attack Speed",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_1202301673",
+					"text": "# to Level of all Projectile Skills",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_1839076647",
+					"text": "#% increased Projectile Damage",
+					"type": "explicit"
+				},
+				{
+					"id": "explicit.stat_3885405204",
+					"text": "Bow Attacks fire # additional Arrows",
+					"type": "explicit"
+				}
+			]
+		},
+		{
+			"id": "fractured",
+			"label": "Fractured",
+			"entries": [
+				{
+					"id": "fractured.stat_3299347043",
+					"text": "# to maximum Life",
+					"type": "fractured"
+				}
+			]
+		}
+	]
+}
