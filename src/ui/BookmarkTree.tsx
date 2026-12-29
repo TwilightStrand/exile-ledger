@@ -168,8 +168,10 @@ function useRowDragLook(drag: DragStore, id: string): RowDragLook {
 /** How long a collapsing folder keeps its rows, so the close transition can play. */
 const COLLAPSE_MS = 250;
 
-const ROW =
-	"flex h-8 w-full items-center gap-2 rounded px-2 text-left text-[13px] compact:h-6 compact:text-[12px] transition-colors hover:bg-ledger-raised focus-visible:outline-2 focus-visible:outline-ledger-gold";
+const ROW_BASE =
+	"flex h-8 w-full items-center rounded px-2 text-left text-[13px] compact:h-6 compact:text-[12px] transition-colors hover:bg-ledger-raised focus-visible:outline-2 focus-visible:outline-ledger-gold";
+const ROW = `${ROW_BASE} gap-2`;
+const BOOKMARK_ROW = `${ROW_BASE} gap-1.5`;
 
 const ICON_BUTTON =
 	"grid size-6 shrink-0 place-items-center rounded text-ledger-faint transition-colors hover:bg-ledger-border hover:text-ledger-text focus-visible:outline-2 focus-visible:outline-ledger-gold";
@@ -497,7 +499,7 @@ const BookmarkRow = memo(function BookmarkRow({
 		<div ref={details.anchorRef} {...details.anchorProps}>
 			<div class={`group relative rounded ${stateClass}`} {...props}>
 				<a
-					class={`${ROW} text-ledger-text no-underline ${actions?.highlightId === bookmark.id ? "animate-glow" : ""}`}
+					class={`${BOOKMARK_ROW} text-ledger-text no-underline ${actions?.highlightId === bookmark.id ? "animate-glow" : ""}`}
 					href={bookmark.href}
 					aria-describedby={details.open ? detailsId : undefined}
 					onClick={() => actions?.onOpen?.(bookmark.id)}
@@ -993,7 +995,7 @@ const TreeLevel = memo(function TreeLevel({
 	return (
 		<ul
 			class={
-				nested ? "ml-[15px] border-l border-ledger-border pl-1.5" : undefined
+				nested ? "ml-[15px] border-l border-ledger-border pl-0.5" : undefined
 			}
 		>
 			{nodes.map((node) =>
