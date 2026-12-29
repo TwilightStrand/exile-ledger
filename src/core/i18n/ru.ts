@@ -188,6 +188,26 @@ export const ru: Messages = {
 		) =>
 			`Дешевле всего ${latest}${previous ? `, было ${previous}` : ""}; минимум ${low}, максимум ${high} с ${since}`,
 	},
+	rowDetails: {
+		filters: "Фильтры поиска",
+		off: "выкл.",
+		statGroups: {
+			and: "Все",
+			not: "Ни одного",
+			if: "Если есть",
+			count: (range: string | null) => `Количество${range ? ` ${range}` : ""}`,
+			weight: (range: string | null) =>
+				`Взвешенная сумма${range ? ` ${range}` : ""}`,
+		},
+		cheapest: "Самое дешёвое предложение",
+		low: "Минимум",
+		high: "Максимум",
+		watched: "Отслеживается",
+		tracked: (since: string, visits: number) =>
+			`С ${since}, ${plural(locale, visits, { one: `${visits} посещение`, few: `${visits} посещения`, many: `${visits} посещений`, other: `${visits} посещения` })}`,
+		noPrice:
+			"Цены пока нет. Откройте эту закладку с сортировкой по цене, и самое дешёвое предложение сохранится здесь. Для предложений в других валютах включите «Эквивалентные цены» в настройках.",
+	},
 	history: {
 		emptyTitle: "Истории пока нет",
 		emptyBody:
@@ -605,6 +625,9 @@ export const ru: Messages = {
 			explicit: "явное",
 			crafted: "ремесленное",
 			rune: "руна",
+			desecrated: "очернённое",
+			scourge: "нашествие",
+			pseudo: "псевдо",
 		},
 	},
 	popup: {

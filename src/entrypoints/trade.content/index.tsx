@@ -20,7 +20,7 @@ import {
 import type { Settings } from "../../core/settings";
 import { isTradePage, TRADE_MATCHES } from "../../core/sites";
 import { createMemorySource } from "../../core/source";
-import { parseTradeUrl } from "../../core/tradeUrl";
+import { type Game, parseTradeUrl } from "../../core/tradeUrl";
 import {
 	listingWatcherFrom,
 	toggleListingWatch,
@@ -55,7 +55,10 @@ import { historyEntryFrom } from "../../trade/recordHistory";
 import { priceRecordFor, priceRecordKey } from "../../trade/recordPrice";
 import { applyReserve, createReserver } from "../../trade/reserve";
 import { annotateResults } from "../../trade/resultHelpers";
-import { createStatLabelLoader } from "../../trade/statLabels";
+import {
+	createFilterLabelLoader,
+	createStatLabelLoader,
+} from "../../trade/statLabels";
 import { installTildePrefix } from "../../trade/tildePrefix";
 import { createTitleKeeper } from "../../trade/titleKeeper";
 import { syncWatchButtons } from "../../trade/watchButtons";
@@ -80,6 +83,11 @@ export default defineContentScript({
 
 		const feed = createCaptureFeed();
 		const statLabels = createStatLabelLoader(location.origin);
+		const filterLabels = createFilterLabelLoader(location.origin);
+		const loadSiteLabels = (game: Game, stats: boolean) => {
+			filterLabels.load(game).catch(() => {});
+			if (stats) statLabels.load(game).catch(() => {});
+		};
 		let labels: StatLabelsByGame = {};
 		type SearchEvent = Extract<CaptureEvent, { kind: "search" }>;
 		const labelsFor = (event: SearchEvent): Promise<StatLabels | null> =>
@@ -357,6 +365,8 @@ export default defineContentScript({
 							history={browserHistory}
 							priceHistory={browserPriceHistory}
 							statLabels={statLabels.source}
+							filterLabels={filterLabels.source}
+							loadLabels={loadSiteLabels}
 							syncStatus={browserSyncStatus}
 							pins={pins}
 							watchers={browserWatchers}

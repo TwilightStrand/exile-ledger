@@ -14,9 +14,11 @@ Exile Ledger does not collect, sell or share any data. It has no analytics, trac
 
 On the Path of Exile trade site, the extension reads the search requests and results the page itself makes, to fill in the panel, record history and highlight mods. It does not read cookies or your session.
 
+To show mods and filters by name, it fetches the trade site's public stat and filter lists from the trade page you have open. Your browser sends these requests like the page's own, including your login cookie for that site. They say which game the list is for and nothing about your searches or bookmarks.
+
 ## Watchers
 
-If you watch a listing or a search and allow access to the trade site, the extension checks them in the background: it repeats the watched search, or fetches the watched listings, through the official trade API, on the schedule you set and within the rate limits GGG publishes. Your browser sends these requests to the trade site the same way it sends the page's own, including your login cookie for that site; the extension never reads that cookie or sends anything to any other place. Without watchers, or without that access, the extension sends no requests to the trade site on its own.
+If you watch a listing or a search and allow access to the trade site, the extension checks them in the background: it repeats the watched search, or fetches the watched listings, through the official trade API, on the schedule you set and within the rate limits GGG publishes. Your browser sends these requests to the trade site the same way it sends the page's own, including your login cookie for that site; the extension never reads that cookie or sends anything to any other place. Without watchers, or without that access, the only requests the extension makes to the trade site on its own are for the lists described under What it reads.
 
 If you turn on notifications and allow them, watcher changes are shown as notifications by your browser. Nothing about them leaves your machine.
 

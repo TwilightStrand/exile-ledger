@@ -1,6 +1,7 @@
-import { titleOfQuery } from "../core/describe";
+import { splitTitle, titleOfQuery } from "../core/describe";
 import { type HistoryEntry, historyFor } from "../core/history";
 import { en, type Messages } from "../core/i18n";
+import { itemIconOf } from "../core/itemIcon";
 import { bookmarkTree, type FolderNode } from "../core/library";
 import type { Library } from "../core/model";
 import { bookmarkHref, bookmarkMarket } from "../core/openUrl";
@@ -34,11 +35,14 @@ export function libraryView(
 					kind: "bookmark",
 					id: b.id,
 					title: b.name,
+					titleParts: splitTitle(b.name, b.query),
+					itemIcon: b.query ? itemIconOf(b.query) : null,
 					game: b.game,
 					league: b.league,
 					live: b.live,
 					done: b.done ?? false,
 					watchable: b.query !== undefined,
+					query: b.query ?? null,
 					href: page ? bookmarkHref(b, page, leagues) : "#",
 					price: summarize(
 						prices[b.id] ?? [],

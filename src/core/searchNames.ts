@@ -6,13 +6,34 @@ import type { Game } from "./tradeUrl";
 /** Stat id to the trade site's text for it, e.g. "explicit.stat_328541901" to "+# to Intelligence". */
 export type StatLabels = ReadonlyMap<string, string>;
 
-const StatListSchema = v.object({
-	result: v.array(
+const StatOptionsSchema = v.looseObject({
+	options: v.array(
 		v.looseObject({
-			entries: v.array(v.looseObject({ id: v.string(), text: v.string() })),
+			id: v.union([v.string(), v.number()]),
+			text: v.string(),
 		}),
 	),
 });
+
+const StatListSchema = v.object({
+	result: v.array(
+		v.looseObject({
+			entries: v.array(
+				v.looseObject({
+					id: v.string(),
+					text: v.string(),
+					option: v.fallback(v.optional(StatOptionsSchema), undefined),
+				}),
+			),
+		}),
+	),
+});
+
+export function statOptionId(statId: string, option: string | number): string {
+	return `${statId}|${option}`;
+}
+
+const oneLine = (text: string) => text.replace(/\s*\n\s*/g, " ");
 
 export function parseStatLabels(raw: unknown): StatLabels | null {
 	const parsed = v.safeParse(StatListSchema, raw);
@@ -22,9 +43,12 @@ export function parseStatLabels(raw: unknown): StatLabels | null {
 	// wording ("... in your Maps"), the first is what items show.
 	// Long texts carry line breaks from the item tooltip; names are one line.
 	for (const group of parsed.output.result)
-		for (const entry of group.entries)
-			if (!labels.has(entry.id))
-				labels.set(entry.id, entry.text.replace(/\s*\n\s*/g, " "));
+		for (const entry of group.entries) {
+			if (labels.has(entry.id)) continue;
+			labels.set(entry.id, oneLine(entry.text));
+			for (const option of entry.option?.options ?? [])
+				labels.set(statOptionId(entry.id, option.id), oneLine(option.text));
+		}
 	return labels;
 }
 

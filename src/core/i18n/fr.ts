@@ -177,6 +177,26 @@ export const fr: Messages = {
 		) =>
 			`Le moins cher ${latest}${previous ? `, avant ${previous}` : ""} ; bas ${low}, haut ${high} depuis ${since}`,
 	},
+	rowDetails: {
+		filters: "Filtres de recherche",
+		off: "désactivé",
+		statGroups: {
+			and: "Tous",
+			not: "Aucun",
+			if: "Si présent",
+			count: (range: string | null) => `Nombre${range ? ` ${range}` : ""}`,
+			weight: (range: string | null) =>
+				`Somme pondérée${range ? ` ${range}` : ""}`,
+		},
+		cheapest: "Offre la moins chère",
+		low: "Bas",
+		high: "Haut",
+		watched: "Suivi",
+		tracked: (since: string, visits: number) =>
+			`Depuis le ${since}, ${plural(locale, visits, { one: `${visits} visite`, other: `${visits} visites` })}`,
+		noPrice:
+			"Pas encore de prix. Ouvrez ce favori trié par prix et l'offre la moins chère est gardée ici. Pour les offres dans d'autres monnaies, activez Prix équivalents dans les paramètres.",
+	},
 	history: {
 		emptyTitle: "Aucun historique pour le moment",
 		emptyBody:
@@ -595,6 +615,9 @@ export const fr: Messages = {
 			explicit: "explicite",
 			crafted: "artisanal",
 			rune: "rune",
+			desecrated: "profané",
+			scourge: "Scourge",
+			pseudo: "pseudo",
 		},
 	},
 	popup: {

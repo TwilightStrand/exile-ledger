@@ -177,6 +177,26 @@ export const de: Messages = {
 		) =>
 			`Günstigstes Angebot ${latest}${previous ? `, vorher ${previous}` : ""}; Tief ${low}, Hoch ${high} seit ${since}`,
 	},
+	rowDetails: {
+		filters: "Suchfilter",
+		off: "aus",
+		statGroups: {
+			and: "Alle",
+			not: "Keiner",
+			if: "Falls vorhanden",
+			count: (range: string | null) => `Anzahl${range ? ` ${range}` : ""}`,
+			weight: (range: string | null) =>
+				`Gewichtete Summe${range ? ` ${range}` : ""}`,
+		},
+		cheapest: "Günstigstes Angebot",
+		low: "Tief",
+		high: "Hoch",
+		watched: "Beobachtet",
+		tracked: (since: string, visits: number) =>
+			`Seit ${since}, ${plural(locale, visits, { one: `${visits} Besuch`, other: `${visits} Besuche` })}`,
+		noPrice:
+			"Noch kein Preis. Öffne dieses Lesezeichen nach Preis sortiert, dann wird das günstigste Angebot hier gespeichert. Für Angebote in anderen Währungen schalte Äquivalente Preise in den Einstellungen ein.",
+	},
 	history: {
 		emptyTitle: "Noch kein Verlauf",
 		emptyBody: "Suchen, die du auf der Handelsseite startest, stehen hier.",
@@ -590,6 +610,9 @@ export const de: Messages = {
 			explicit: "explizit",
 			crafted: "hergestellt",
 			rune: "Rune",
+			desecrated: "entweiht",
+			scourge: "Scourge",
+			pseudo: "Pseudo",
 		},
 	},
 	popup: {

@@ -165,6 +165,25 @@ export const zh: Messages = {
 		) =>
 			`最低价 ${latest}${previous ? `（之前 ${previous}）` : ""}；自 ${since} 起最低 ${low}，最高 ${high}`,
 	},
+	rowDetails: {
+		filters: "搜索筛选",
+		off: "已关闭",
+		statGroups: {
+			and: "全部满足",
+			not: "均不满足",
+			if: "如果存在",
+			count: (range: string | null) => `计数${range ? ` ${range}` : ""}`,
+			weight: (range: string | null) => `加权总和${range ? ` ${range}` : ""}`,
+		},
+		cheapest: "最低价物品",
+		low: "最低",
+		high: "最高",
+		watched: "监视中",
+		tracked: (since: string, visits: number) =>
+			`自 ${since} 起，${plural(locale, visits, { other: `访问 ${visits} 次` })}`,
+		noPrice:
+			"还没有价格。按价格排序打开此书签后，最低价物品会记录在这里。其他货币标价的物品需要在设置中开启等值价格。",
+	},
 	history: {
 		emptyTitle: "还没有历史记录",
 		emptyBody: "你在交易网站上进行的搜索会列在这里。",
@@ -546,6 +565,9 @@ export const zh: Messages = {
 			explicit: "词缀",
 			crafted: "工艺",
 			rune: "符文",
+			desecrated: "亵渎",
+			scourge: "天灾",
+			pseudo: "伪属性",
 		},
 	},
 	popup: {

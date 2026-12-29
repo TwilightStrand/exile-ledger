@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Turns a trade page saved from the browser ("Webpage, Complete") into a
 // local preview: the site's scripts and our own marks go, every account name
-// becomes a placeholder, and the site's stylesheets load from its CDN. The
+// becomes a placeholder, and the site's stylesheets are kept beside it. The
 // result is written under preview/captures/, which git ignores, since it
 // holds the site's images and other players' listings.
 //
@@ -126,11 +126,13 @@ for (const badge of doc.querySelectorAll(".loggedInStatus .profile-link"))
 for (const coins of doc.querySelectorAll(".shopCurrentCoinValue"))
 	coins.textContent = "0";
 
-// Stylesheets come from the CDN, whose relative image paths then resolve;
-// other assets (logo, flags) are copied next to the page. Only the bare file
-// name is kept, so a crafted path cannot read or write outside the folders.
+// Stylesheets are copied with their image paths pointed at the CDN, so the
+// capture keeps its look after the site ships new hashed stylesheets; other
+// assets (logo, flags) are copied as they are. Only the bare file name is
+// kept, so a crafted path cannot read or write outside the folders.
 const CDN_CSS = "https://web.poecdn.com/dist/css/";
 const assets = [];
+const stylesheets = new Set();
 // The browser writes the folder name URL-encoded (spaces as %20).
 const decoded = (value) => {
 	if (value === null) return null;
@@ -146,9 +148,14 @@ for (const el of doc.querySelectorAll("[href], [src]")) {
 		const at = value?.indexOf(`${filesFolder}/`) ?? -1;
 		if (!value || at < 0) continue;
 		const file = basename(value.slice(at + filesFolder.length + 1));
-		const css = file.match(/^(chunk\.[\w-]+?)_\w+\.css$/);
-		if (css) {
+		const css = file.match(/^([\w.-]+?)(?:_\w+)?\.css$/);
+		if (css && !isFile(join(filesDir, file))) {
 			el.setAttribute(attr, `${CDN_CSS}${css[1]}.css`);
+			continue;
+		}
+		if (css) {
+			stylesheets.add(file);
+			el.setAttribute(attr, `assets/${encodeURIComponent(file)}`);
 			continue;
 		}
 		assets.push(file);
@@ -202,6 +209,20 @@ mkdirSync(join(out, "assets"), { recursive: true });
 for (const file of new Set(assets)) {
 	const from = join(filesDir, file);
 	if (isFile(from)) cpSync(from, join(out, "assets", file));
+}
+const cdnUrls = (css) =>
+	css.replace(/url\(\s*(['"]?)([^'")]+)\1\s*\)/g, (whole, quote, path) =>
+		/^(data:|https?:|#)/.test(path)
+			? whole
+			: `url(${quote}${new URL(path, CDN_CSS).href}${quote})`,
+	);
+for (const file of stylesheets) {
+	const from = join(filesDir, file);
+	if (isFile(from))
+		writeFileSync(
+			join(out, "assets", file),
+			cdnUrls(readFileSync(from, "utf8")),
+		);
 }
 writeFileSync(join(out, "index.html"), page);
 console.log(

@@ -189,6 +189,26 @@ export const pl: Messages = {
 		) =>
 			`Najtaniej ${latest}${previous ? `, wcześniej ${previous}` : ""}; minimum ${low}, maksimum ${high} od ${since}`,
 	},
+	rowDetails: {
+		filters: "Filtry wyszukiwania",
+		off: "wył.",
+		statGroups: {
+			and: "Wszystkie",
+			not: "Żaden",
+			if: "Jeśli jest",
+			count: (range: string | null) => `Liczba${range ? ` ${range}` : ""}`,
+			weight: (range: string | null) =>
+				`Suma ważona${range ? ` ${range}` : ""}`,
+		},
+		cheapest: "Najtańsza oferta",
+		low: "Minimum",
+		high: "Maksimum",
+		watched: "Obserwowane",
+		tracked: (since: string, visits: number) =>
+			`Od ${since}, ${plural(locale, visits, { one: `${visits} wizyta`, few: `${visits} wizyty`, many: `${visits} wizyt`, other: `${visits} wizyty` })}`,
+		noPrice:
+			"Jeszcze bez ceny. Otwórz tę zakładkę posortowaną według ceny, a najtańsza oferta zostanie tu zapisana. Dla ofert w innych walutach włącz „Ceny w przeliczeniu” w ustawieniach.",
+	},
 	history: {
 		emptyTitle: "Brak historii",
 		emptyBody: "Wyszukiwania wykonane na stronie handlu są wyświetlane tutaj.",
@@ -609,6 +629,9 @@ export const pl: Messages = {
 			explicit: "jawny",
 			crafted: "wytworzony",
 			rune: "runa",
+			desecrated: "zbezczeszczony",
+			scourge: "plaga",
+			pseudo: "pseudo",
 		},
 	},
 	popup: {

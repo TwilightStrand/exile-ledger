@@ -177,6 +177,26 @@ export const en = {
 		) =>
 			`Cheapest ${latest}${previous ? `, was ${previous}` : ""}; low ${low}, high ${high} since ${since}`,
 	},
+	rowDetails: {
+		filters: "Search filters",
+		off: "off",
+		statGroups: {
+			and: "All of",
+			not: "None of",
+			if: "If present",
+			count: (range: string | null) => `Count${range ? ` ${range}` : ""}`,
+			weight: (range: string | null) =>
+				`Weighted sum${range ? ` ${range}` : ""}`,
+		},
+		cheapest: "Cheapest listing",
+		low: "Low",
+		high: "High",
+		watched: "Watched",
+		tracked: (since: string, visits: number) =>
+			`Since ${since}, ${plural(locale, visits, { one: `${visits} visit`, other: `${visits} visits` })}`,
+		noPrice:
+			"No price yet. Open this bookmark sorted by price and the cheapest listing is kept here. Listings in other currencies need Equivalent prices turned on in the settings.",
+	},
 	history: {
 		emptyTitle: "No history yet",
 		emptyBody: "Searches you run on the trade site are listed here.",
@@ -588,6 +608,9 @@ export const en = {
 			explicit: "explicit",
 			crafted: "crafted",
 			rune: "rune",
+			desecrated: "desecrated",
+			scourge: "scourge",
+			pseudo: "pseudo",
 		},
 	},
 	popup: {

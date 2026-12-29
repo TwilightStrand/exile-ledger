@@ -2,26 +2,34 @@ import { formatPrice, type PriceSummary } from "../core/priceHistory";
 import type { Game } from "../core/tradeUrl";
 import { useMessages } from "./i18n";
 
-const WIDTH = 28;
-const HEIGHT = 12;
+const ROW_WIDTH = 28;
+const ROW_HEIGHT = 12;
 
-function Sparkline({ values }: { values: number[] }) {
+export function Sparkline({
+	values,
+	width = ROW_WIDTH,
+	height = ROW_HEIGHT,
+}: {
+	values: number[];
+	width?: number;
+	height?: number;
+}) {
 	const low = Math.min(...values);
 	const span = Math.max(...values) - low;
-	const step = WIDTH / (values.length - 1);
+	const step = width / (values.length - 1);
 	// A flat line sits in the middle rather than on the bottom edge.
 	const y = (value: number) =>
 		span === 0
-			? HEIGHT / 2
-			: HEIGHT - 1 - ((value - low) / span) * (HEIGHT - 2);
+			? height / 2
+			: height - 1 - ((value - low) / span) * (height - 2);
 	const path = values
 		.map((value, i) => `${(i * step).toFixed(1)},${y(value).toFixed(1)}`)
 		.join(" ");
 	return (
 		<svg
-			width={WIDTH}
-			height={HEIGHT}
-			viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+			width={width}
+			height={height}
+			viewBox={`0 0 ${width} ${height}`}
 			class="shrink-0 overflow-visible text-ledger-faint"
 			aria-hidden="true"
 		>

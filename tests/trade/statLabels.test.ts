@@ -1,8 +1,10 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
+	createFilterLabelLoader,
 	createStatLabelLoader,
 	RETRY_AFTER_MS,
 } from "../../src/trade/statLabels";
+import poe2Filters from "../fixtures/trade/poe2-filters.json";
 
 const list = {
 	result: [
@@ -89,6 +91,25 @@ describe("stat texts", () => {
 		);
 		expect((await loader.load("poe1"))?.get("a")).toBe(
 			"Your Maps have +#% chance to contain other Extra Content that can be turned off",
+		);
+	});
+});
+
+describe("createFilterLabelLoader", () => {
+	it("fetches the game's filter list from the same host", async () => {
+		const fetchList = vi.fn(() =>
+			Promise.resolve(new Response(JSON.stringify(poe2Filters))),
+		);
+		const loader = createFilterLabelLoader(
+			"https://www.pathofexile.com",
+			fetchList,
+		);
+		const labels = await loader.load("poe2");
+		expect(fetchList).toHaveBeenCalledWith(
+			"https://www.pathofexile.com/api/trade2/data/filters",
+		);
+		expect(labels?.get("misc_filters")?.filters.get("corrupted")?.text).toBe(
+			"Corrupted",
 		);
 	});
 });

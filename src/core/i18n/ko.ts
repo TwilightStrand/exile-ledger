@@ -169,6 +169,25 @@ export const ko: Messages = {
 		) =>
 			`최저가 ${latest}${previous ? ` (이전 ${previous})` : ""}; ${since} 이후 최저 ${low}, 최고 ${high}`,
 	},
+	rowDetails: {
+		filters: "검색 필터",
+		off: "꺼짐",
+		statGroups: {
+			and: "모두",
+			not: "모두 없음",
+			if: "있을 경우",
+			count: (range: string | null) => `개수${range ? ` ${range}` : ""}`,
+			weight: (range: string | null) => `가중 합계${range ? ` ${range}` : ""}`,
+		},
+		cheapest: "최저가 매물",
+		low: "최저",
+		high: "최고",
+		watched: "감시 중",
+		tracked: (since: string, visits: number) =>
+			`${since}부터, ${plural(locale, visits, { other: `${visits}회 방문` })}`,
+		noPrice:
+			"아직 가격이 없습니다. 이 북마크를 가격순으로 열면 최저가 매물이 여기에 저장됩니다. 다른 화폐로 올라온 매물은 설정에서 환산 가격을 켜야 합니다.",
+	},
 	history: {
 		emptyTitle: "아직 기록이 없습니다",
 		emptyBody: "거래 사이트에서 실행한 검색이 여기에 표시됩니다.",
@@ -570,6 +589,9 @@ export const ko: Messages = {
 			explicit: "명시적",
 			crafted: "제작",
 			rune: "룬",
+			desecrated: "훼손된",
+			scourge: "스컬지",
+			pseudo: "유사",
 		},
 	},
 	popup: {

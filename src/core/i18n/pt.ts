@@ -187,6 +187,26 @@ export const pt: Messages = {
 		) =>
 			`Mais barato ${latest}${previous ? `, antes ${previous}` : ""}; mínimo ${low}, máximo ${high} desde ${since}`,
 	},
+	rowDetails: {
+		filters: "Filtros da busca",
+		off: "desativado",
+		statGroups: {
+			and: "Todos",
+			not: "Nenhum",
+			if: "Se presente",
+			count: (range: string | null) => `Contagem${range ? ` ${range}` : ""}`,
+			weight: (range: string | null) =>
+				`Soma ponderada${range ? ` ${range}` : ""}`,
+		},
+		cheapest: "Oferta mais barata",
+		low: "Mínimo",
+		high: "Máximo",
+		watched: "Monitorado",
+		tracked: (since: string, visits: number) =>
+			`Desde ${since}, ${plural(locale, visits, { one: `${visits} visita`, other: `${visits} visitas` })}`,
+		noPrice:
+			"Ainda sem preço. Abra este favorito ordenado por preço e a oferta mais barata fica guardada aqui. Para ofertas em outras moedas, ative Preços equivalentes nas configurações.",
+	},
 	history: {
 		emptyTitle: "Nenhum histórico ainda",
 		emptyBody: "As buscas que você faz no site de comércio aparecem aqui.",
@@ -604,6 +624,9 @@ export const pt: Messages = {
 			explicit: "explícito",
 			crafted: "fabricado",
 			rune: "runa",
+			desecrated: "profanado",
+			scourge: "Scourge",
+			pseudo: "pseudo",
 		},
 	},
 	popup: {

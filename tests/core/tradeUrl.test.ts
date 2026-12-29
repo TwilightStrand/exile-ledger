@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
 	buildTradeUrl,
+	gameHomeHref,
 	parseTradeUrl,
 	type TradeLocation,
 } from "../../src/core/tradeUrl";
@@ -158,5 +159,36 @@ describe("parseTradeUrl / buildTradeUrl", () => {
 		"https://www.pathofexile.com/trade/search/Stan%E0%A4%A",
 	])("returns null for %s", (url) => {
 		expect(parseTradeUrl(new URL(url))).toBeNull();
+	});
+});
+
+describe("gameHomeHref", () => {
+	const origin = "https://www.pathofexile.com";
+
+	it("opens the game's search in the league last open there", () => {
+		expect(gameHomeHref(origin, "poe2", "Conquerors of Wraeclast")).toBe(
+			"https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast",
+		);
+		expect(gameHomeHref(origin, "poe1", "Mercenaries")).toBe(
+			"https://www.pathofexile.com/trade/search/Mercenaries",
+		);
+	});
+
+	it("opens the game's trade home when no league is known, so the site picks the current one", () => {
+		expect(gameHomeHref(origin, "poe1", undefined)).toBe(
+			"https://www.pathofexile.com/trade",
+		);
+		expect(gameHomeHref("https://ru.pathofexile.com", "poe2", undefined)).toBe(
+			"https://ru.pathofexile.com/trade2",
+		);
+	});
+
+	it("moves from Korea's PoE2-only host to the one that serves both games", () => {
+		expect(gameHomeHref("https://poe2.kakaogames.com", "poe2", undefined)).toBe(
+			"https://poe.kakaogames.com/trade2",
+		);
+		expect(gameHomeHref("https://poe2.kakaogames.com", "poe1", "Dawn")).toBe(
+			"https://poe.kakaogames.com/trade/search/Dawn",
+		);
 	});
 });

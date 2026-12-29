@@ -10,6 +10,8 @@ export interface UiState {
 	leagues: Partial<Record<Game, string | undefined>>;
 	/** The sync problem the user dismissed; cleared once sync recovers so a recurrence shows. */
 	syncDismissed: string | null;
+	/** The folder last opened from, saved into or moved into, per game; new bookmarks go there. */
+	lastFolders: Partial<Record<Game, string | undefined>>;
 }
 
 export const DEFAULT_UI_STATE: UiState = {
@@ -17,6 +19,7 @@ export const DEFAULT_UI_STATE: UiState = {
 	panelOpen: true,
 	leagues: {},
 	syncDismissed: null,
+	lastFolders: {},
 };
 
 const UiStateSchema = v.fallback(
@@ -31,6 +34,13 @@ const UiStateSchema = v.fallback(
 			{},
 		),
 		syncDismissed: v.fallback(v.nullable(v.string()), null),
+		lastFolders: v.fallback(
+			v.object({
+				poe1: v.optional(v.string()),
+				poe2: v.optional(v.string()),
+			}),
+			{},
+		),
 	}),
 	DEFAULT_UI_STATE,
 );
@@ -46,4 +56,12 @@ export function setCollapsed(
 ): UiState {
 	const rest = state.collapsed.filter((c) => c !== id);
 	return { ...state, collapsed: collapsed ? [...rest, id] : rest };
+}
+
+export function setLastFolder(
+	state: UiState,
+	game: Game,
+	folderId: string,
+): UiState {
+	return { ...state, lastFolders: { ...state.lastFolders, [game]: folderId } };
 }

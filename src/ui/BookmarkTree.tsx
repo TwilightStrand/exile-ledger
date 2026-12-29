@@ -11,7 +11,8 @@ import {
 import { FOLDER_ICONS, type FolderIcon } from "../core/model";
 import { describePrice } from "../core/priceHistory";
 import { MAX_DEPTH } from "../core/tree";
-import { FOLDER_ICON_COMPONENTS } from "./folderIcons";
+import { BookmarkDetails } from "./BookmarkDetails";
+import { FOLDER_ICON_COMPONENTS, ITEM_ICON_COMPONENTS } from "./folderIcons";
 import { useMessages } from "./i18n";
 import {
 	Archive,
@@ -30,6 +31,7 @@ import {
 } from "./icons";
 import { PriceTrend } from "./PriceTrend";
 import { EmptyState, RowTitle } from "./parts";
+import { RowPopover, useHoverPopover } from "./RowPopover";
 import {
 	type ArchivedFolderView,
 	type BookmarkView,
@@ -71,6 +73,8 @@ export interface TreeActions {
 	/** Resolves once the folder's share string is on the clipboard. */
 	onShareFolder: (id: string) => Promise<void>;
 	onPlace: (item: DragItem, target: PlaceTarget) => void;
+	/** A bookmark's link was followed, so its folder is the one in use. */
+	onOpen?: (id: string) => void;
 	isCollapsed: (id: string) => boolean;
 	onToggleFolder: (id: string, collapsed: boolean) => void;
 }
@@ -164,8 +168,10 @@ function useRowDragLook(drag: DragStore, id: string): RowDragLook {
 /** How long a collapsing folder keeps its rows, so the close transition can play. */
 const COLLAPSE_MS = 250;
 
-const ROW =
-	"flex h-8 w-full items-center gap-2 rounded px-2 text-left text-[13px] compact:h-6 compact:text-[12px] transition-colors hover:bg-ledger-raised focus-visible:outline-2 focus-visible:outline-ledger-gold";
+const ROW_BASE =
+	"flex h-8 w-full items-center rounded px-2 text-left text-[13px] compact:h-6 compact:text-[12px] transition-colors hover:bg-ledger-raised focus-visible:outline-2 focus-visible:outline-ledger-gold";
+const ROW = `${ROW_BASE} gap-2`;
+const BOOKMARK_ROW = `${ROW_BASE} gap-1.5`;
 
 const ICON_BUTTON =
 	"grid size-6 shrink-0 place-items-center rounded text-ledger-faint transition-colors hover:bg-ledger-border hover:text-ledger-text focus-visible:outline-2 focus-visible:outline-ledger-gold";
@@ -415,6 +421,14 @@ function IconPicker({
 	);
 }
 
+function ItemGlyph({ icon }: { icon: BookmarkView["itemIcon"] }) {
+	if (!icon) return <span class="size-3.5 shrink-0" aria-hidden="true" />;
+	const Icon = ITEM_ICON_COMPONENTS[icon];
+	return <Icon class="size-3.5 shrink-0 text-ledger-faint" />;
+}
+
+const MIDDLE_BUTTON = 1;
+
 const BookmarkRow = memo(function BookmarkRow({
 	bookmark,
 	place,
@@ -433,6 +447,15 @@ const BookmarkRow = memo(function BookmarkRow({
 		place,
 		actions,
 	);
+	const details = useHoverPopover();
+	const startMode = (next: typeof mode) => {
+		details.close();
+		setMode(next);
+	};
+	const opened = () => {
+		details.close();
+		actions?.onOpen?.(bookmark.id);
+	};
 
 	if (mode === "rename" && actions) {
 		return (
@@ -481,109 +504,135 @@ const BookmarkRow = memo(function BookmarkRow({
 		);
 	}
 
+	const detailsId = `bookmark-details-${bookmark.id}`;
 	return (
-		<div class={`group relative rounded ${stateClass}`} {...props}>
-			<a
-				class={`${ROW} text-ledger-text no-underline ${actions?.highlightId === bookmark.id ? "animate-glow" : ""}`}
-				href={bookmark.href}
-				title={`${bookmark.title} · ${bookmark.league}${priceText ? `\n${priceText}` : ""}`}
-				draggable={false}
-				aria-keyshortcuts={actions ? KEY_HINT : undefined}
-				onKeyDown={onKeyDown}
-			>
-				<RowTitle
-					class={
-						bookmark.done
-							? "text-ledger-muted line-through decoration-ledger-faint"
-							: ""
-					}
+		<div ref={details.anchorRef} {...details.anchorProps}>
+			<div class={`group relative rounded ${stateClass}`} {...props}>
+				<a
+					class={`${BOOKMARK_ROW} text-ledger-text no-underline ${actions?.highlightId === bookmark.id ? "animate-glow" : ""}`}
+					href={bookmark.href}
+					aria-describedby={details.open ? detailsId : undefined}
+					onClick={opened}
+					onAuxClick={(e) => {
+						if (e.button === MIDDLE_BUTTON) opened();
+					}}
+					draggable={false}
+					aria-keyshortcuts={actions ? KEY_HINT : undefined}
+					onKeyDown={onKeyDown}
 				>
-					{bookmark.title}
-				</RowTitle>
-				{bookmark.price && (
-					<PriceTrend price={bookmark.price} game={bookmark.game} />
-				)}
-				{priceText && <span class="sr-only">{priceText}</span>}
-				{watched && (
-					<span
-						class="shrink-0 text-ledger-gold"
-						title={t.bookmarks.watch(bookmark.title)}
+					<ItemGlyph icon={bookmark.itemIcon} />
+					<RowTitle
+						class={
+							bookmark.done
+								? "text-ledger-muted line-through decoration-ledger-faint"
+								: ""
+						}
 					>
-						<Eye class="size-3.5" />
-						<span class="sr-only">{t.bookmarks.watch(bookmark.title)}</span>
-					</span>
-				)}
-				{bookmark.done && (
-					<span class="shrink-0 text-ledger-live" title={t.bookmarks.done}>
-						<Check class="size-3.5" />
-						<span class="sr-only">{t.bookmarks.done}</span>
-					</span>
-				)}
-				{bookmark.live && (
-					<span class="shrink-0 text-ledger-live" title={t.common.liveSearch}>
-						<Bolt class="size-3.5" />
-						<span class="sr-only">{t.common.liveSearch}</span>
-					</span>
-				)}
-			</a>
-			{actions && (
-				<div class={HOVER_ACTIONS}>
-					{overwrite && (
+						{bookmark.titleParts ? (
+							<>
+								{bookmark.titleParts.lead}
+								<span class={bookmark.done ? "" : "text-ledger-muted"}>
+									{bookmark.titleParts.rest}
+								</span>
+							</>
+						) : (
+							bookmark.title
+						)}
+					</RowTitle>
+					{bookmark.price && (
+						<PriceTrend price={bookmark.price} game={bookmark.game} />
+					)}
+					{priceText && <span class="sr-only">{priceText}</span>}
+					{watched && (
+						<span
+							class="shrink-0 text-ledger-gold"
+							title={t.bookmarks.watch(bookmark.title)}
+						>
+							<Eye class="size-3.5" />
+							<span class="sr-only">{t.bookmarks.watch(bookmark.title)}</span>
+						</span>
+					)}
+					{bookmark.done && (
+						<span class="shrink-0 text-ledger-live" title={t.bookmarks.done}>
+							<Check class="size-3.5" />
+							<span class="sr-only">{t.bookmarks.done}</span>
+						</span>
+					)}
+					{bookmark.live && (
+						<span class="shrink-0 text-ledger-live" title={t.common.liveSearch}>
+							<Bolt class="size-3.5" />
+							<span class="sr-only">{t.common.liveSearch}</span>
+						</span>
+					)}
+				</a>
+				{actions && (
+					<div class={HOVER_ACTIONS}>
+						{overwrite && (
+							<button
+								type="button"
+								class={ICON_BUTTON}
+								aria-label={t.bookmarks.overwrite(bookmark.title)}
+								title={t.bookmarks.overwrite(bookmark.title)}
+								onClick={() => startMode("confirm-overwrite")}
+							>
+								<Replace class="size-3.5" />
+							</button>
+						)}
+						{bookmark.watchable && actions.onToggleWatch && (
+							<button
+								type="button"
+								class={`${ICON_BUTTON} ${watched ? "text-ledger-gold" : ""}`}
+								aria-label={
+									watched
+										? t.bookmarks.unwatch(bookmark.title)
+										: t.bookmarks.watch(bookmark.title)
+								}
+								aria-pressed={watched}
+								onClick={() => actions.onToggleWatch?.(bookmark.id)}
+							>
+								<Eye class="size-3.5" />
+							</button>
+						)}
+						<button
+							type="button"
+							class={`${ICON_BUTTON} ${bookmark.done ? "text-ledger-live" : ""}`}
+							aria-label={
+								bookmark.done
+									? t.bookmarks.markNotDone(bookmark.title)
+									: t.bookmarks.markDone(bookmark.title)
+							}
+							aria-pressed={bookmark.done}
+							onClick={() => actions.onSetDone(bookmark.id, !bookmark.done)}
+						>
+							<Check class="size-3.5" />
+						</button>
 						<button
 							type="button"
 							class={ICON_BUTTON}
-							aria-label={t.bookmarks.overwrite(bookmark.title)}
-							title={t.bookmarks.overwrite(bookmark.title)}
-							onClick={() => setMode("confirm-overwrite")}
+							aria-label={t.bookmarks.rename(bookmark.title)}
+							onClick={() => startMode("rename")}
 						>
-							<Replace class="size-3.5" />
+							<Pencil class="size-3.5" />
 						</button>
-					)}
-					{bookmark.watchable && actions.onToggleWatch && (
 						<button
 							type="button"
-							class={`${ICON_BUTTON} ${watched ? "text-ledger-gold" : ""}`}
-							aria-label={
-								watched
-									? t.bookmarks.unwatch(bookmark.title)
-									: t.bookmarks.watch(bookmark.title)
-							}
-							aria-pressed={watched}
-							onClick={() => actions.onToggleWatch?.(bookmark.id)}
+							class={`${ICON_BUTTON} hover:text-ledger-danger`}
+							aria-label={t.bookmarks.delete(bookmark.title)}
+							onClick={() => startMode("confirm-delete")}
 						>
-							<Eye class="size-3.5" />
+							<Trash class="size-3.5" />
 						</button>
-					)}
-					<button
-						type="button"
-						class={`${ICON_BUTTON} ${bookmark.done ? "text-ledger-live" : ""}`}
-						aria-label={
-							bookmark.done
-								? t.bookmarks.markNotDone(bookmark.title)
-								: t.bookmarks.markDone(bookmark.title)
-						}
-						aria-pressed={bookmark.done}
-						onClick={() => actions.onSetDone(bookmark.id, !bookmark.done)}
-					>
-						<Check class="size-3.5" />
-					</button>
-					<button
-						type="button"
-						class={ICON_BUTTON}
-						aria-label={t.bookmarks.rename(bookmark.title)}
-						onClick={() => setMode("rename")}
-					>
-						<Pencil class="size-3.5" />
-					</button>
-					<button
-						type="button"
-						class={`${ICON_BUTTON} hover:text-ledger-danger`}
-						aria-label={t.bookmarks.delete(bookmark.title)}
-						onClick={() => setMode("confirm-delete")}
-					>
-						<Trash class="size-3.5" />
-					</button>
-				</div>
+					</div>
+				)}
+			</div>
+			{details.open && (
+				<RowPopover
+					id={detailsId}
+					anchorRef={details.anchorRef}
+					onClose={details.close}
+				>
+					<BookmarkDetails bookmark={bookmark} watched={watched} />
+				</RowPopover>
 			)}
 		</div>
 	);
@@ -963,7 +1012,7 @@ const TreeLevel = memo(function TreeLevel({
 	return (
 		<ul
 			class={
-				nested ? "ml-[15px] border-l border-ledger-border pl-1.5" : undefined
+				nested ? "ml-[15px] border-l border-ledger-border pl-0.5" : undefined
 			}
 		>
 			{nodes.map((node) =>

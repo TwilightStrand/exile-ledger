@@ -1,6 +1,10 @@
 import { render } from "preact";
 import { act } from "preact/test-utils";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+	type FilterLabelsByGame,
+	parseFilterLabels,
+} from "../../src/core/filterLabels";
 import type { HistoryEntry } from "../../src/core/history";
 import { en } from "../../src/core/i18n";
 import {
@@ -31,6 +35,7 @@ import type {
 } from "../../src/core/watchers";
 import { createCaptureFeed } from "../../src/trade/captureFeed";
 import { Panel, type PanelProps, type Reserve } from "../../src/ui/Panel";
+import poe2Filters from "../fixtures/trade/poe2-filters.json";
 import searchRequest from "../fixtures/trade/poe2-search-request.json";
 import searchResponse from "../fixtures/trade/poe2-search-response.json";
 
@@ -83,6 +88,7 @@ async function mount(overrides: Partial<PanelProps> = {}) {
 		settings: createMemorySettings(),
 		library: createMemoryLibrary(),
 		page: pageAt(POE2_PAGE),
+		navigate: () => {},
 		now: () => 1000,
 		newId: () => `id${++n}`,
 		...overrides,
@@ -265,6 +271,56 @@ describe("Panel bookmarks", () => {
 		expect(treeText(root)).toContain("Body Armour");
 		expect(searchCard(root)?.textContent).toContain("Saved to bookmarks");
 		expect(button(root, "Save search")).toBeUndefined();
+	});
+
+	it("saves next to the bookmark last opened", async () => {
+		const opened = saveSearch(
+			{
+				...emptyLibrary(),
+				folders: [
+					{
+						id: "sceptre",
+						parentId: null,
+						name: "Sceptre",
+						game: "poe2",
+						order: 0,
+						archived: false,
+						updatedAt: 0,
+					},
+				],
+			},
+			{
+				game: "poe2",
+				league: "Standard",
+				name: "Rattling Sceptre",
+				query: { query: { type: "Rattling Sceptre" } },
+				searchId: "sceptre-search",
+				live: false,
+				folderId: "sceptre",
+			},
+			{ now: 1, newId: () => `lf${++n}` },
+		);
+		const library = createMemoryLibrary(opened.library);
+		const uiState = createMemorySource<UiState>(DEFAULT_UI_STATE);
+		const root = await mount({
+			feed: capturedFeed(),
+			library,
+			uiState,
+			navigate: () => {},
+		});
+		const link = [...root.querySelectorAll("a")].find((a) =>
+			a.textContent?.startsWith("Rattling Sceptre"),
+		);
+		link?.addEventListener("click", (e) => e.preventDefault());
+		await act(async () => link?.click());
+		expect((await uiState.load()).lastFolders).toEqual({ poe2: "sceptre" });
+
+		await act(async () => button(root, "Save search")?.click());
+
+		const saved = (await library.load()).bookmarks.find(
+			(b) => b.searchId === searchResponse.id,
+		);
+		expect(saved?.folderId).toBe("sceptre");
 	});
 
 	it("links to the query in the open page's league", async () => {
@@ -1451,6 +1507,50 @@ describe("Panel game switch", () => {
 		expect((await uiState.load()).leagues.poe2).toBe("Dawn");
 	});
 
+	it("opens the other game's trade site in the league last open there", async () => {
+		const visited: string[] = [];
+		const uiState = createMemorySource<UiState>({
+			...DEFAULT_UI_STATE,
+			leagues: { poe1: "Covens" },
+		});
+		const root = await mount({
+			library: twoGames(),
+			uiState,
+			navigate: (href) => visited.push(href),
+		});
+		await act(async () => gameRadio(root, "poe1")?.click());
+		expect(visited).toEqual([
+			"https://www.pathofexile.com/trade/search/Covens",
+		]);
+		await act(async () => gameRadio(root, "poe2")?.click());
+		expect(visited).toHaveLength(1);
+	});
+
+	it("shows the page's game again when Back restores the page after a switch", async () => {
+		const root = await mount({ library: twoGames() });
+		await act(async () => gameRadio(root, "poe1")?.click());
+		expect(gameRadio(root, "poe1")?.checked).toBe(true);
+		await act(async () => {
+			window.dispatchEvent(
+				Object.assign(new Event("pageshow"), { persisted: true }),
+			);
+		});
+		expect(gameRadio(root, "poe2")?.checked).toBe(true);
+	});
+
+	it("only switches the lists off the trade site, where there is no page to move", async () => {
+		const visited: string[] = [];
+		const root = await mount({
+			library: twoGames(),
+			page: () => null,
+			feed: capturedFeed(),
+			navigate: (href) => visited.push(href),
+		});
+		await act(async () => gameRadio(root, "poe1")?.click());
+		expect(visited).toEqual([]);
+		expect(treeText(root)).toContain("Tabula Rasa");
+	});
+
 	it("shows the search's game again after saving it", async () => {
 		const library = twoGames();
 		const root = await mount({ library, feed: capturedFeed() });
@@ -1706,6 +1806,8 @@ describe("Panel fractured toggles", () => {
 		const link = searchCard(root)?.querySelector<HTMLAnchorElement>(
 			"[aria-label='Search +80 to maximum Life as fractured']",
 		);
+		expect(link?.hasAttribute("data-on")).toBe(false);
+		expect(link?.title).toBe("Search +80 to maximum Life as fractured");
 		const target = new URL(link?.href ?? "");
 		expect(target.pathname).toBe("/trade/search/Standard");
 		expect(JSON.parse(target.searchParams.get("q") ?? "")).toEqual({
@@ -1817,7 +1919,6 @@ describe("Panel price trend", () => {
 		const link = trend?.closest("a");
 		const words =
 			"Cheapest 80 ex, was 3 div; low 80 ex, high 3 div since Nov 1 (Dawn)";
-		expect(link?.getAttribute("title")).toContain(words);
 		expect(link?.querySelector(".sr-only")?.textContent).toBe(words);
 	});
 
@@ -1836,5 +1937,352 @@ describe("Panel price trend", () => {
 		);
 		const root = await mount({ library: createMemoryLibrary(library) });
 		expect(root.querySelector("[data-testid=price-trend]")).toBeNull();
+	});
+});
+
+describe("Panel bookmark row", () => {
+	it("shows the item in full tone and its mods muted, after an item icon", async () => {
+		const { library } = saveSearch(
+			emptyLibrary(),
+			{
+				game: "poe2",
+				league: "Standard",
+				name: "Ruby Ring: +120 to maximum Life",
+				query: { query: { type: "Ruby Ring" } },
+				searchId: "ring",
+				live: false,
+			},
+			{ now: 1, newId: () => `br${++n}` },
+		);
+		const root = await mount({ library: createMemoryLibrary(library) });
+		const link = [...root.querySelectorAll("a")].find((a) =>
+			a.textContent?.startsWith("Ruby Ring"),
+		);
+		expect(link?.querySelector("svg")).not.toBeNull();
+		expect(link?.querySelector(".text-ledger-muted")?.textContent).toBe(
+			": +120 to maximum Life",
+		);
+	});
+});
+
+describe("Panel bookmark details", () => {
+	afterEach(() => {
+		vi.useRealTimers();
+	});
+
+	const ringLibrary = () =>
+		saveSearch(
+			emptyLibrary(),
+			{
+				game: "poe2",
+				league: "Standard",
+				name: "Ruby Ring: +120 to maximum Life",
+				query: { query: { type: "Ruby Ring" } },
+				searchId: "ring",
+				live: false,
+			},
+			{ now: 1, newId: () => `bd${++n}` },
+		);
+	const rowOf = (root: HTMLElement) =>
+		[...root.querySelectorAll("a")].find((a) =>
+			a.textContent?.startsWith("Ruby Ring"),
+		);
+	const hover = async (link: Element | undefined) => {
+		const anchor = link?.parentElement?.parentElement;
+		await act(async () => {
+			anchor?.dispatchEvent(new Event("pointerenter"));
+			vi.advanceTimersByTime(500);
+		});
+		return anchor;
+	};
+
+	it("opens beside the row after a short hover with the whole name and price", async () => {
+		const { library, bookmark } = ringLibrary();
+		const key = searchKey({ query: { type: "Ruby Ring" } });
+		const point = (at: number, value: number) => ({
+			at,
+			value,
+			divine: 100,
+			realm: "poe2",
+			league: "Dawn",
+			key,
+		});
+		const root = await mount({
+			library: createMemoryLibrary(library),
+			priceHistory: createMemorySource<PriceHistory>({
+				[bookmark.id]: [
+					point(Date.UTC(2026, 10, 1), 30),
+					point(Date.UTC(2026, 10, 2), 20),
+				],
+			}),
+		});
+		vi.useFakeTimers();
+		const link = rowOf(root);
+		expect(root.querySelector("[role=tooltip]")).toBeNull();
+		await hover(link);
+		const details = root.querySelector("[role=tooltip]");
+		expect(details?.textContent).toContain("Ruby Ring: +120 to maximum Life");
+		expect(details?.textContent).toContain("Cheapest listing");
+		expect(details?.textContent).toContain("↓20 ex");
+		expect(details?.textContent).toContain("Since Nov 1, 2 visits");
+		expect(link?.getAttribute("aria-describedby")).toBe(details?.id);
+		expect(link?.hasAttribute("title")).toBe(false);
+	});
+
+	it("says how to start tracking a bookmark never priced", async () => {
+		const root = await mount({
+			library: createMemoryLibrary(ringLibrary().library),
+		});
+		vi.useFakeTimers();
+		await hover(rowOf(root));
+		expect(
+			root.querySelector("[role=tooltip] [data-testid=no-price]")?.textContent,
+		).toContain("Open this bookmark sorted by price");
+	});
+
+	it("asks for the site's lists and lists the bookmark's filters in its words", async () => {
+		const { library } = saveSearch(
+			emptyLibrary(),
+			{
+				game: "poe2",
+				league: "Standard",
+				name: "Ruby Ring: +120 to maximum Life",
+				query: {
+					query: {
+						type: "Ruby Ring",
+						stats: [
+							{
+								type: "and",
+								filters: [
+									{ id: "explicit.stat_3299347043", value: { min: 120 } },
+								],
+							},
+						],
+						filters: {
+							misc_filters: { filters: { corrupted: { option: "false" } } },
+						},
+					},
+				},
+				searchId: "ring",
+				live: false,
+			},
+			{ now: 1, newId: () => `bf${++n}` },
+		);
+		const loadLabels = vi.fn();
+		const filterLabels = parseFilterLabels(poe2Filters);
+		const root = await mount({
+			library: createMemoryLibrary(library),
+			loadLabels,
+			statLabels: createMemorySource<StatLabelsByGame>({
+				poe2: new Map([["explicit.stat_3299347043", "+# to maximum Life"]]),
+			}),
+			filterLabels: createMemorySource<FilterLabelsByGame>(
+				filterLabels ? { poe2: filterLabels } : {},
+			),
+		});
+		vi.useFakeTimers();
+		await hover(rowOf(root));
+		expect(loadLabels).toHaveBeenCalledWith("poe2", true);
+		const section = root.querySelector("[data-testid=search-filters]");
+		expect(section?.textContent).toContain("All of");
+		expect(section?.textContent).toContain("+# to maximum Life≥ 120");
+		expect(section?.textContent).toContain("MiscellaneousCorruptedNo");
+	});
+
+	it("closes on Escape", async () => {
+		const root = await mount({
+			library: createMemoryLibrary(ringLibrary().library),
+		});
+		vi.useFakeTimers();
+		const anchor = await hover(rowOf(root));
+		await act(async () => {
+			anchor?.dispatchEvent(
+				new KeyboardEvent("keydown", { key: "Escape", bubbles: true }),
+			);
+		});
+		expect(root.querySelector("[role=tooltip]")).toBeNull();
+	});
+
+	it("closes on Escape when the mouse opened it and focus is elsewhere on the page", async () => {
+		const root = await mount({
+			library: createMemoryLibrary(ringLibrary().library),
+		});
+		vi.useFakeTimers();
+		await hover(rowOf(root));
+		expect(root.querySelector("[role=tooltip]")).not.toBeNull();
+		await act(async () => {
+			document.body.dispatchEvent(
+				new KeyboardEvent("keydown", { key: "Escape", bubbles: true }),
+			);
+		});
+		expect(root.querySelector("[role=tooltip]")).toBeNull();
+	});
+
+	it("shows one card at a time", async () => {
+		const first = ringLibrary().library;
+		const { library } = saveSearch(
+			first,
+			{
+				game: "poe2",
+				league: "Standard",
+				name: "Heavy Belt",
+				query: { query: { type: "Heavy Belt" } },
+				searchId: "belt",
+				live: false,
+			},
+			{ now: 2, newId: () => `bo${++n}` },
+		);
+		const root = await mount({ library: createMemoryLibrary(library) });
+		vi.useFakeTimers();
+		await hover(rowOf(root));
+		await hover(
+			[...root.querySelectorAll("a")].find((a) =>
+				a.textContent?.startsWith("Heavy Belt"),
+			),
+		);
+		const cards = root.querySelectorAll("[role=tooltip]");
+		expect(cards).toHaveLength(1);
+		expect(cards[0]?.textContent).toContain("Heavy Belt");
+	});
+
+	it("remembers the folder of a bookmark opened in a new tab by middle click", async () => {
+		const { library, bookmark } = ringLibrary();
+		const uiState = createMemorySource<UiState>(DEFAULT_UI_STATE);
+		const root = await mount({
+			library: createMemoryLibrary(library),
+			uiState,
+		});
+		await act(async () => {
+			rowOf(root)?.dispatchEvent(
+				new MouseEvent("auxclick", { button: 1, bubbles: true }),
+			);
+		});
+		expect((await uiState.load()).lastFolders.poe2).toBe(bookmark.folderId);
+	});
+
+	it("stays while the pointer is on it when a click in its text takes focus off the row", async () => {
+		const root = await mount({
+			library: createMemoryLibrary(ringLibrary().library),
+		});
+		vi.useFakeTimers();
+		const link = rowOf(root);
+		const anchor = await hover(link);
+		const blur = () =>
+			act(async () => {
+				link?.dispatchEvent(new FocusEvent("focusout", { bubbles: true }));
+			});
+		await blur();
+		expect(root.querySelector("[role=tooltip]")).not.toBeNull();
+		await act(async () => {
+			anchor?.dispatchEvent(new Event("pointerleave"));
+			vi.advanceTimersByTime(500);
+		});
+		expect(root.querySelector("[role=tooltip]")).toBeNull();
+	});
+
+	it("says in words that a mod is off and shows no chip for an import without a league", async () => {
+		const { library } = saveSearch(
+			emptyLibrary(),
+			{
+				game: "poe2",
+				league: "",
+				name: "Ruby Ring: life",
+				query: {
+					query: {
+						stats: [
+							{
+								type: "and",
+								filters: [{ id: "explicit.life", disabled: true }],
+							},
+						],
+					},
+				},
+				searchId: "ring",
+				live: false,
+			},
+			{ now: 1, newId: () => `bl${++n}` },
+		);
+		const root = await mount({ library: createMemoryLibrary(library) });
+		vi.useFakeTimers();
+		await hover(rowOf(root));
+		const card = root.querySelector("[role=tooltip]");
+		expect(card?.textContent).toContain("explicit.life (off)");
+		expect(
+			[...(card?.querySelectorAll("span") ?? [])].filter(
+				(span) => span.textContent === "",
+			),
+		).toEqual([]);
+	});
+
+	it("stays when the page behind it scrolls, as the panel does not move", async () => {
+		const root = await mount({
+			library: createMemoryLibrary(ringLibrary().library),
+		});
+		vi.useFakeTimers();
+		await hover(rowOf(root));
+		await act(async () => {
+			document.dispatchEvent(new Event("scroll"));
+		});
+		expect(root.querySelector("[role=tooltip]")).not.toBeNull();
+	});
+
+	it("closes when its bookmark is opened, so Back does not restore it open", async () => {
+		const root = await mount({
+			library: createMemoryLibrary(ringLibrary().library),
+		});
+		vi.useFakeTimers();
+		await hover(rowOf(root));
+		await act(async () => {
+			rowOf(root)?.dispatchEvent(
+				new MouseEvent("click", { bubbles: true, cancelable: true }),
+			);
+		});
+		expect(root.querySelector("[role=tooltip]")).toBeNull();
+	});
+
+	const press = (key: string) =>
+		act(async () => {
+			window.dispatchEvent(new KeyboardEvent("keydown", { key }));
+		});
+	const leave = (anchor: Element | null | undefined) =>
+		act(async () => {
+			anchor?.dispatchEvent(new Event("pointerleave"));
+			vi.advanceTimersByTime(500);
+		});
+	const mountAttached = async () => {
+		const root = await mount({
+			library: createMemoryLibrary(ringLibrary().library),
+		});
+		if (!root.isConnected) document.body.append(root);
+		vi.useFakeTimers();
+		return root;
+	};
+
+	it("opens on keyboard focus after Escape closed one the mouse had opened", async () => {
+		const root = await mountAttached();
+		const anchor = await hover(rowOf(root));
+		await press("Escape");
+		await leave(anchor);
+		expect(root.querySelector("[role=tooltip]")).toBeNull();
+		await act(async () => rowOf(root)?.focus());
+		expect(root.querySelector("[role=tooltip]")).not.toBeNull();
+	});
+
+	it("stays while the row has keyboard focus when the pointer passes over it", async () => {
+		const root = await mountAttached();
+		await act(async () => rowOf(root)?.focus());
+		expect(root.querySelector("[role=tooltip]")).not.toBeNull();
+		await leave(await hover(rowOf(root)));
+		expect(root.querySelector("[role=tooltip]")).not.toBeNull();
+	});
+
+	it("stays closed after Escape while focus moves within the row", async () => {
+		const root = await mountAttached();
+		await act(async () => rowOf(root)?.focus());
+		await press("Escape");
+		await act(async () =>
+			rowOf(root)?.parentElement?.querySelector("button")?.focus(),
+		);
+		expect(root.querySelector("[role=tooltip]")).toBeNull();
 	});
 });

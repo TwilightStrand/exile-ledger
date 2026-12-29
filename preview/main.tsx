@@ -1,13 +1,20 @@
 /// <reference types="vite/client" />
-import type { PriceHistory } from "../src/core/priceHistory";
-import type { StatLabelsByGame } from "../src/core/searchNames";
-import "./preview.css";
+
 import { type ComponentChildren, render } from "preact";
 import { createPortal } from "preact/compat";
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import { decodePobCode, parsePobBuild } from "../src/core/builds/pob";
 import { compactStats } from "../src/core/builds/stats";
+import {
+	type FilterLabelsByGame,
+	parseFilterLabels,
+} from "../src/core/filterLabels";
 import { createMemoryLibrary, emptyLibrary } from "../src/core/library";
+import type { PriceHistory } from "../src/core/priceHistory";
+import {
+	parseStatLabels,
+	type StatLabelsByGame,
+} from "../src/core/searchNames";
 import {
 	createMemorySettings,
 	DEFAULT_SETTINGS,
@@ -16,8 +23,7 @@ import {
 import { createMemorySource } from "../src/core/source";
 import { OFF_STATUS, type SyncStatus } from "../src/core/syncEngine";
 import { DEFAULT_THEME, THEME_IDS, type ThemeId } from "../src/core/themes";
-import { parseFetchResponse, parseSearch } from "../src/core/tradeApi";
-import { parseTradeUrl } from "../src/core/tradeUrl";
+import { type Game, parseTradeUrl } from "../src/core/tradeUrl";
 import type { Watcher } from "../src/core/watchers";
 import { createCaptureFeed } from "../src/trade/captureFeed";
 import { type BuildState, BuildTrade } from "../src/ui/builds/BuildTrade";
@@ -26,15 +32,24 @@ import { SettingsPage } from "../src/ui/settings/SettingsPage";
 import { themeStyle } from "../src/ui/theme";
 import pobbCode from "../tests/fixtures/builds/pobb-uAAxQhuzsKah.txt?raw";
 import tradeStats from "../tests/fixtures/builds/stats-poe1.json";
-import fetchResponse from "../tests/fixtures/trade/poe2-fetch-response.json";
-import searchRequest from "../tests/fixtures/trade/poe2-search-request.json";
-import searchResponse from "../tests/fixtures/trade/poe2-search-response.json";
-import { MOCK_HISTORY, MOCK_LIBRARY, MOCK_NOW, MOCK_PRICES } from "./mocks";
+import poe1Filters from "../tests/fixtures/trade/poe1-filters.json";
+import poe2Filters from "../tests/fixtures/trade/poe2-filters.json";
+import poe2Stats from "../tests/fixtures/trade/poe2-stats-sample.json";
+import { capturedPage } from "./capturedPage";
+import { fixturesFor } from "./enhance";
+import { MOCK_NOW, mocksInLeague } from "./mocks";
 import panelCss from "./preview.css?inline";
+import { fillRows, loadTradeCss } from "./realRows";
 
 // URL parameters pick the starting state, so each state is one link away:
 // ?search=1&data=1&side=right&open=0&tab=history&game=poe1&theme=bone&sync=quota
 const params = new URLSearchParams(location.search);
+const onCapture = document.documentElement.hasAttribute("data-preview-capture");
+if (!onCapture) {
+	const style = document.createElement("style");
+	style.textContent = panelCss;
+	document.head.append(style);
+}
 const startCompact = params.get("compact") === "1";
 const startTheme: ThemeId =
 	THEME_IDS.find((id) => id === params.get("theme")) ?? DEFAULT_THEME;
@@ -44,11 +59,16 @@ const startTab: TabId =
 	TABS.find((t) => t === params.get("tab")) ?? "bookmarks";
 
 const pageUrl = new URL(
-	params.get("game") === "poe1"
+	params.get("game") === "poe1" || params.get("search") === "empower"
 		? "https://www.pathofexile.com/trade/search/Standard"
 		: "https://www.pathofexile.com/trade2/search/poe2/Standard",
 );
-const page = () => parseTradeUrl(pageUrl);
+const pageInfo =
+	(onCapture ? capturedPage(document) : null) ?? parseTradeUrl(pageUrl);
+const page = () => pageInfo;
+const pageGame: Game = pageInfo?.location.game ?? "poe2";
+const pageLeague = pageInfo?.location.league ?? "Standard";
+const pageRealm = pageInfo?.location.realm ?? null;
 const SYNC_STATES = [
 	"off",
 	"on",
@@ -62,9 +82,6 @@ const startSync: SyncStatus = {
 	state: SYNC_STATES.find((s) => s === params.get("sync")) ?? "off",
 	error: params.get("sync") === "error" ? "Sync storage is unavailable." : null,
 };
-
-const search = parseSearch(searchRequest, searchResponse);
-const items = parseFetchResponse(fetchResponse) ?? [];
 
 // ?search=empower shows a search the checks flag: an uncorrupted level 4 Empower.
 const EMPOWER_SEARCH = {
@@ -83,18 +100,38 @@ const EMPOWER_SEARCH = {
 	resultIds: [],
 };
 
+// The trade site is not here, so a move to another game's site reloads the
+// plain preview on that game instead.
+const previewNavigate = (href: string) => {
+	const root = new URL(href).pathname.split("/")[1];
+	const game = root === "trade2" ? "poe2" : root === "trade" ? "poe1" : null;
+	if (!game) return;
+	const next = new URLSearchParams(location.search);
+	next.set("game", game);
+	location.assign(`/?${next}`);
+};
+
 const grantAccess = async () => true;
 
+const { MOCK_HISTORY, MOCK_LIBRARY, MOCK_PRICES } = mocksInLeague(
+	pageGame,
+	pageLeague,
+);
 const PREVIEW_PRICES = createMemorySource<PriceHistory>(MOCK_PRICES);
 const NO_PRICES = createMemorySource<PriceHistory>({});
 
-// A slice of the site's stat list, enough to name the sample search and offer
-// its fractured toggle.
-const PREVIEW_LABELS = createMemorySource<StatLabelsByGame>({
-	poe2: new Map([
-		["explicit.stat_3299347043", "+# to maximum Life"],
-		["fractured.stat_3299347043", "+# to maximum Life"],
-	]),
+const poe2StatLabels = parseStatLabels(poe2Stats);
+const PREVIEW_LABELS = createMemorySource<StatLabelsByGame>(
+	poe2StatLabels ? { poe2: poe2StatLabels } : {},
+);
+
+const previewFilters = (raw: unknown, game: Game): FilterLabelsByGame => {
+	const labels = parseFilterLabels(raw);
+	return labels ? { [game]: labels } : {};
+};
+const PREVIEW_FILTERS = createMemorySource<FilterLabelsByGame>({
+	...previewFilters(poe1Filters, "poe1"),
+	...previewFilters(poe2Filters, "poe2"),
 });
 
 function feedFor(withSearch: boolean) {
@@ -104,22 +141,23 @@ function feedFor(withSearch: boolean) {
 			kind: "search",
 			game: "poe1",
 			realm: null,
-			league: "Standard",
+			league: pageLeague,
 			search: EMPOWER_SEARCH,
 		});
 		return feed;
 	}
+	const { search, items } = fixturesFor(pageGame);
 	if (withSearch && search) {
 		feed.push({
 			kind: "search",
-			game: "poe2",
-			realm: "poe2",
-			league: "Standard",
+			game: pageGame,
+			realm: pageRealm,
+			league: pageLeague,
 			search,
 		});
 		feed.push({
 			kind: "results",
-			game: "poe2",
+			game: pageGame,
 			queryId: search.searchId,
 			items,
 		});
@@ -146,29 +184,27 @@ function ShadowHost({ children }: { children: ComponentChildren }) {
 	return <div ref={host}>{root && createPortal(children, root)}</div>;
 }
 
-function FakeTradePage() {
+/** The trade site's own row markup and CSS, with our buttons and marks on it. */
+function RealTradePage() {
+	const rows = useRef<HTMLDivElement>(null);
+	useEffect(() => {
+		document.documentElement.classList.add("poe-next");
+		document.body.classList.add("modern", "trade", "en_US");
+		loadTradeCss(document);
+		if (rows.current) fillRows(rows.current, pageGame, pageLeague);
+	}, []);
 	return (
-		<main class="mx-auto max-w-[920px] space-y-2 px-6 py-6">
-			<div class="h-44 rounded border border-[#2a2a2a] bg-[#111]" />
-			{items.map((item) => (
-				<article
-					key={item.id}
-					class="flex gap-4 rounded border border-[#2a2a2a] bg-[#0d0d0d] p-3"
-				>
-					<div class="h-28 w-16 shrink-0 rounded bg-[#1a1a1a]" />
-					<div>
-						<h2 class="font-display text-[15px] text-[#af6025]">
-							{item.name} {item.baseType}
-						</h2>
-						<ul class="mt-1 text-[13px] text-[#8888ff]">
-							{item.mods.map((mod) => (
-								<li key={`${mod.kind}:${mod.text}`}>{mod.text}</li>
-							))}
-						</ul>
+		<div class="container-fluid full">
+			<div class="content">
+				<div class="wrapper">
+					<div id="trade">
+						<div data-v-984b197d="" class="results">
+							<div data-v-984b197d="" class="resultset" ref={rows} />
+						</div>
 					</div>
-				</article>
-			))}
-		</main>
+				</div>
+			</div>
+		</div>
 	);
 }
 
@@ -266,7 +302,7 @@ function Preview() {
 	const [withSearch, setWithSearch] = useState(
 		params.get("search") === "1" || params.get("search") === "empower",
 	);
-	const [withData, setWithData] = useState(params.get("data") === "1");
+	const [withData, setWithData] = useState(params.get("data") !== "0");
 	const [reserve, setReserve] = useState<Reserve>({
 		side: "left",
 		width: null,
@@ -283,17 +319,16 @@ function Preview() {
 	);
 	const syncStatus = useMemo(() => createMemorySource(startSync), []);
 
-	return (
-		<div class="min-h-screen bg-[#000] font-sans text-ledger-text">
-			<div
-				class="transition-[margin] duration-200"
-				style={{
-					[reserve.side === "left" ? "marginLeft" : "marginRight"]:
-						reserve.width ?? "0px",
-				}}
-			>
-				<FakeTradePage />
-			</div>
+	useEffect(() => {
+		if (!onCapture) return;
+		const body = document.body.style;
+		body.transition = "margin 200ms";
+		body.marginLeft = reserve.side === "left" ? (reserve.width ?? "0px") : "";
+		body.marginRight = reserve.side === "right" ? (reserve.width ?? "0px") : "";
+	}, [reserve]);
+
+	const panel = (
+		<>
 			<ShadowHost>
 				<Panel
 					key={`${withSearch}-${withData}`}
@@ -303,23 +338,42 @@ function Preview() {
 					page={page}
 					history={history}
 					statLabels={PREVIEW_LABELS}
+					filterLabels={PREVIEW_FILTERS}
 					priceHistory={withData ? PREVIEW_PRICES : NO_PRICES}
 					syncStatus={syncStatus}
 					initiallyOpen={params.get("open") !== "0"}
 					initialTab={startTab}
 					now={MOCK_NOW}
 					onReserve={setReserve}
+					navigate={previewNavigate}
 				/>
 			</ShadowHost>
 			{params.get("controls") !== "0" && (
-				<Controls
-					withSearch={withSearch}
-					setWithSearch={setWithSearch}
-					withData={withData}
-					setWithData={setWithData}
-					settings={settings}
-				/>
+				<ShadowHost>
+					<Controls
+						withSearch={withSearch}
+						setWithSearch={setWithSearch}
+						withData={withData}
+						setWithData={setWithData}
+						settings={settings}
+					/>
+				</ShadowHost>
 			)}
+		</>
+	);
+	if (onCapture) return panel;
+	return (
+		<div class="min-h-screen bg-[#000] font-sans text-ledger-text">
+			<div
+				class="transition-[margin] duration-200"
+				style={{
+					[reserve.side === "left" ? "marginLeft" : "marginRight"]:
+						reserve.width ?? "0px",
+				}}
+			>
+				<RealTradePage />
+			</div>
+			{panel}
 		</div>
 	);
 }
