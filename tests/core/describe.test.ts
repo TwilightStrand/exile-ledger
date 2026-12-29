@@ -95,6 +95,22 @@ describe("splitTitle", () => {
 		).toBeNull();
 	});
 
+	it.each(["Ruby Ring for my witch", "Ruby Rings", "Ruby Ring (old) spare"])(
+		"leaves %s whole, typed by the user around the item name",
+		(title) => {
+			expect(splitTitle(title, q({ type: "Ruby Ring" }))).toBeNull();
+		},
+	);
+
+	it("splits off a generated variant", () => {
+		expect(
+			splitTitle(
+				"The Light of Meaning (Energy Shield)",
+				q({ type: "The Light of Meaning" }),
+			)?.rest,
+		).toBe(" (Energy Shield)");
+	});
+
 	it("leaves a name that is only the item whole", () => {
 		expect(splitTitle("Ruby Ring", q({ type: "Ruby Ring" }))).toBeNull();
 	});

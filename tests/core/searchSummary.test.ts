@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { parseFilterLabels } from "../../src/core/filterLabels";
 import type { TradeQuery } from "../../src/core/query";
+import { parseStatLabels } from "../../src/core/searchNames";
 import { rangeText, summarizeQuery } from "../../src/core/searchSummary";
 import poe1Filters from "../fixtures/trade/poe1-filters.json";
 import poe2Filters from "../fixtures/trade/poe2-filters.json";
@@ -83,6 +84,13 @@ describe("summarizeQuery", () => {
 		const groups = summarizeQuery(query, stats, filters);
 		expect(groups).toEqual([
 			{
+				kind: "filters",
+				id: "item",
+				title: null,
+				off: false,
+				lines: [{ label: "Ruby Ring", value: null, kind: null, off: false }],
+			},
+			{
 				kind: "stats",
 				type: "and",
 				range: null,
@@ -158,7 +166,7 @@ describe("summarizeQuery", () => {
 
 	it("falls back to ids and plain words before the lists load", () => {
 		const groups = summarizeQuery(query, null, null);
-		expect(groups[0]?.lines[0]?.label).toBe("explicit.stat_3299347043");
+		expect(groups[1]?.lines[0]?.label).toBe("explicit.stat_3299347043");
 		const misc = groups.find(
 			(g) => g.kind === "filters" && g.id === "misc_filters",
 		);
@@ -167,5 +175,88 @@ describe("summarizeQuery", () => {
 			label: "Corrupted",
 			value: "false",
 		});
+	});
+
+	const linesOf = (q: TradeQuery["query"], labels = stats) =>
+		summarizeQuery(
+			{ query: q },
+			labels,
+			parseFilterLabels(poe1Filters),
+		).flatMap((group) => group.lines.map(({ label, value }) => [label, value]));
+
+	it("lists the item, free text and seller status, which a renamed bookmark no longer says", () => {
+		expect(
+			linesOf({
+				name: "Tabula Rasa",
+				type: { option: "Simple Robe" },
+				term: "foo",
+				status: { option: "not-in-the-list" },
+			}),
+		).toEqual([
+			["Tabula Rasa Simple Robe", null],
+			["foo", null],
+			["Not-in-the-list", null],
+		]);
+	});
+
+	it("leaves out a seller status of any, which filters nothing", () => {
+		expect(linesOf({ status: { option: "any" } })).toEqual([]);
+	});
+
+	it("shows socket colours with and without a minimum", () => {
+		expect(
+			linesOf({
+				filters: {
+					socket_filters: {
+						filters: { sockets: { r: 3, b: 1 }, links: { min: 6, w: 2 } },
+					},
+				},
+			}),
+		).toEqual([
+			["Sockets", "3R 1B"],
+			["Link Groups", "2W ≥ 6"],
+		]);
+	});
+
+	it("keeps the set end of a range whose other end is null", () => {
+		expect(
+			linesOf({
+				filters: {
+					misc_filters: { filters: { ilvl: { min: null, max: 60 } } },
+				},
+			}),
+		).toEqual([["Item Level", "≤ 60"]]);
+	});
+
+	it("names a stat's chosen option, or shows its id when the list does not know it", () => {
+		const labels = parseStatLabels({
+			result: [
+				{
+					entries: [
+						{
+							id: "enchant.anoint",
+							text: "Allocates #",
+							option: { options: [{ id: 27163, text: "Arcane Will" }] },
+						},
+						{ id: "enchant.odd", text: "Odd", option: { options: "?" } },
+					],
+				},
+			],
+		});
+		const anoint = (option: number) =>
+			linesOf(
+				{
+					stats: [
+						{
+							type: "and",
+							filters: [{ id: "enchant.anoint", value: { option } }],
+						},
+					],
+				},
+				new Map(labels),
+			);
+		expect(labels?.get("enchant.odd")).toBe("Odd");
+		expect(anoint(27163)).toEqual([["Allocates Arcane Will", null]]);
+		expect(anoint(1)).toEqual([["Allocates #", "1"]]);
 	});
 });

@@ -427,6 +427,8 @@ function ItemGlyph({ icon }: { icon: BookmarkView["itemIcon"] }) {
 	return <Icon class="size-3.5 shrink-0 text-ledger-faint" />;
 }
 
+const MIDDLE_BUTTON = 1;
+
 const BookmarkRow = memo(function BookmarkRow({
 	bookmark,
 	place,
@@ -446,6 +448,11 @@ const BookmarkRow = memo(function BookmarkRow({
 		actions,
 	);
 	const details = useHoverPopover();
+	const startMode = (next: typeof mode) => {
+		details.close();
+		setMode(next);
+	};
+	const opened = () => actions?.onOpen?.(bookmark.id);
 
 	if (mode === "rename" && actions) {
 		return (
@@ -502,7 +509,10 @@ const BookmarkRow = memo(function BookmarkRow({
 					class={`${BOOKMARK_ROW} text-ledger-text no-underline ${actions?.highlightId === bookmark.id ? "animate-glow" : ""}`}
 					href={bookmark.href}
 					aria-describedby={details.open ? detailsId : undefined}
-					onClick={() => actions?.onOpen?.(bookmark.id)}
+					onClick={opened}
+					onAuxClick={(e) => {
+						if (e.button === MIDDLE_BUTTON) opened();
+					}}
 					draggable={false}
 					aria-keyshortcuts={actions ? KEY_HINT : undefined}
 					onKeyDown={onKeyDown}
@@ -560,7 +570,7 @@ const BookmarkRow = memo(function BookmarkRow({
 								class={ICON_BUTTON}
 								aria-label={t.bookmarks.overwrite(bookmark.title)}
 								title={t.bookmarks.overwrite(bookmark.title)}
-								onClick={() => setMode("confirm-overwrite")}
+								onClick={() => startMode("confirm-overwrite")}
 							>
 								<Replace class="size-3.5" />
 							</button>
@@ -597,7 +607,7 @@ const BookmarkRow = memo(function BookmarkRow({
 							type="button"
 							class={ICON_BUTTON}
 							aria-label={t.bookmarks.rename(bookmark.title)}
-							onClick={() => setMode("rename")}
+							onClick={() => startMode("rename")}
 						>
 							<Pencil class="size-3.5" />
 						</button>
@@ -605,7 +615,7 @@ const BookmarkRow = memo(function BookmarkRow({
 							type="button"
 							class={`${ICON_BUTTON} hover:text-ledger-danger`}
 							aria-label={t.bookmarks.delete(bookmark.title)}
-							onClick={() => setMode("confirm-delete")}
+							onClick={() => startMode("confirm-delete")}
 						>
 							<Trash class="size-3.5" />
 						</button>
@@ -613,7 +623,11 @@ const BookmarkRow = memo(function BookmarkRow({
 				)}
 			</div>
 			{details.open && (
-				<RowPopover id={detailsId} anchorRef={details.anchorRef}>
+				<RowPopover
+					id={detailsId}
+					anchorRef={details.anchorRef}
+					onClose={details.close}
+				>
 					<BookmarkDetails bookmark={bookmark} watched={watched} />
 				</RowPopover>
 			)}

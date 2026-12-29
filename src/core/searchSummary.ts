@@ -1,7 +1,7 @@
 import * as v from "valibot";
 import type { FilterLabels } from "./filterLabels";
-import type { StatGroup, TradeQuery } from "./query";
-import type { StatLabels } from "./searchNames";
+import type { StatFilter, StatGroup, TradeQuery } from "./query";
+import { type StatLabels, statOptionId } from "./searchNames";
 
 export const MOD_KINDS = [
 	"enchant",
@@ -46,10 +46,23 @@ export function rangeText(min?: number, max?: number): string | null {
 
 const FilterValue = v.looseObject({
 	option: v.optional(v.nullable(v.union([v.string(), v.number()]))),
-	min: v.optional(v.number()),
-	max: v.optional(v.number()),
+	min: v.optional(v.nullable(v.number())),
+	max: v.optional(v.nullable(v.number())),
 	input: v.optional(v.string()),
+	r: v.optional(v.nullable(v.number())),
+	g: v.optional(v.nullable(v.number())),
+	b: v.optional(v.nullable(v.number())),
+	w: v.optional(v.nullable(v.number())),
 });
+
+const SOCKET_COLOURS = ["r", "g", "b", "w"] as const;
+
+function socketText(value: v.InferOutput<typeof FilterValue>): string | null {
+	const counts = SOCKET_COLOURS.flatMap((colour) =>
+		value[colour] ? [`${value[colour]}${colour.toUpperCase()}`] : [],
+	);
+	return counts.length > 0 ? counts.join(" ") : null;
+}
 
 const FilterGroupValue = v.looseObject({
 	disabled: v.optional(v.boolean()),
@@ -85,9 +98,12 @@ function filterGroups(
 					option === undefined || option === null
 						? null
 						: (label?.options.get(String(option)) ?? String(option));
-				const parts = [optionText, rangeText(min, max), input ?? null].filter(
-					(part): part is string => part !== null && part !== "",
-				);
+				const parts = [
+					optionText,
+					socketText(parsed.output),
+					rangeText(min ?? undefined, max ?? undefined),
+					input ?? null,
+				].filter((part): part is string => part !== null && part !== "");
 				if (parts.length === 0) return [];
 				return [
 					{
@@ -117,6 +133,44 @@ function modKindOf(id: string): ModKind | null {
 	return MOD_KINDS.find((kind) => kind === prefix) ?? null;
 }
 
+function statText(
+	filter: StatFilter,
+	labels: StatLabels | null,
+): { label: string; option: string | null } {
+	const label = labels?.get(filter.id) ?? filter.id;
+	const option = filter.value?.option;
+	if (option === undefined) return { label, option: null };
+	const text = labels?.get(statOptionId(filter.id, option));
+	if (text !== undefined && label.includes("#"))
+		return { label: label.replace("#", () => text), option: null };
+	return { label, option: text ?? String(option) };
+}
+
+function nameOf(value: TradeQuery["query"]["type"]): string | undefined {
+	return typeof value === "string" ? value : value?.option;
+}
+
+function itemAndSellerGroup(
+	query: TradeQuery,
+	labels: FilterLabels | null,
+): SummaryGroup[] {
+	const { name, type, term, status } = query.query;
+	const item = [nameOf(name), nameOf(type)].filter(Boolean).join(" ");
+	const seller =
+		status && status.option !== "any"
+			? (labels
+					?.get("status_filters")
+					?.filters.get("status")
+					?.options.get(status.option) ?? humanize(status.option))
+			: null;
+	const lines = [item, term, seller].flatMap((label): SummaryLine[] =>
+		label ? [{ label, value: null, kind: null, off: false }] : [],
+	);
+	return lines.length > 0
+		? [{ kind: "filters", id: "item", title: null, off: false, lines }]
+		: [];
+}
+
 function statGroup(group: StatGroup, labels: StatLabels | null): SummaryGroup {
 	return {
 		kind: "stats",
@@ -126,10 +180,11 @@ function statGroup(group: StatGroup, labels: StatLabels | null): SummaryGroup {
 		lines: group.filters.map((filter) => {
 			const range = rangeText(filter.value?.min, filter.value?.max);
 			const weight = filter.value?.weight;
+			const { label, option } = statText(filter, labels);
 			return {
-				label: labels?.get(filter.id) ?? filter.id,
+				label,
 				value:
-					[range, weight === undefined ? null : `×${weight}`]
+					[option, range, weight === undefined ? null : `×${weight}`]
 						.filter((part): part is string => part !== null)
 						.join(" ") || null,
 				kind: modKindOf(filter.id),
@@ -139,13 +194,14 @@ function statGroup(group: StatGroup, labels: StatLabels | null): SummaryGroup {
 	};
 }
 
-/** Every filter of a search in the site's words: stat groups first, then the filter groups in the site's order. */
+/** Every filter of a search in the site's words: the item, then stat groups, then the filter groups in the site's order. */
 export function summarizeQuery(
 	query: TradeQuery,
 	stats: StatLabels | null,
 	filters: FilterLabels | null,
 ): SummaryGroup[] {
 	return [
+		...itemAndSellerGroup(query, filters),
 		...(query.query.stats ?? [])
 			.filter((group) => group.filters.length > 0)
 			.map((group) => statGroup(group, stats)),

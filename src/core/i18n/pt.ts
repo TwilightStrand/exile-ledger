@@ -201,7 +201,7 @@ export const pt: Messages = {
 		cheapest: "Oferta mais barata",
 		low: "Mínimo",
 		high: "Máximo",
-		watched: "Observado",
+		watched: "Monitorado",
 		tracked: (since: string, visits: number) =>
 			`Desde ${since}, ${plural(locale, visits, { one: `${visits} visita`, other: `${visits} visitas` })}`,
 		noPrice:

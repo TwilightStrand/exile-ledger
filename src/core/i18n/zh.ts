@@ -178,7 +178,7 @@ export const zh: Messages = {
 		cheapest: "最低价物品",
 		low: "最低",
 		high: "最高",
-		watched: "已关注",
+		watched: "监视中",
 		tracked: (since: string, visits: number) =>
 			`自 ${since} 起，${plural(locale, visits, { other: `访问 ${visits} 次` })}`,
 		noPrice:

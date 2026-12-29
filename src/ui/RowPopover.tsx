@@ -13,7 +13,7 @@ export interface HoverPopover {
 		onPointerLeave: () => void;
 		onFocusIn: (e: FocusEvent) => void;
 		onFocusOut: (e: FocusEvent) => void;
-		onDragStart: () => void;
+		onDragStartCapture: () => void;
 	};
 	close: () => void;
 }
@@ -22,7 +22,9 @@ function focusVisible(target: EventTarget | null): boolean {
 	return target instanceof Element && target.matches(":focus-visible");
 }
 
-/** Opens after a short hover, or at once on keyboard focus; stays while the pointer is over it. */
+let closeOpenPopover: (() => void) | null = null;
+
+/** Opens after a short hover, or at once on keyboard focus; stays while the pointer is over it. Opening one closes any other. */
 export function useHoverPopover(): HoverPopover {
 	const [open, setOpen] = useState(false);
 	const anchorRef = useRef<HTMLDivElement>(null);
@@ -39,12 +41,15 @@ export function useHoverPopover(): HoverPopover {
 	useEffect(() => clear, []);
 	useEffect(() => {
 		if (!open) return;
+		closeOpenPopover?.();
+		closeOpenPopover = close;
 		const closeOnEscape = (e: KeyboardEvent) => {
 			if (e.key === "Escape") close();
 		};
 		window.addEventListener("scroll", close, true);
 		window.addEventListener("keydown", closeOnEscape, true);
 		return () => {
+			if (closeOpenPopover === close) closeOpenPopover = null;
 			window.removeEventListener("scroll", close, true);
 			window.removeEventListener("keydown", closeOnEscape, true);
 		};
@@ -66,7 +71,7 @@ export function useHoverPopover(): HoverPopover {
 				if (next instanceof Node && anchorRef.current?.contains(next)) return;
 				close();
 			},
-			onDragStart: close,
+			onDragStartCapture: close,
 		},
 		close,
 	};
@@ -88,22 +93,32 @@ function placeBeside(anchor: HTMLElement): Place {
 		? {
 				top: row.top,
 				left: null,
-				right: window.innerWidth - panel.left + GAP_PX,
+				right: document.documentElement.clientWidth - panel.left + GAP_PX,
 			}
 		: { top: row.top, left: panel.right + GAP_PX, right: null };
+}
+
+function scrolledOutOf(scroller: Element, row: HTMLElement): boolean {
+	const view = scroller.getBoundingClientRect();
+	const rect = row.getBoundingClientRect();
+	return rect.bottom <= view.top || rect.top >= view.bottom;
 }
 
 export function RowPopover({
 	id,
 	anchorRef,
+	onClose,
 	children,
 }: {
 	id: string;
+	onClose: () => void;
 	anchorRef: RefObject<HTMLDivElement | null>;
 	children: ComponentChildren;
 }) {
 	const ref = useRef<HTMLDivElement>(null);
 	const [place, setPlace] = useState<Place | null>(null);
+	const closeRef = useRef(onClose);
+	closeRef.current = onClose;
 
 	useLayoutEffect(() => {
 		const el = ref.current;
@@ -111,9 +126,30 @@ export function RowPopover({
 		if (!el || !anchor) return;
 		// The top layer escapes the list's scroll box and any transformed parent.
 		if (typeof el.showPopover === "function") el.showPopover();
-		const beside = placeBeside(anchor);
-		const room = window.innerHeight - GAP_PX - el.offsetHeight;
-		setPlace({ ...beside, top: Math.max(GAP_PX, Math.min(beside.top, room)) });
+		const update = () => {
+			const beside = placeBeside(anchor);
+			const room = window.innerHeight - GAP_PX - el.offsetHeight;
+			setPlace({
+				...beside,
+				top: Math.max(GAP_PX, Math.min(beside.top, room)),
+			});
+		};
+		update();
+		const shadowRoot = anchor.getRootNode();
+		const onScroll = (e: Event) => {
+			if (!(e.target instanceof Element) || el.contains(e.target)) return;
+			if (scrolledOutOf(e.target, anchor)) closeRef.current();
+			else update();
+		};
+		const resized = new ResizeObserver(update);
+		resized.observe(el);
+		shadowRoot.addEventListener("scroll", onScroll, true);
+		window.addEventListener("resize", update);
+		return () => {
+			resized.disconnect();
+			shadowRoot.removeEventListener("scroll", onScroll, true);
+			window.removeEventListener("resize", update);
+		};
 	}, [anchorRef]);
 
 	return (

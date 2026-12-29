@@ -133,13 +133,20 @@ const CategoryFilter = v.object({
 	}),
 });
 
+function iconIn(
+	icons: Readonly<Record<string, ItemIcon>>,
+	key: string,
+): ItemIcon | undefined {
+	return Object.hasOwn(icons, key) ? icons[key] : undefined;
+}
+
 function categoryIcon(id: string): ItemIcon | null {
 	for (
 		let key = id;
 		key;
 		key = key.slice(0, Math.max(0, key.lastIndexOf(".")))
 	) {
-		const icon = CATEGORY_ICONS[key];
+		const icon = iconIn(CATEGORY_ICONS, key);
 		if (icon) return icon;
 	}
 	return null;
@@ -154,7 +161,7 @@ function baseTypeOf(query: TradeQuery): string | undefined {
 export function itemIconOf(query: TradeQuery): ItemIcon | null {
 	const base = baseTypeOf(query);
 	const word = base?.trim().split(/\s+/).at(-1)?.toLowerCase();
-	const fromBase = word ? BASE_WORD_ICONS[word] : undefined;
+	const fromBase = word ? iconIn(BASE_WORD_ICONS, word) : undefined;
 	if (fromBase) return fromBase;
 	const category = v.safeParse(CategoryFilter, query.query.filters);
 	if (!category.success || category.output.type_filters.disabled) return null;

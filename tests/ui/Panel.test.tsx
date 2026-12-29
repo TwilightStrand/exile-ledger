@@ -1526,6 +1526,18 @@ describe("Panel game switch", () => {
 		expect(visited).toHaveLength(1);
 	});
 
+	it("shows the page's game again when Back restores the page after a switch", async () => {
+		const root = await mount({ library: twoGames() });
+		await act(async () => gameRadio(root, "poe1")?.click());
+		expect(gameRadio(root, "poe1")?.checked).toBe(true);
+		await act(async () => {
+			window.dispatchEvent(
+				Object.assign(new Event("pageshow"), { persisted: true }),
+			);
+		});
+		expect(gameRadio(root, "poe2")?.checked).toBe(true);
+	});
+
 	it("only switches the lists off the trade site, where there is no page to move", async () => {
 		const visited: string[] = [];
 		const root = await mount({
@@ -2104,5 +2116,47 @@ describe("Panel bookmark details", () => {
 			);
 		});
 		expect(root.querySelector("[role=tooltip]")).toBeNull();
+	});
+
+	it("shows one card at a time", async () => {
+		const first = ringLibrary().library;
+		const { library } = saveSearch(
+			first,
+			{
+				game: "poe2",
+				league: "Standard",
+				name: "Heavy Belt",
+				query: { query: { type: "Heavy Belt" } },
+				searchId: "belt",
+				live: false,
+			},
+			{ now: 2, newId: () => `bo${++n}` },
+		);
+		const root = await mount({ library: createMemoryLibrary(library) });
+		vi.useFakeTimers();
+		await hover(rowOf(root));
+		await hover(
+			[...root.querySelectorAll("a")].find((a) =>
+				a.textContent?.startsWith("Heavy Belt"),
+			),
+		);
+		const cards = root.querySelectorAll("[role=tooltip]");
+		expect(cards).toHaveLength(1);
+		expect(cards[0]?.textContent).toContain("Heavy Belt");
+	});
+
+	it("remembers the folder of a bookmark opened in a new tab by middle click", async () => {
+		const { library, bookmark } = ringLibrary();
+		const uiState = createMemorySource<UiState>(DEFAULT_UI_STATE);
+		const root = await mount({
+			library: createMemoryLibrary(library),
+			uiState,
+		});
+		await act(async () => {
+			rowOf(root)?.dispatchEvent(
+				new MouseEvent("auxclick", { button: 1, bubbles: true }),
+			);
+		});
+		expect((await uiState.load()).lastFolders.poe2).toBe(bookmark.folderId);
 	});
 });

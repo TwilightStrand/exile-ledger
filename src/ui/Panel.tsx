@@ -561,6 +561,13 @@ export function Panel({
 		setPickedOn(pageGame);
 		setPicked(null);
 	}
+	useEffect(() => {
+		const onPageShow = (e: PageTransitionEvent) => {
+			if (e.persisted) setPicked(null);
+		};
+		window.addEventListener("pageshow", onPageShow);
+		return () => window.removeEventListener("pageshow", onPageShow);
+	}, []);
 	const game: Game | null = picked ?? pageGame;
 	const pickGame = (next: Game) => {
 		setPicked(next);

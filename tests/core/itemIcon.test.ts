@@ -43,4 +43,8 @@ describe("itemIconOf", () => {
 		expect(itemIconOf(q({ type: "Mysterious Thing" }))).toBeNull();
 		expect(itemIconOf(q({ term: "Amanamu's Gaze" }))).toBeNull();
 	});
+
+	it.each(["constructor", "__proto__"])("has no icon for %s", (type) => {
+		expect(itemIconOf({ query: { type } })).toBeNull();
+	});
 });

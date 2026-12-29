@@ -133,10 +133,12 @@ export function FilterSection({
 					key={i}
 					class={`mt-1.5 ${group.off ? "line-through decoration-ledger-muted" : ""}`}
 				>
-					<p class="text-[11px] text-ledger-muted">
-						{groupTitle(group, t)}
-						{group.off && ` (${t.rowDetails.off})`}
-					</p>
+					{(groupTitle(group, t) || group.off) && (
+						<p class="text-[11px] text-ledger-muted">
+							{groupTitle(group, t)}
+							{group.off && ` (${t.rowDetails.off})`}
+						</p>
+					)}
 					<ul class="m-0 list-none p-0">
 						{group.lines.map((line, j) => (
 							<li
